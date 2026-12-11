@@ -291,16 +291,22 @@ mark.hl-flash{outline:2.5px solid var(--accent);outline-offset:1px}
 .pager{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
 .page-ind{font-size:13px;color:var(--muted);font-weight:700}
 /* Pasar página tocando el tercio izquierdo o derecho de la pantalla:
-   sin flechas sobre el documento (ver el listener de #pageStage). */
+   sin flechas sobre el documento (ver el toque corto con pointerup
+   sobre #view-reader). En pantalla completa se desactiva el zoom de
+   doble toque para que el toque lateral responda al instante; el
+   desplazamiento y el pellizco siguen funcionando. */
+.reader.expanded{touch-action:manipulation}
 .page-stage{position:relative}
 .edge-hint{text-align:center;color:var(--muted);font-size:12px;margin:10px 0 0}
-/* AJUSTES ⚙️ DEL LECTOR (arriba a la derecha): modo de pantalla completa
-   —libro página a página, desplazamiento vertical u horizontal— y
-   separación entre páginas —con márgenes o juntas, como ReadEra—.
-   La elección se recuerda en el dispositivo (readerSettings). */
+/* AJUSTES ⚙️ DEL LECTOR (arriba a la derecha): vista del documento
+   —texto extraído (por defecto) u hoja A4 original en los PDF subidos—,
+   modo de pantalla completa —libro página a página, desplazamiento
+   vertical u horizontal— y separación entre páginas —con márgenes o
+   juntas, como ReadEra—. Todo se recuerda en el dispositivo
+   (readerSettings). */
 .reader-settings-btn{font-size:17px;line-height:1;padding:8px 11px;flex-shrink:0}
 .reader.expanded .reader-settings-btn{margin-left:auto}
-.reader-settings{position:absolute;top:calc(100% + 8px);right:10px;z-index:90;width:min(320px,calc(100vw - 20px));background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.28);padding:14px}
+.reader-settings{position:absolute;top:calc(100% + 8px);right:10px;z-index:90;width:min(320px,calc(100vw - 20px));max-height:calc(100dvh - 96px);overflow-y:auto;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.28);padding:14px}
 .reader-settings[hidden]{display:none}
 .reader-settings-title{font-size:15px;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
 .reader-settings-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:12px 0 7px}
@@ -471,12 +477,13 @@ mark[data-hl]:active{filter:brightness(.92)}
   .content{padding:22px 18px 40px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* ============ HOJAS A4: EL PDF SE VE COMO LA PÁGINA REAL ============
-   Pedido de Emilio: en un lector de documentos la página se ve como una
-   hoja A4 blanca completa, con su tipografía, sus márgenes y su pie de
-   página originales — no como texto extraído y remaquetado en una
-   columna. Para los PDF subidos (que conservan sus bytes originales),
-   el lector ahora dibuja cada página del PDF con PDF.js sobre una hoja
+/* ============ HOJAS A4 (OPCIÓN EN ⚙️): LA PÁGINA REAL DEL PDF ============
+   La vista por defecto es el texto extraído, que se adapta a la
+   pantalla y al tamaño de letra. Como opción en ⚙️, un PDF subido
+   también puede verse como hoja A4 blanca completa, con su tipografía,
+   sus márgenes y su pie de página originales. Para los PDF subidos
+   (que conservan sus bytes originales), el lector dibuja cada página
+   del PDF con PDF.js sobre una hoja
    blanca con la proporción real de la página, y encima coloca una capa
    de texto invisible y seleccionable (en la posición exacta de cada
    fragmento) para poder subrayar SOBRE la página, como en su captura.
@@ -654,10 +661,15 @@ mark[data-hl]:active{filter:brightness(.92)}
         <button class="btn fs-btn" id="fsBtn" onclick="toggleFullscreen()" aria-pressed="false" title="Leer en pantalla completa para ver más texto">⛶ Pantalla completa</button>
         <button class="btn" id="saveDocBtn" onclick="saveDocument()" title="Descarga una copia a este dispositivo. Para sincronizar con Drive no hace falta: con tu sesión iniciada se actualiza solo en la carpeta «Millio Library» de tu Drive">⬇ Descargar copia</button>
         <button class="btn primary" id="hlNavBtn" onclick="showView('highlights',document.querySelector('[data-nav=highlights]'));closeReader(true)">🖍️ Mis subrayados</button>
-        <button type="button" class="btn reader-settings-btn" id="readerSettingsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="readerSettingsPanel" aria-label="Ajustes de pantalla completa" title="Ajustes de pantalla completa">⚙️</button>
-        <div class="reader-settings" id="readerSettingsPanel" role="dialog" aria-label="Ajustes de pantalla completa" hidden>
-          <p class="reader-settings-title">Pantalla completa</p>
-          <p class="reader-settings-label">Modo de lectura</p>
+        <button type="button" class="btn reader-settings-btn" id="readerSettingsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="readerSettingsPanel" aria-label="Ajustes del lector" title="Ajustes del lector">⚙️</button>
+        <div class="reader-settings" id="readerSettingsPanel" role="dialog" aria-label="Ajustes del lector" hidden>
+          <p class="reader-settings-title">Ajustes del lector</p>
+          <p class="reader-settings-label">Vista del documento</p>
+          <div class="reader-settings-opts" role="group" aria-label="Vista del documento">
+            <button type="button" data-view-mode="text" aria-pressed="true">📄 Texto · se adapta a tu pantalla</button>
+            <button type="button" data-view-mode="sheet" aria-pressed="false">🖼️ Hoja A4 · página original del PDF</button>
+          </div>
+          <p class="reader-settings-label">Pantalla completa · Modo de lectura</p>
           <div class="reader-settings-opts" role="group" aria-label="Modo de lectura en pantalla completa">
             <button type="button" data-fs-mode="book" aria-pressed="true">📖 Libro · página a página</button>
             <button type="button" data-fs-mode="vertical" aria-pressed="false">↕️ Desplazamiento vertical</button>
@@ -668,7 +680,7 @@ mark[data-hl]:active{filter:brightness(.92)}
             <button type="button" data-fs-gap="gap" aria-pressed="true">Con márgenes</button>
             <button type="button" data-fs-gap="joined" aria-pressed="false">Páginas juntas</button>
           </div>
-          <p class="reader-settings-note">En modo libro y horizontal, toca el tercio izquierdo o derecho de la pantalla para pasar página.</p>
+          <p class="reader-settings-note">El texto es la vista por defecto: se adapta a tu pantalla y a tu tamaño de letra. La hoja A4 muestra la página original y solo está disponible en PDF subidos. En pantalla completa, toca el tercio izquierdo o derecho para pasar página, en cualquier modo.</p>
         </div>
       </div>
       <div class="reader-wrap">
@@ -683,7 +695,7 @@ mark[data-hl]:active{filter:brightness(.92)}
         <div class="page-stage" id="pageStage">
           <article class="paper" id="paper"></article>
         </div>
-        <p class="edge-hint">Toca el tercio izquierdo de la pantalla para retroceder y el derecho para avanzar · En ⚙️ eliges cómo se lee en pantalla completa</p>
+        <p class="edge-hint">Toca el tercio izquierdo de la pantalla para retroceder y el derecho para avanzar · En ⚙️ eliges vista en texto u hoja A4 y cómo se lee en pantalla completa</p>
         <div class="pager">
           <button class="btn" onclick="turnPage(-1)">← Anterior</button>
           <span class="page-ind" id="pageInd">Página 1 de 1</span>
@@ -759,10 +771,10 @@ mark[data-hl]:active{filter:brightness(.92)}
     <li><strong>Tipografía:</strong> Plus Jakarta Sans se carga en el <code>&lt;head&gt;</code> desde Google Fonts.</li>
     <li><strong>Libros de ejemplo:</strong> busca <code>let books = [</code> en el <code>&lt;script&gt;</code> y edita título, autor, categoría y páginas. La portada original de cada libro es el campo <code>cover</code> (imagen en <code>assets/</code>); al subir un PDF se usa su primera página como portada y al subir un ePub, la imagen de portada de su manifiesto.</li>
     <li><strong>Categorías:</strong> busca <code>let categories = [</code>.</li>
-    <li><strong>Lector PDF / ePub / Word:</strong> se usa PDF.js, Mammoth.js y JSZip desde CDN, en la función <code>handleFile()</code>. Si un PDF trae la fuente incrustada sin el mapa de caracteres correcto (se lee «ProgramaciÛn», «Õndice», «INTRODUCCI"N»), la función <code>repairPdfItemStrs()</code> corrige esos acentos al extraer el texto, y <code>groupPdfPageParas()</code> agrupa los fragmentos por líneas y párrafos para que el índice no salga fundido en un solo bloque. Si la fuente dibuja cada vocal acentuada como fragmento aparte, <code>pdfSepAfter()</code> decide por la geometría si dos fragmentos van pegados o con espacio, para que no salga «TE Ó RICO» en vez de «TEÓRICO». <strong>Hojas A4:</strong> un PDF subido se lee como la página real del documento — <code>renderSheetMode()</code> dibuja cada página con PDF.js en una hoja blanca con su proporción y maquetación originales, y <code>buildSheetTextLayer()</code> coloca encima una capa de texto invisible y seleccionable para subrayar sobre la propia página (el ancla de esos subrayados la captura <code>captureSheetAnchor()</code>); en ese modo, A− / A+ son el zoom de la hoja. En la hoja los colores de subrayado van translúcidos (reglas <code>.sheet-text mark.*</code>): la capa va sobre el lienzo y un fondo opaco taparía la letra impresa. Los ePub, los Word y los libros de ejemplo sin archivo original siguen en la vista de texto.</li>
+    <li><strong>Lector PDF / ePub / Word:</strong> se usa PDF.js, Mammoth.js y JSZip desde CDN, en la función <code>handleFile()</code>. Si un PDF trae la fuente incrustada sin el mapa de caracteres correcto (se lee «ProgramaciÛn», «Õndice», «INTRODUCCI"N»), la función <code>repairPdfItemStrs()</code> corrige esos acentos al extraer el texto, y <code>groupPdfPageParas()</code> agrupa los fragmentos por líneas y párrafos para que el índice no salga fundido en un solo bloque. Si la fuente dibuja cada vocal acentuada como fragmento aparte, <code>pdfSepAfter()</code> decide por la geometría si dos fragmentos van pegados o con espacio, para que no salga «TE Ó RICO» en vez de «TEÓRICO». <strong>Vista texto / hoja A4:</strong> por defecto todo se lee en texto extraído, justificado y con tu tamaño de letra —también los PDF subidos—, porque se adapta a la pantalla completa. En ⚙️, <code>readerSettings.view</code> permite elegir «Hoja A4» para ver la página real de un PDF subido: <code>renderSheetMode()</code> dibuja cada página con PDF.js en una hoja blanca con su proporción y maquetación originales, y <code>buildSheetTextLayer()</code> coloca encima una capa de texto invisible y seleccionable para subrayar sobre la propia página (el ancla de esos subrayados la captura <code>captureSheetAnchor()</code>); en esa vista, A− / A+ son el zoom de la hoja, y en texto cambian la letra. En la hoja los colores de subrayado van translúcidos (reglas <code>.sheet-text mark.*</code>): la capa va sobre el lienzo y un fondo opaco taparía la letra impresa. Los ePub, los Word y los libros de ejemplo sin archivo original siempre se leen en texto, y los subrayados se ven en ambas vistas.</li>
     <li><strong>Viñetas y responsive:</strong> la rejilla <code>.grid</code> usa viñetas compactas con media queries por ancho y <code>orientation</code> más la función <code>fitGridColumns()</code>, que mide el ancho real de la rejilla al cargar, al redimensionar y al girar, y fija las columnas: 3 en vertical en teléfono, 5 en horizontal en teléfono (se reconoce por el alto ≤500px al girar), 4 en vertical y 6 en horizontal en tablet, fluida en laptop.</li>
     <li><strong>Barra lateral:</strong> busca <code>toggleSidebarVisibility()</code> y la clase <code>.sidebar-collapsed</code> — el icono de panel (rectángulo con franja izquierda, tipo ChatGPT web) está en la barra superior, dentro de la propia barra y en el lector; en escritorio oculta la barra y ensancha el contenido, en móvil abre/cierra el panel superpuesto. Además, un listener de clic en <code>document</code> EN FASE DE CAPTURA la cierra cuando el clic cae fuera de la barra y no es el propio botón: en captura decide con el DOM intacto, antes de que cualquier onclick repinte el interior y desconecte el botón pulsado (en burbuja, ese clic interno podía leerse como «fuera» en algunos navegadores y el pliegue fallaba). <strong>Categorías plegables:</strong> el conjunto <code>collapsedCats</code> y la función <code>toggleCatCollapse()</code> — cada flecha ▾ lleva <code>data-cat-toggle</code> con el índice de su categoría y un listener delegado en <code>#catTree</code> la pliega o despliega sin cambiar la selección y sin depender del nombre entrecomillado. <strong>Favoritos:</strong> la estrella de cada portada (esquina superior izquierda, opuesta a la papelera) llama a <code>toggleFavorite()</code> y alterna el campo <code>fav</code> del libro; la etiqueta de formato va en la esquina inferior derecha para no chocar con ninguno de los dos botones.</li>
-    <li><strong>Pantalla completa:</strong> busca <code>toggleFullscreen()</code>, <code>readerSettings</code> y los estilos <code>.reader.expanded</code> — es una capa propia que cubre toda la pantalla, sin la Fullscreen API del navegador (que en el visor de la app y en Safari móvil podía congelar la vista). El botón ⚙️ de arriba a la derecha del lector elige el modo —libro página a página, desplazamiento vertical u horizontal— y si las páginas van con márgenes o juntas; la elección se recuerda en el dispositivo (<code>millioReaderSettings</code>). Sin flechas sobre el documento: se pasa página tocando el tercio izquierdo o derecho de la pantalla. En modo libro y horizontal la hoja A4 se ajusta entera al alto de la pantalla (<code>sheetFitWidth()</code>) y el paginador es una pastilla con el número de página. En PDF solo se dibujan la hoja visible y las vecinas (<code>queueSheetPage()</code> con IntersectionObserver; las lejanas liberan su lienzo), en texto las páginas fuera de pantalla no se maquetan (<code>content-visibility</code>), y subrayar repinta solo su página (<code>refreshHighlightPage()</code>), nunca el libro entero.</li>
+    <li><strong>Pantalla completa:</strong> busca <code>toggleFullscreen()</code>, <code>readerSettings</code> y los estilos <code>.reader.expanded</code> — es una capa propia que cubre toda la pantalla, sin la Fullscreen API del navegador (que en el visor de la app y en Safari móvil podía congelar la vista). El botón ⚙️ de arriba a la derecha del lector elige la vista —texto por defecto u hoja A4 en PDF subidos—, el modo de pantalla completa —libro página a página, desplazamiento vertical u horizontal— y si las páginas van con márgenes o juntas; la elección se recuerda en el dispositivo (<code>millioReaderSettings</code>). Sin flechas sobre el documento: un toque corto en el tercio izquierdo o derecho de la pantalla pasa página en cualquier modo, sin interferir con seleccionar texto ni con tocar un subrayado (el gesto se detecta con <code>pointerdown</code>/<code>pointerup</code> sobre todo el lector, no solo con el clic dentro de la hoja). En modo libro y horizontal la hoja A4 se ajusta entera al alto de la pantalla (<code>sheetFitWidth()</code>) y el paginador es una pastilla con el número de página. En PDF solo se dibujan la hoja visible y las vecinas (<code>queueSheetPage()</code> con IntersectionObserver; las lejanas liberan su lienzo), en texto las páginas fuera de pantalla no se maquetan (<code>content-visibility</code>), y subrayar repinta solo su página (<code>refreshHighlightPage()</code>), nunca el libro entero.</li>
     <li><strong>Cuenta de Google y Drive:</strong> busca <code>loginWithGoogle()</code> y <code>syncDocumentsToDrive()</code> — con sesión iniciada, cada documento que subes se guarda completo y ya modificado con tus subrayados (<code>buildModifiedDocument()</code>, el mismo archivo de «Descargar copia») en la carpeta VISIBLE «Millio Library» de tu Drive (permiso <code>drive.file</code>, solo archivos de la app; <code>ensureDriveFolder()</code>), para que puedas verlo y abrirlo allí; la copia del original y un JSON (<code>syncSnapshot()</code>) con categorías, subrayados, favoritos y avance van en la carpeta privada invisible (<code>drive.appdata</code>). La cuenta se recuerda en este navegador (<code>rememberedAccount()</code>) y la sesión se reconecta sola al volver; el botón «atrás» deshace niveles (pantalla completa → lector → biblioteca) gracias al historial (<code>navPush()</code>). Al iniciar sesión, la biblioteca local y la de Drive se <strong>fusionan sin perder documentos</strong> (<code>applySnapshot()</code> es una unión; no se guarda nada hasta terminar de leer Drive, <code>driveReady</code>), y si un documento completo está en Drive sin ficha en la biblioteca —en la carpeta visible o en la privada—, <code>rescueOrphanDocuments()</code> lo recupera y vuelve a aparecer.</li>
   </ul>
   <p>Descarga una copia del código de esta página para guardarla y editarla donde quieras:</p>
@@ -808,12 +820,15 @@ let highlights=[
 let activeCat="ALL", activeSub=null, activeFormat="ALL", hlFilter="ALL";
 let collapsedCats=new Set();
 let currentBook=null, currentPage=0, readerSize=17, hlColor="y", themeMode="system", pendingFocusHl=null, pendingFocusScroll=false;
-/* Ajustes de pantalla completa (⚙️): modo libro / vertical / horizontal y
-   páginas con márgenes o juntas. Se recuerdan en este dispositivo. */
-let readerSettings={mode:"book",gap:true};
+/* Ajustes del lector (⚙️): vista del documento —texto extraído por
+   defecto, hoja A4 como opción en los PDF subidos—, modo de pantalla
+   completa libro / vertical / horizontal y páginas con márgenes o
+   juntas. Se recuerdan en este dispositivo. */
+let readerSettings={view:"text",mode:"book",gap:true};
 let _spyLockUntil=0;
 try{
   const _rs=JSON.parse(localStorage.getItem("millioReaderSettings")||"null");
+  if(_rs&&["text","sheet"].includes(_rs.view)) readerSettings.view=_rs.view;
   if(_rs&&["book","vertical","horizontal"].includes(_rs.mode)) readerSettings.mode=_rs.mode;
   if(_rs&&typeof _rs.gap==="boolean") readerSettings.gap=_rs.gap;
 }catch(e){}
@@ -823,6 +838,7 @@ function applyReaderSettings(){
   const reader=document.getElementById("view-reader"); if(!reader) return;
   reader.classList.remove("fs-mode-book","fs-mode-vertical","fs-mode-horizontal","fs-gap","fs-joined");
   reader.classList.add("fs-mode-"+readerSettings.mode, readerSettings.gap?"fs-gap":"fs-joined");
+  document.querySelectorAll("[data-view-mode]").forEach(b=>b.setAttribute("aria-pressed",b.getAttribute("data-view-mode")===readerSettings.view?"true":"false"));
   document.querySelectorAll("[data-fs-mode]").forEach(b=>b.setAttribute("aria-pressed",b.getAttribute("data-fs-mode")===readerSettings.mode?"true":"false"));
   document.querySelectorAll("[data-fs-gap]").forEach(b=>b.setAttribute("aria-pressed",(b.getAttribute("data-fs-gap")==="gap")===readerSettings.gap?"true":"false"));
 }
@@ -845,7 +861,7 @@ function setThemeMode(m){ themeMode=m; applyTheme(); toast(m==="light"?"Tema cla
    archivo que descarga «Descargar copia» — y se vuelven a subir cada vez
    que cambian los subrayados de ese libro. Además se guarda una copia del
    archivo original sin tocar, para que en otro dispositivo el libro se
-   abra igual (hojas A4 en PDF) y puedas seguir subrayando o borrar un
+   abra igual (texto por defecto, hoja A4 si la eliges en ⚙️) y puedas seguir subrayando o borrar un
    subrayado sin que quede pintado dentro del archivo. Un JSON pequeño
    guarda categorías, subrayados, favoritos, avance y qué archivo de Drive
    corresponde a cada libro. Sin sesión, el Modo invitado funciona igual. */
@@ -1600,7 +1616,7 @@ async function syncDocumentsToDrive(force){
 }
 /* Al iniciar sesión en otro dispositivo, baja de Drive el documento
    completo de cada libro que falte aquí y lo vuelve a leer (en PDF se
-   reconstruyen las hojas A4, los fragmentos y la portada), para que el
+   reconstruyen el texto, los fragmentos, la hoja A4 opcional y la portada), para que el
    libro se abra igual que donde lo subiste. Si solo estuviera el
    modificado, se usa ese: es el documento completo con tus subrayados. */
 async function restoreDocumentsFromDrive(){
@@ -2147,7 +2163,7 @@ function toggleFullscreen(){
   applyReaderSettings();
   renderPage();
   scrollToPageSection(currentPage,false);
-  toast(readerSettings.mode==="book"?"Pantalla completa · Libro · Toca los lados para pasar página":readerSettings.mode==="horizontal"?"Pantalla completa · Horizontal · Toca los lados o desliza":"Pantalla completa · Desplazamiento vertical");
+  toast(readerSettings.mode==="book"?"Pantalla completa · Libro · Toca los lados para pasar página":readerSettings.mode==="horizontal"?"Pantalla completa · Horizontal · Toca los lados o desliza":"Pantalla completa · Vertical · Toca los lados o desplázate");
 }
 /* Lleva la vista continua hasta la página indicada dentro del lector */
 function scrollToPageSection(pi,smooth){
@@ -2166,10 +2182,21 @@ function scrollToPageSection(pi,smooth){
   reader.scrollTo({top:Math.max(0,reader.scrollTop+delta-54),behavior:smooth?"smooth":"auto"});
 }
 /* ============ AJUSTES ⚙️ Y TOQUE LATERAL PARA PASAR PÁGINA ============
-   Sin flechas sobre el documento: tocar el tercio izquierdo de la
-   pantalla retrocede y el derecho avanza (en vertical no, ahí se
-   desplaza). El toque no cuenta si hay texto seleccionado, si cae
-   sobre un subrayado (abre su cápsula) o si fue un arrastre. */
+   Sin flechas sobre el documento: un toque corto en el tercio
+   izquierdo de la pantalla retrocede y en el derecho avanza, en
+   cualquier modo de pantalla completa (libro, vertical y horizontal)
+   y también en el lector normal.
+   Por qué antes no funcionaba en pantalla completa: el gesto dependía
+   solo del evento click dentro de #pageStage, estaba desactivado en
+   modo vertical y cualquier selección mínima lo anulaba. Ahora se
+   detecta el toque con pointerdown/pointerup sobre TODO el lector
+   (también los márgenes fuera de la hoja, que son el borde real de la
+   pantalla), y solo cuenta si es un toque de verdad: corto (menos de
+   600 ms), sin arrastre (menos de 18 px), sin desplazamiento de la
+   vista y sin texto seleccionado ni antes ni después. Así, arrastrar
+   para seleccionar, mantener pulsado para que salga el menú del
+   sistema, desplazar la página o tocar un subrayado (abre su cápsula)
+   nunca pasan página por accidente. */
 function closeReaderSettings(){
   const panel=document.getElementById("readerSettingsPanel");
   const btn=document.getElementById("readerSettingsBtn");
@@ -2188,6 +2215,15 @@ function toggleReaderSettings(){
 (function(){
   const btn=document.getElementById("readerSettingsBtn");
   if(btn) btn.addEventListener("click",function(e){ e.stopPropagation(); toggleReaderSettings(); });
+  document.querySelectorAll("[data-view-mode]").forEach(function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      readerSettings.view=b.getAttribute("data-view-mode");
+      saveReaderSettings(); applyReaderSettings();
+      if(currentBook){ renderPage(); if(isFullscreenActive()) scrollToPageSection(currentPage,false); updateFsBtn(); }
+      toast(readerSettings.view==="text"?"Vista en texto · Se adapta a tu pantalla y a tu letra":(currentBook&&!hasSheetOriginal())?"Hoja A4 guardada para tus PDF subidos · Este documento se lee en texto":"Hoja A4 · Página original del PDF");
+    });
+  });
   document.querySelectorAll("[data-fs-mode]").forEach(function(b){
     b.addEventListener("click",function(e){
       e.stopPropagation();
@@ -2213,24 +2249,50 @@ function toggleReaderSettings(){
     if(t&&t.closest&&(t.closest("#readerSettingsPanel")||t.closest("#readerSettingsBtn"))) return;
     closeReaderSettings();
   });
-  const stage=document.getElementById("pageStage");
-  if(!stage) return;
-  let downX=0,downY=0;
-  stage.addEventListener("pointerdown",function(e){ downX=e.clientX; downY=e.clientY; },{passive:true});
-  stage.addEventListener("click",function(e){
-    if(!currentBook||!document.getElementById("view-reader").classList.contains("open")) return;
-    if(isFullscreenActive()&&readerSettings.mode==="vertical") return;
+  const readerEl=document.getElementById("view-reader");
+  if(!readerEl) return;
+  let tap=null;
+  function _selLen(){
+    const sel=window.getSelection();
+    return (sel&&!sel.isCollapsed)?sel.toString().trim().length:0;
+  }
+  function _isControl(t){
+    return !!(t&&t.closest&&t.closest('.reader-bar,button,a,input,select,textarea,#readerSettingsPanel,#selbar,#hlbar,mark[data-hl]'));
+  }
+  readerEl.addEventListener("pointerdown",function(e){
+    if(tap){ tap=null; return; } /* segundo dedo: es un gesto, no un toque */
+    if(e.pointerType==="mouse"&&e.button!==0) return;
+    if(_isControl(e.target)) return;
+    const paper=document.getElementById("paper");
+    const sec=(e.target&&e.target.closest)?e.target.closest("[data-page-section]"):null;
+    tap={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),hadSel:_selLen()>=2,
+      readerTop:readerEl.scrollTop,
+      paperLeft:paper?paper.scrollLeft:0,paperTop:paper?paper.scrollTop:0,
+      sec:sec,secTop:sec?sec.scrollTop:0,secLeft:sec?sec.scrollLeft:0};
+  },{passive:true});
+  readerEl.addEventListener("pointermove",function(e){
+    if(tap&&e.pointerId===tap.id&&(Math.abs(e.clientX-tap.x)>18||Math.abs(e.clientY-tap.y)>18)) tap=null;
+  },{passive:true});
+  readerEl.addEventListener("pointercancel",function(){ tap=null; },{passive:true});
+  readerEl.addEventListener("pointerup",function(e){
+    if(!tap||e.pointerId!==tap.id) return;
+    const g=tap; tap=null;
+    if(!currentBook||!readerEl.classList.contains("open")) return;
+    if(Date.now()-g.t>600) return; /* pulsación larga: selección/menú del sistema */
+    if(Math.abs(e.clientX-g.x)>18||Math.abs(e.clientY-g.y)>18) return; /* arrastre */
+    if(_isControl(e.target)) return; /* subrayado, botón o barra: lo suyo */
+    if(g.hadSel) return; /* había selección: este toque la quita o la ajusta */
+    if(_selLen()>=2) return; /* se acaba de seleccionar texto */
     const panel=document.getElementById("readerSettingsPanel");
     if(panel&&!panel.hidden){ closeReaderSettings(); return; }
-    if(Math.abs(e.clientX-downX)>14||Math.abs(e.clientY-downY)>14) return;
-    const t=e.target;
-    if(t&&t.closest&&t.closest('mark[data-hl],button,a,input,select,#selbar,#hlbar')) return;
-    const sel=window.getSelection();
-    if(sel&&!sel.isCollapsed&&sel.toString().trim().length>=2) return;
+    const paper=document.getElementById("paper");
+    if(Math.abs(readerEl.scrollTop-g.readerTop)>4) return; /* la vista se desplazó */
+    if(paper&&(Math.abs(paper.scrollLeft-g.paperLeft)>4||Math.abs(paper.scrollTop-g.paperTop)>4)) return;
+    if(g.sec&&(Math.abs(g.sec.scrollTop-g.secTop)>4||Math.abs(g.sec.scrollLeft-g.secLeft)>4)) return;
     const w=window.innerWidth||document.documentElement.clientWidth;
     if(e.clientX<w/3) turnPage(-1);
     else if(e.clientX>w*2/3) turnPage(1);
-  });
+  },{passive:true});
 })();
 /* En laptop también se sale con la tecla Esc */
 document.addEventListener("keydown",function(e){
@@ -2422,8 +2484,9 @@ function focusPendingHl(paper){
 }
 function renderPage(){
   if(!currentBook) return;
-  /* PDF subido: se lee como hojas A4 reales (la página del PDF dibujada
-     tal cual), no como texto remaquetado. Ver renderSheetMode(). */
+  /* Solo si en ⚙️ elegiste «Hoja A4» y es un PDF subido se dibuja la
+     página original (renderSheetMode). Por defecto, también los PDF
+     se leen en texto extraído, justificado y con tu tamaño de letra. */
   if(isSheetBook()){ renderSheetMode(); return; }
   const paper=document.getElementById("paper");
   paper.classList.remove("sheet-mode");
@@ -2470,8 +2533,10 @@ function renderPage(){
   focusPendingHl(paper);
   updatePagerUI();
 }
-/* ============ HOJAS A4: EL PDF SE LEE COMO LA PÁGINA REAL ============
-   Para un PDF subido, cada página se dibuja con PDF.js en un lienzo
+/* ============ HOJAS A4 (OPCIÓN EN ⚙️): LA PÁGINA REAL DEL PDF ============
+   La vista por defecto es el texto extraído; esta hoja solo se usa si
+   en ⚙️ eliges «Hoja A4». Para un PDF subido, cada página se dibuja
+   con PDF.js en un lienzo
    dentro de una hoja blanca con la proporción real de la página (A4 o
    la que traiga el PDF): se ve su tipografía, sus márgenes, sus
    titulares y su pie de página, igual que en el lector de documentos
@@ -2484,7 +2549,19 @@ function renderPage(){
    página, reconstruido con los separadores geométricos «g» de pdfItems
    — el mismo texto que usa «Descargar copia» para pintar el PDF. */
 let sheetZoom=1;
-function isSheetBook(){ return !!(currentBook && currentBook.format==="PDF" && currentBook.pdfDoc && currentBook.pdfPageSizes); }
+/* ¿Este libro PUEDE verse como hoja A4? Solo un PDF subido que conserva
+   sus bytes originales. ePub, Word y los libros de ejemplo no tienen
+   página original que dibujar: siempre se leen en texto. */
+function hasSheetOriginal(){ return !!(currentBook && currentBook.format==="PDF" && currentBook.pdfDoc && currentBook.pdfPageSizes); }
+/* ¿Se está viendo como hoja A4 AHORA? Solo si en ⚙️ elegiste «Hoja A4».
+   Por defecto (y para quien nunca tocó ese ajuste) la vista es el texto
+   extraído, justificado y con tu tamaño de letra, que se adapta a la
+   pantalla completa sin pelear con la proporción de la hoja. Todo lo
+   que depende de la vista —pintar, A−/A+ como letra o como zoom,
+   ancla de los subrayados— pregunta aquí, así que cambiar la vista en
+   ⚙️ cambia todo a la vez y los subrayados se siguen viendo en ambas
+   (si el ancla es de la otra vista, se buscan por su texto). */
+function isSheetBook(){ return readerSettings.view==="sheet" && hasSheetOriginal(); }
 function sheetPageText(pi){
   const items=(currentBook.pdfItems&&currentBook.pdfItems[pi])||[];
   let text=""; const ranges=[];
@@ -3568,8 +3645,9 @@ async function parseDocumentBuffer(originalBuffer, fileName){
     if(ext==="pdf"&&window.pdfjsLib&&originalBuffer){
       const pdf=await pdfjsLib.getDocument({data:originalBuffer.slice(0)}).promise; pages=[]; pdfItems=[]; pdfPageSizes=[];
       /* Se conserva el documento PDF.js y el tamaño real de cada página:
-         el lector los usa para dibujar cada página como una hoja A4 con
-         su maquetación original (ver renderSheetMode). */
+         el lector los usa solo si en ⚙️ eliges «Hoja A4», para dibujar
+         cada página con su maquetación original (renderSheetMode);
+         por defecto se lee el texto extraído de abajo. */
       pdfDocObj=pdf;
       if(pdf.numPages>300) toast("PDF de "+pdf.numPages+" páginas: se cargarán las primeras 300");
       for(let i=1;i<=Math.min(pdf.numPages,300);i++){ const pg=await pdf.getPage(i); const tc=await pg.getTextContent();
