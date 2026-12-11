@@ -280,7 +280,7 @@ label.drop{display:block}
 .book-body .foot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;font-weight:600}
 /* HIGHLIGHTS */
 .hl-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
-.hl-card blockquote{margin:0 0 10px;font-size:15.5px;line-height:1.6;border-left:4px solid #FFD93D;padding-left:12px;text-align:justify;text-justify:inter-word;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
+.hl-card blockquote{margin:0 0 10px;font-size:15.5px;line-height:1.6;border-left:4px solid #FFD93D;padding-left:12px;text-align:justify;text-justify:inter-word;text-align-last:left;hyphens:none;-webkit-hyphens:none;overflow-wrap:break-word;text-wrap:pretty}
 .hl-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
 .pill{background:var(--panel);border:1px solid var(--border);padding:4px 9px;border-radius:20px;font-weight:700}
 .empty{border:1px dashed var(--border);border-radius:16px;padding:28px;text-align:center;color:var(--muted);line-height:1.6}
@@ -337,7 +337,13 @@ label.drop{display:block}
 body.fs-locked{overflow:hidden}
 .paper h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
 .paper .by{color:var(--muted);font-size:13px;margin-bottom:20px}
-.paper p{font-size:var(--reader-size,17px);line-height:1.85;margin:0 0 16px;text-align:justify;text-justify:inter-word;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
+/* Justificado como libro, SIN separación silábica: ninguna palabra se
+   corta con guion al final de línea («esta-ba»). El reparto entre
+   palabras (inter-word) y text-wrap:pretty mantienen los huecos
+   discretos; overflow-wrap solo parte una palabra larguísima que no
+   quepa entera (un enlace o un nombre de archivo). */
+.paper p{font-size:var(--reader-size,17px);line-height:1.85;margin:0 0 16px;text-align:justify;text-justify:inter-word;text-align-last:left;hyphens:none;-webkit-hyphens:none;overflow-wrap:break-word;text-wrap:pretty}
+.paper h2{overflow-wrap:break-word}
 /* En iOS, esto evita la llamada del sistema al mantener pulsado sobre la hoja
    (enlaces/imágenes); el menú de selección de texto es del sistema operativo
    y ninguna web puede ocultarlo, por eso la cápsula de subrayar en pantallas
@@ -577,37 +583,43 @@ mark[data-hl]:active{filter:brightness(.92)}
 }
 /* ============ COLUMNA DE LECTURA CENTRADA, COMO UN LIBRO ============
    En modo texto el texto ya no va pegado al borde izquierdo ni se
-   estira por toda la pantalla ancha: vive en una columna centrada de
-   ancho cómodo (840px como máximo, márgenes interiores generosos que
-   crecen con la pantalla) y con el mismo aire a izquierda y derecha,
-   igual que la página de un libro. Vale para el lector normal y para
-   pantalla completa en sus tres modos (libro, vertical y horizontal).
-   En móvil la columna ocupa casi todo el ancho, con un margen pequeño,
-   para no perder espacio útil. La hoja A4 no se toca: ya es una página
-   centrada con sus márgenes originales. */
-/* Lector normal: columna centrada con más margen lateral. */
+   estira por toda la pantalla ancha: vive en una columna centrada y
+   estrecha (760px como máximo, márgenes interiores generosos que
+   crecen con la pantalla), con mucho aire a izquierda y derecha,
+   igual que la página de un libro — nada pegado al borde. Vale para
+   el lector normal y para pantalla completa en sus tres modos
+   (libro, vertical y horizontal). En móvil la columna ocupa casi
+   todo el ancho, con un margen pequeño, para no perder espacio útil.
+   La hoja A4 no se toca: ya es una página centrada con sus márgenes
+   originales. */
+/* Lector normal: la hoja de texto se estrecha y se centra dentro del
+   contenedor (que conserva su ancho para la hoja A4); el paginador y
+   las notas se alinean con la misma columna. */
 .reader-wrap{max-width:880px}
-.paper:not(.sheet-mode){padding-left:clamp(28px,6vw,64px);padding-right:clamp(28px,6vw,64px)}
+.paper:not(.sheet-mode){max-width:760px;margin-left:auto;margin-right:auto;padding-left:clamp(28px,5vw,72px);padding-right:clamp(28px,5vw,72px)}
+.reader:not(.expanded) .reader-wrap:has(.paper:not(.sheet-mode)) .pager,
+.reader:not(.expanded) .reader-wrap:has(.paper:not(.sheet-mode)) .edge-hint,
+.reader:not(.expanded) .reader-wrap:has(.paper:not(.sheet-mode)) .reader-foot-note{max-width:760px;margin-left:auto;margin-right:auto}
 /* Pantalla completa (vertical y base de los demás modos): la hoja de
    texto se centra con márgenes simétricos que crecen en pantalla ancha. */
-.reader.expanded .paper:not(.sheet-mode){width:min(840px,100%);max-width:840px;margin-left:auto;margin-right:auto;padding-left:clamp(28px,7vw,72px);padding-right:clamp(28px,7vw,72px)}
-.reader.expanded .pager{max-width:840px}
+.reader.expanded .paper:not(.sheet-mode){width:min(760px,100%);max-width:760px;margin-left:auto;margin-right:auto;padding-left:clamp(28px,6vw,72px);padding-right:clamp(28px,6vw,72px)}
+.reader.expanded .pager{max-width:760px}
 /* Modo libro: la página no se estira a todo el ancho (antes el flex la
    ensanchaba y el texto quedaba pegado a la izquierda); queda centrada. */
 .reader.expanded.fs-mode-book .page-stage{justify-content:center}
-.reader.expanded.fs-mode-book .paper:not(.sheet-mode){flex:0 1 min(840px,100%);width:min(840px,100%);min-width:0;margin-left:auto;margin-right:auto}
-/* Modo horizontal: cada página es una columna centrada (~760px); el
-   contenedor vuelve a ocupar todo el ancho (sin el límite de 840px de
+.reader.expanded.fs-mode-book .paper:not(.sheet-mode){flex:0 1 min(760px,100%);width:min(760px,100%);min-width:0;margin-left:auto;margin-right:auto}
+/* Modo horizontal: cada página es una columna centrada (~720px); el
+   contenedor vuelve a ocupar todo el ancho (sin el límite de 760px de
    la regla general, que con este relleno colapsaba el contenido) y su
    relleno lateral centra la primera página en pantalla ancha; el
    ajuste por página (scroll-snap) centra las demás al pasar. */
-.reader.expanded.fs-mode-horizontal .paper:not(.sheet-mode){--fs-col:min(760px,calc(100vw - 48px));width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:calc((100vw - var(--fs-col))/2);padding-right:calc((100vw - var(--fs-col))/2);scroll-padding-left:calc((100vw - var(--fs-col))/2);scroll-padding-right:calc((100vw - var(--fs-col))/2)}
-.reader.expanded.fs-mode-horizontal .paper:not(.sheet-mode)>[data-page-section]{flex:0 0 var(--fs-col);width:var(--fs-col);max-width:var(--fs-col);padding-left:clamp(28px,6vw,64px);padding-right:clamp(28px,6vw,64px)}
+.reader.expanded.fs-mode-horizontal .paper:not(.sheet-mode){--fs-col:min(720px,calc(100vw - 96px));width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:calc((100vw - var(--fs-col))/2);padding-right:calc((100vw - var(--fs-col))/2);scroll-padding-left:calc((100vw - var(--fs-col))/2);scroll-padding-right:calc((100vw - var(--fs-col))/2)}
+.reader.expanded.fs-mode-horizontal .paper:not(.sheet-mode)>[data-page-section]{flex:0 0 var(--fs-col);width:var(--fs-col);max-width:var(--fs-col);padding-left:clamp(28px,5vw,64px);padding-right:clamp(28px,5vw,64px)}
 .reader.expanded.fs-mode-horizontal.fs-joined .paper:not(.sheet-mode)>[data-page-section]{width:var(--fs-col)}
 /* Vertical con páginas juntas: sin separación entre páginas, pero el
    texto conserva su margen de libro dentro de la columna centrada. */
 .reader.expanded.fs-mode-vertical.fs-joined .paper:not(.sheet-mode){padding-left:0;padding-right:0}
-.reader.expanded.fs-mode-vertical.fs-joined .paper:not(.sheet-mode)>[data-page-section]{padding-left:clamp(28px,7vw,72px);padding-right:clamp(28px,7vw,72px)}
+.reader.expanded.fs-mode-vertical.fs-joined .paper:not(.sheet-mode)>[data-page-section]{padding-left:clamp(28px,6vw,72px);padding-right:clamp(28px,6vw,72px)}
 /* Móvil: margen pequeño y simétrico, sin perder espacio de lectura. */
 @media(max-width:860px){
   .paper:not(.sheet-mode){padding-left:22px;padding-right:22px}
@@ -615,6 +627,20 @@ mark[data-hl]:active{filter:brightness(.92)}
   .reader.expanded.fs-mode-horizontal .paper:not(.sheet-mode){--fs-col:calc(100vw - 32px)}
   .reader.expanded.fs-mode-horizontal .paper:not(.sheet-mode)>[data-page-section]{padding-left:24px;padding-right:24px}
   .reader.expanded.fs-mode-vertical.fs-joined .paper:not(.sheet-mode)>[data-page-section]{padding-left:24px;padding-right:24px}
+}
+/* ============ SALUDO EN UNA SOLA LÍNEA ============
+   «Hola, Emilio. Tu biblioteca Millio está lista.» va en UNA línea
+   siempre que la pantalla lo permite: el tamaño de letra es fluido y
+   se calcula sobre el ancho REAL disponible (unidades de contenedor,
+   que ya descuentan la barra lateral), así se encoge lo justo en
+   tablet o ventana estrecha en vez de partirse en dos. Si aun así no
+   cabe junto al botón, el botón baja a la siguiente fila y el saludo
+   conserva su línea. Solo en móvil estrecho se reparte en dos líneas
+   equilibradas, sin salto forzado. */
+.hero{container-type:inline-size}
+.hero h2{white-space:nowrap;text-wrap:nowrap;font-size:clamp(20px,3.4vw,30px);font-size:clamp(20px,4.1cqw,30px)}
+@media(max-width:600px){
+  .hero h2{white-space:normal;text-wrap:balance;font-size:clamp(23px,6.8vw,28px)}
 }
 </style>
 </head>
@@ -3586,7 +3612,7 @@ async function _buildEpub(book, mine){
     const perPara=computeHighlightIntervals(paras, mine.filter(h=>h.page===pi+1));
     return `<h2>Página ${pi+1}</h2>`+paras.map((p,idx)=>`<p>${renderParaWithMarks(p, perPara[idx])}</p>`).join("");
   }).join("");
-  const chapter=`<?xml version="1.0" encoding="utf-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="es" lang="es"><head><title>${esc(book.title)}</title><style>body{font-family:Georgia,serif;line-height:1.8;color:#202124}p{text-align:justify;text-justify:inter-word;hyphens:auto}h1{font-size:1.6em}h2{color:#0051FF;margin-top:1.6em}mark{border-radius:3px;padding:0 1px}mark.y{background:#FFE58A}mark.g{background:#B8F1CC}mark.b{background:#BDD7FF}mark.p{background:#FFC7DD}</style></head><body><h1>${esc(book.title)}</h1><p><i>${esc(book.author)} · Guardado desde Millio Library (MiCs) con ${mine.length} subrayado(s)</i></p>${body}</body></html>`;
+  const chapter=`<?xml version="1.0" encoding="utf-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="es" lang="es"><head><title>${esc(book.title)}</title><style>body{font-family:Georgia,serif;line-height:1.8;color:#202124}p{text-align:justify;text-justify:inter-word;hyphens:none}h1{font-size:1.6em}h2{color:#0051FF;margin-top:1.6em}mark{border-radius:3px;padding:0 1px}mark.y{background:#FFE58A}mark.g{background:#B8F1CC}mark.b{background:#BDD7FF}mark.p{background:#FFC7DD}</style></head><body><h1>${esc(book.title)}</h1><p><i>${esc(book.author)} · Guardado desde Millio Library (MiCs) con ${mine.length} subrayado(s)</i></p>${body}</body></html>`;
   const uid="millio-"+book.id;
   const opf=`<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" unique-identifier="bookid" version="2.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:opf="http://www.idpf.org/2007/opf"><dc:title>${esc(book.title)}</dc:title><dc:creator>${esc(book.author)}</dc:creator><dc:language>es</dc:language><dc:identifier id="bookid">${uid}</dc:identifier></metadata><manifest><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/><item id="chap" href="chapter.xhtml" media-type="application/xhtml+xml"/></manifest><spine toc="ncx"><itemref idref="chap"/></spine></package>`;
   const ncx=`<?xml version="1.0" encoding="UTF-8"?><ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="${uid}"/></head><docTitle><text>${esc(book.title)}</text></docTitle><navMap><navPoint id="np1" playOrder="1"><navLabel><text>${esc(book.title)}</text></navLabel><content src="chapter.xhtml"/></navPoint></navMap></ncx>`;
