@@ -516,6 +516,47 @@ mark[data-hl]:active{filter:brightness(.92)}
 @media(max-width:860px){
   .reader.expanded .paper.sheet-mode{padding:10px 8px 4px}
 }
+/* ============ COLUMNA DE LECTURA CENTRADA, COMO UN LIBRO ============
+   En modo texto el texto ya no va pegado al borde izquierdo ni se
+   estira por toda la pantalla ancha: vive en una columna centrada de
+   ancho cómodo (840px como máximo, márgenes interiores generosos que
+   crecen con la pantalla) y con el mismo aire a izquierda y derecha,
+   igual que la página de un libro. Vale para el lector normal y para
+   pantalla completa en sus tres modos (libro, vertical y horizontal).
+   En móvil la columna ocupa casi todo el ancho, con un margen pequeño,
+   para no perder espacio útil. La hoja A4 no se toca: ya es una página
+   centrada con sus márgenes originales. */
+/* Lector normal: columna centrada con más margen lateral. */
+.reader-wrap{max-width:880px}
+.paper:not(.sheet-mode){padding-left:clamp(28px,6vw,64px);padding-right:clamp(28px,6vw,64px)}
+/* Pantalla completa (vertical y base de los demás modos): la hoja de
+   texto se centra con márgenes simétricos que crecen en pantalla ancha. */
+.reader.expanded .paper:not(.sheet-mode){width:min(840px,100%);max-width:840px;margin-left:auto;margin-right:auto;padding-left:clamp(28px,7vw,72px);padding-right:clamp(28px,7vw,72px)}
+.reader.expanded .pager{max-width:840px}
+/* Modo libro: la página no se estira a todo el ancho (antes el flex la
+   ensanchaba y el texto quedaba pegado a la izquierda); queda centrada. */
+.reader.expanded.fs-mode-book .page-stage{justify-content:center}
+.reader.expanded.fs-mode-book .paper:not(.sheet-mode){flex:0 1 min(840px,100%);width:min(840px,100%);min-width:0;margin-left:auto;margin-right:auto}
+/* Modo horizontal: cada página es una columna centrada (~760px); el
+   contenedor vuelve a ocupar todo el ancho (sin el límite de 840px de
+   la regla general, que con este relleno colapsaba el contenido) y su
+   relleno lateral centra la primera página en pantalla ancha; el
+   ajuste por página (scroll-snap) centra las demás al pasar. */
+.reader.expanded.fs-mode-horizontal .paper:not(.sheet-mode){--fs-col:min(760px,calc(100vw - 48px));width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:calc((100vw - var(--fs-col))/2);padding-right:calc((100vw - var(--fs-col))/2);scroll-padding-left:calc((100vw - var(--fs-col))/2);scroll-padding-right:calc((100vw - var(--fs-col))/2)}
+.reader.expanded.fs-mode-horizontal .paper:not(.sheet-mode)>[data-page-section]{flex:0 0 var(--fs-col);width:var(--fs-col);max-width:var(--fs-col);padding-left:clamp(28px,6vw,64px);padding-right:clamp(28px,6vw,64px)}
+.reader.expanded.fs-mode-horizontal.fs-joined .paper:not(.sheet-mode)>[data-page-section]{width:var(--fs-col)}
+/* Vertical con páginas juntas: sin separación entre páginas, pero el
+   texto conserva su margen de libro dentro de la columna centrada. */
+.reader.expanded.fs-mode-vertical.fs-joined .paper:not(.sheet-mode){padding-left:0;padding-right:0}
+.reader.expanded.fs-mode-vertical.fs-joined .paper:not(.sheet-mode)>[data-page-section]{padding-left:clamp(28px,7vw,72px);padding-right:clamp(28px,7vw,72px)}
+/* Móvil: margen pequeño y simétrico, sin perder espacio de lectura. */
+@media(max-width:860px){
+  .paper:not(.sheet-mode){padding-left:22px;padding-right:22px}
+  .reader.expanded .paper:not(.sheet-mode){padding-left:24px;padding-right:24px}
+  .reader.expanded.fs-mode-horizontal .paper:not(.sheet-mode){--fs-col:calc(100vw - 32px)}
+  .reader.expanded.fs-mode-horizontal .paper:not(.sheet-mode)>[data-page-section]{padding-left:24px;padding-right:24px}
+  .reader.expanded.fs-mode-vertical.fs-joined .paper:not(.sheet-mode)>[data-page-section]{padding-left:24px;padding-right:24px}
+}
 </style>
 </head>
 <body>
