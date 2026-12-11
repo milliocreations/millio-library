@@ -370,9 +370,10 @@ mark.hl-flash{outline:2.5px solid var(--accent);outline-offset:1px}
    juntas, como ReadEra—. Todo se recuerda en el dispositivo
    (readerSettings). */
 .reader-settings-btn{font-size:17px;line-height:1;padding:8px 11px;flex-shrink:0}
-.reader.expanded .reader-settings-btn{margin-left:auto}
-.reader-settings{position:absolute;top:calc(100% + 8px);right:10px;z-index:90;width:min(320px,calc(100vw - 20px));max-height:calc(100dvh - 96px);overflow-y:auto;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.28);padding:14px}
-.reader-settings[hidden]{display:none}
+.reader.expanded .reader-bar .reader-search-btn{margin-left:auto}
+.reader.expanded .reader-bar .reader-settings-btn:not(.reader-search-btn){margin-left:0}
+.reader-settings,.reader-search{position:absolute;top:calc(100% + 8px);right:10px;z-index:90;width:min(320px,calc(100vw - 20px));max-height:calc(100dvh - 96px);overflow-y:auto;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.28);padding:14px}
+.reader-settings[hidden],.reader-search[hidden]{display:none}
 .reader-settings-title{font-size:15px;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
 .reader-settings-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:12px 0 7px}
 .reader-settings-label:first-of-type{margin-top:0}
@@ -381,6 +382,31 @@ mark.hl-flash{outline:2.5px solid var(--accent);outline-offset:1px}
 .reader-settings-opts button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .reader-settings-opts button[aria-pressed="true"]::after{content:"✓";margin-left:auto;font-weight:800}
 .reader-settings-note{font-size:12px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+/* BUSCADOR 🔍 DEL LECTOR (al costado del ⚙️, mismo tipo y tamaño):
+   panel gemelo del de ajustes para buscar una palabra dentro del
+   documento —resultados con su página; tocar uno salta a esa página
+   y resalta la palabra— o escribir un número de página e ir directo.
+   Funciona en vista texto y hoja A4, lector normal y pantalla
+   completa (ver runReaderSearch() y goToSearchResult()). */
+.reader-search{width:min(380px,calc(100vw - 20px))}
+.reader-search-form{display:flex;gap:8px}
+.reader-search-form input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:10px 12px;color:var(--text);font-size:14px;outline:none}
+.reader-search-form input:focus{border-color:var(--accent)}
+.reader-search-hint{font-size:12px;line-height:1.5;color:var(--muted);margin:9px 0 0}
+.reader-search-results{display:flex;flex-direction:column;gap:6px;max-height:min(46dvh,380px);overflow-y:auto;margin-top:10px}
+.reader-search-results:empty{margin-top:0}
+.reader-search-result{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:11px;padding:9px 11px;font-size:13px;line-height:1.45;cursor:pointer}
+.reader-search-result:hover,.reader-search-result:focus-visible{border-color:var(--accent);outline:none}
+.reader-search-result .rs-page{display:block;font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.reader-search-result mark{background:#FFE58A;color:inherit;padding:0 1px;border-radius:2px}
+[data-theme="dark"] .reader-search-result mark{color:#17181B}
+.reader-search-empty{font-size:13px;line-height:1.5;color:var(--muted);margin:4px 2px}
+/* La palabra encontrada, resaltada sobre el documento: amarillo
+   fuerte con contorno MiCs en texto; translúcido sobre la hoja A4,
+   como los subrayados, para no tapar la letra impresa. */
+mark.search-hit{background:#FFD23F;outline:2px solid var(--accent);outline-offset:1px;border-radius:3px;color:inherit;padding:0 1px}
+[data-theme="dark"] mark.search-hit{color:#17181B}
+.sheet-text mark.search-hit{background:rgba(255,196,0,.55);color:transparent;outline:1.5px solid rgba(0,81,255,.85);padding:0}
 /* MODOS DE PANTALLA COMPLETA.
    Libro: una página, sin deslizar dentro de ella. Horizontal: las
    páginas en fila con desplazamiento lateral y ajuste por página.
@@ -662,6 +688,20 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
 @media(max-width:600px){
   .hero h2{white-space:normal;text-wrap:balance;font-size:clamp(23px,6.8vw,28px)}
 }
+/* Y el texto de bienvenida bajo el saludo («Organiza tus libros en
+   carpetas…») también va en UNA línea en pantalla ancha (PC): antes su
+   ancho máximo de 560px lo partía en dos aunque sobrara sitio. Ahora
+   usa todo el ancho disponible y su letra es fluida según el ancho
+   real del bloque (cqw, ya sin la barra lateral), encogiéndose lo
+   justo para caber junto al botón «Ver código editable» sin chocar
+   con él; si la ventana se estrecha, el botón baja a la derecha y el
+   texto conserva su línea. Solo en pantallas estrechas (móvil y
+   tablet vertical) se reparte en varias líneas como siempre. */
+.hero-home>div{min-width:0}
+.hero-home .btn{margin-left:auto;flex-shrink:0}
+@container (min-width:860px){
+  .hero-home p{max-width:none;white-space:nowrap;font-size:clamp(11.5px,1.12cqw,13.5px)}
+}
 </style>
 </head>
 <body>
@@ -779,7 +819,7 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
     <!-- LIBRARY VIEW -->
     <section class="view active" id="view-library">
       <div class="content">
-        <div class="hero">
+        <div class="hero hero-home">
           <div>
             <h2>Hola, Emilio. Tu biblioteca <em>Millio</em> está lista.</h2>
             <p>Organiza tus libros en carpetas, léelos aquí mismo y subraya lo importante. Cada subrayado guarda su página para que puedas volver a él en un clic.</p>
@@ -842,6 +882,16 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
         <button class="btn fs-btn" id="fsBtn" onclick="toggleFullscreen()" aria-pressed="false" title="Leer en pantalla completa para ver más texto">⛶ Pantalla completa</button>
         <button class="btn" id="saveDocBtn" onclick="saveDocument()" title="Descarga una copia a este dispositivo. Para sincronizar con Drive no hace falta: con tu sesión iniciada se actualiza solo en la carpeta «Millio Library» de tu Drive">⬇ Descargar copia</button>
         <button class="btn primary" id="hlNavBtn" onclick="showView('highlights',document.querySelector('[data-nav=highlights]'));closeReader(true)">🖍️ Mis subrayados</button>
+        <button type="button" class="btn reader-settings-btn reader-search-btn" id="readerSearchBtn" aria-haspopup="true" aria-expanded="false" aria-controls="readerSearchPanel" aria-label="Buscar en el documento" title="Buscar en el documento">🔍</button>
+        <div class="reader-search" id="readerSearchPanel" role="dialog" aria-label="Buscar en el documento" hidden>
+          <p class="reader-settings-title">Buscar en el documento</p>
+          <form class="reader-search-form" id="readerSearchForm">
+            <input id="readerSearchInput" type="search" placeholder="Palabra o número de página…" autocomplete="off" enterkeyhint="search" aria-label="Palabra o número de página">
+            <button type="submit" class="btn primary">Buscar</button>
+          </form>
+          <p class="reader-search-hint" id="readerSearchHint">Escribe una palabra para ver dónde aparece, o un número para ir a esa página.</p>
+          <div class="reader-search-results" id="readerSearchResults" aria-label="Resultados de búsqueda"></div>
+        </div>
         <button type="button" class="btn reader-settings-btn" id="readerSettingsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="readerSettingsPanel" aria-label="Ajustes del lector" title="Ajustes del lector">⚙️</button>
         <div class="reader-settings" id="readerSettingsPanel" role="dialog" aria-label="Ajustes del lector" hidden>
           <p class="reader-settings-title">Ajustes del lector</p>
@@ -876,7 +926,7 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
         <div class="page-stage" id="pageStage">
           <article class="paper" id="paper"></article>
         </div>
-        <p class="edge-hint">Toca el tercio izquierdo de la pantalla para retroceder y el derecho para avanzar · En ⚙️ eliges vista en texto u hoja A4 y cómo se lee en pantalla completa</p>
+        <p class="edge-hint">Toca el tercio izquierdo de la pantalla para retroceder y el derecho para avanzar · Con 🔍 buscas una palabra o vas a una página · En ⚙️ eliges vista en texto u hoja A4 y cómo se lee en pantalla completa</p>
         <div class="pager">
           <button class="btn" onclick="turnPage(-1)">← Anterior</button>
           <span class="page-ind" id="pageInd">Página 1 de 1</span>
@@ -957,6 +1007,7 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
     <li><strong>Viñetas y responsive:</strong> la rejilla <code>.grid</code> usa viñetas compactas con media queries por ancho y <code>orientation</code> más la función <code>fitGridColumns()</code>, que mide el ancho real de la rejilla al cargar, al redimensionar y al girar, y fija las columnas: 3 en vertical en teléfono, 5 en horizontal en teléfono (se reconoce por el alto ≤500px al girar), 4 en vertical y 6 en horizontal en tablet, fluida en laptop.</li>
     <li><strong>Barra lateral:</strong> busca <code>toggleSidebarVisibility()</code> y la clase <code>.sidebar-collapsed</code> — el icono de panel (rectángulo con franja izquierda, tipo ChatGPT web) está en la barra superior, dentro de la propia barra y en el lector; en escritorio oculta la barra y ensancha el contenido, en móvil abre/cierra el panel superpuesto. Además, un listener de clic en <code>document</code> EN FASE DE CAPTURA la cierra cuando el clic cae fuera de la barra y no es el propio botón: en captura decide con el DOM intacto, antes de que cualquier onclick repinte el interior y desconecte el botón pulsado (en burbuja, ese clic interno podía leerse como «fuera» en algunos navegadores y el pliegue fallaba). <strong>En pantalla completa</strong> la barra sale como cajón superpuesto sobre el lector (<code>.fs-overlay-open</code> con velo <code>body.fs-sidebar-open::after</code>, por encima de la capa <code>.expanded</code>): antes el botón alternaba el estado debajo de esa capa y no se veía nada. El botón de panel la abre sin salir de pantalla completa; el mismo botón dentro de la barra, un toque en el velo o Esc la cierran y vuelves a leer, sin pasar página por tercios; y navegar desde ahí (Biblioteca, subrayados, una categoría o un formato) sale de pantalla completa y del lector para mostrar el destino. <strong>Categorías plegables:</strong> el conjunto <code>collapsedCats</code> y la función <code>toggleCatCollapse()</code> — cada flecha ▾ lleva <code>data-cat-toggle</code> con el índice de su categoría y un listener delegado en <code>#catTree</code> la pliega o despliega sin cambiar la selección y sin depender del nombre entrecomillado. <strong>Favoritos:</strong> la estrella de cada portada (esquina superior izquierda, opuesta a la papelera) llama a <code>toggleFavorite()</code> y alterna el campo <code>fav</code> del libro; la etiqueta de formato va en la esquina inferior derecha para no chocar con ninguno de los dos botones.</li>
     <li><strong>Pantalla completa:</strong> busca <code>toggleFullscreen()</code>, <code>readerSettings</code> y los estilos <code>.reader.expanded</code> — es una capa propia que cubre toda la pantalla, sin la Fullscreen API del navegador (que en el visor de la app y en Safari móvil podía congelar la vista). El botón ⚙️ de arriba a la derecha del lector elige la vista —texto por defecto u hoja A4 en PDF subidos—, el modo de pantalla completa —libro página a página, desplazamiento vertical u horizontal— y si las páginas van con márgenes o juntas; la elección se recuerda en el dispositivo (<code>millioReaderSettings</code>). Sin flechas sobre el documento: un toque corto en el tercio izquierdo o derecho de la pantalla pasa página en cualquier modo, sin interferir con seleccionar texto ni con tocar un subrayado (el gesto se detecta con <code>pointerdown</code>/<code>pointerup</code> sobre todo el lector, no solo con el clic dentro de la hoja). En modo libro y horizontal la hoja A4 se ajusta entera al alto de la pantalla (<code>sheetFitWidth()</code>) y el paginador es una pastilla con el número de página. En PDF solo se dibujan la hoja visible y las vecinas (<code>queueSheetPage()</code> con IntersectionObserver; las lejanas liberan su lienzo), en texto las páginas fuera de pantalla no se maquetan (<code>content-visibility</code>), y subrayar repinta solo su página (<code>refreshHighlightPage()</code>), nunca el libro entero.</li>
+    <li><strong>Buscador en el documento:</strong> la lupa 🔍 al costado del ⚙️ (<code>toggleReaderSearch()</code>) abre un panel gemelo del de ajustes: <code>runReaderSearch()</code> busca la palabra sobre el texto extraído sin distinguir mayúsculas ni acentos y lista los resultados con su página; tocar uno (<code>goToSearchResult()</code>) salta a esa página y resalta la palabra con <code>applySearchHit()</code> —también sobre la hoja A4, en su capa de texto—, y si escribes solo un número, <code>goToReaderPage()</code> va directo a esa página. Vale en lector normal y en pantalla completa, sin interferir con subrayar ni con pasar página por tercios.</li>
     <li><strong>Cuenta de Google y Drive:</strong> busca <code>loginWithGoogle()</code> y <code>syncDocumentsToDrive()</code> — con sesión iniciada, cada documento que subes se guarda completo y ya modificado con tus subrayados (<code>buildModifiedDocument()</code>, el mismo archivo de «Descargar copia») en la carpeta VISIBLE «Millio Library» de tu Drive (permiso <code>drive.file</code>, solo archivos de la app; <code>ensureDriveFolder()</code>), para que puedas verlo y abrirlo allí; la copia del original y un JSON (<code>syncSnapshot()</code>) con categorías, subrayados, favoritos y avance van en la carpeta privada invisible (<code>drive.appdata</code>). La cuenta se recuerda en este navegador (<code>rememberedAccount()</code>) y la sesión se reconecta sola al volver; el botón «atrás» deshace niveles (pantalla completa → lector → biblioteca) gracias al historial (<code>navPush()</code>). Al iniciar sesión, la biblioteca local y la de Drive se <strong>fusionan sin perder documentos</strong> (<code>applySnapshot()</code> es una unión; no se guarda nada hasta terminar de leer Drive, <code>driveReady</code>), y si un documento completo está en Drive sin ficha en la biblioteca —en la carpeta visible o en la privada—, <code>rescueOrphanDocuments()</code> lo recupera y vuelve a aparecer.</li>
   </ul>
   <p>Descarga una copia del código de esta página para guardarla y editarla donde quieras:</p>
@@ -1001,7 +1052,7 @@ let highlights=[
 /* ============ ESTADO ============ */
 let activeCat="ALL", activeSub=null, activeFormat="ALL", hlFilter="ALL";
 let collapsedCats=new Set();
-let currentBook=null, currentPage=0, readerSize=17, hlColor="y", themeMode="system", pendingFocusHl=null, pendingFocusScroll=false;
+let currentBook=null, currentPage=0, readerSize=17, hlColor="y", themeMode="system", pendingFocusHl=null, pendingFocusScroll=false, pendingSearchHit=null;
 /* Ajustes del lector (⚙️): vista del documento —texto extraído por
    defecto, hoja A4 como opción en los PDF subidos—, modo de pantalla
    completa libro / vertical / horizontal y páginas con márgenes o
@@ -2302,6 +2353,7 @@ function confirmDeleteBook(){
 function openBook(id, page, focusHlId){
   const wasOpen=document.getElementById("view-reader").classList.contains("open");
   currentBook=books.find(b=>b.id===id); if(!currentBook) return;
+  resetReaderSearch();
   if(!wasOpen&&!_applyingPop) navPush("reader");
   currentPage=Math.min(page||0, currentBook.pages.length-1);
   if(focusHlId){ pendingFocusHl=focusHlId; pendingFocusScroll=true; }
@@ -2316,7 +2368,7 @@ function openBook(id, page, focusHlId){
   renderPage(); if(typeof updateFsBtn==="function") updateFsBtn(); window.scrollTo({top:0});
 }
 function closeReaderUI(silent){
-  closeReaderSettings();
+  closeReaderSettings(); resetReaderSearch();
   exitFullscreenIfActive(true);
   disconnectSheetObserver(); _spySections=[];
   hideHlbar(); const _sb=document.getElementById("selbar"); if(_sb) _sb.style.display="none";
@@ -2444,13 +2496,288 @@ function toggleReaderSettings(){
   const btn=document.getElementById("readerSettingsBtn");
   if(!panel) return;
   const willOpen=panel.hidden;
+  if(willOpen) closeReaderSearch();
   panel.hidden=!willOpen;
   if(btn) btn.setAttribute("aria-expanded",willOpen?"true":"false");
   if(willOpen) applyReaderSettings();
 }
+/* ============ BUSCADOR 🔍 EN EL DOCUMENTO ============
+   Al costado del ⚙️, con el mismo tipo y tamaño de botón. Al tocarla
+   se abre un panel gemelo del de ajustes: escribes una palabra y
+   salen los resultados con su página (tocar uno salta a esa página
+   y resalta la palabra sobre el documento), o escribes un número de
+   página y vas directo a ella. Busca sobre el texto extraído
+   (currentBook.pages), que existe igual en vista texto y en hoja
+   A4, sin distinguir mayúsculas ni acentos («programacion» encuentra
+   «Programación»). El resaltado se pinta como <mark class="search-hit">
+   envolviendo la coincidencia en el DOM ya pintado —en la hoja A4,
+   dentro de los fragmentos de la capa de texto invisible, con color
+   translúcido como los subrayados— y queda guardado en
+   pendingSearchHit para repintarse solo si la vista se redibuja
+   (cambio de letra/zoom, subrayar esa página, pasar de texto a A4).
+   No toca los subrayados guardados ni el gesto de pasar página por
+   tercios: el panel vive dentro de la barra del lector, que ese
+   gesto ya ignora, y tocar fuera solo lo cierra, sin pasar página. */
+let _searchResults=[], _searchQuery="", _searchTimer=null, _searchIndex=null;
+function closeReaderSearch(){
+  const panel=document.getElementById("readerSearchPanel");
+  const btn=document.getElementById("readerSearchBtn");
+  if(panel) panel.hidden=true;
+  if(btn) btn.setAttribute("aria-expanded","false");
+}
+function resetReaderSearch(){
+  closeReaderSearch();
+  pendingSearchHit=null; _searchResults=[]; _searchQuery=""; _searchIndex=null;
+  const input=document.getElementById("readerSearchInput"); if(input) input.value="";
+  const box=document.getElementById("readerSearchResults"); if(box) box.innerHTML="";
+  clearSearchHitMarks();
+}
+function toggleReaderSearch(){
+  const panel=document.getElementById("readerSearchPanel");
+  const btn=document.getElementById("readerSearchBtn");
+  if(!panel) return;
+  const willOpen=panel.hidden;
+  if(willOpen){
+    closeReaderSettings();
+    const hint=document.getElementById("readerSearchHint");
+    if(hint&&currentBook) hint.textContent="Escribe una palabra para ver dónde aparece, o un número del 1 al "+currentBook.pages.length+" para ir a esa página.";
+  }
+  panel.hidden=!willOpen;
+  if(btn) btn.setAttribute("aria-expanded",willOpen?"true":"false");
+  if(willOpen){
+    const input=document.getElementById("readerSearchInput");
+    if(input){ input.focus(); input.select(); if(input.value.trim()) runReaderSearch(); }
+  }
+}
+/* Normaliza para buscar: minúsculas, sin acentos y con los espacios
+   colapsados, guardando en map la posición original de cada letra
+   para poder resaltar la coincidencia tal cual está escrita. */
+function _searchNorm(text){
+  let norm="", map=[];
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(/\s/.test(ch)){
+      if(norm&&!norm.endsWith(" ")){ norm+=" "; map.push(i); }
+      continue;
+    }
+    const d=ch.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    for(const c of d){ norm+=c; map.push(i); }
+  }
+  if(norm.endsWith(" ")){ norm=norm.slice(0,-1); map.pop(); }
+  return {norm:norm,map:map};
+}
+function _findSearch(text, query){
+  const hay=_searchNorm(text), nd=_searchNorm(query);
+  if(!nd.norm) return null;
+  const idx=hay.norm.indexOf(nd.norm);
+  if(idx===-1) return null;
+  return [hay.map[idx], hay.map[idx+nd.norm.length-1]+1];
+}
+/* Último recurso en la hoja A4: ignorar también los espacios, por si
+   el PDF dibuja la palabra partida en fragmentos («TE Ó RICO»). */
+function _findSearchNoSpaces(text, query){
+  function strip(s){ const n=_searchNorm(s); let norm="",map=[]; for(let i=0;i<n.norm.length;i++){ if(n.norm[i]!==" "){ norm+=n.norm[i]; map.push(n.map[i]); } } return {norm:norm,map:map}; }
+  const hay=strip(text), nd=strip(query);
+  if(!nd.norm) return null;
+  const idx=hay.norm.indexOf(nd.norm);
+  if(idx===-1) return null;
+  return [hay.map[idx], hay.map[idx+nd.norm.length-1]+1];
+}
+/* Índice normalizado del libro abierto, creado una sola vez por
+   documento: buscar en cada tecla no vuelve a normalizar 300 páginas. */
+function _readerSearchIndex(){
+  if(!currentBook) return null;
+  if(_searchIndex&&_searchIndex.bookId===currentBook.id&&_searchIndex.pages===currentBook.pages.length) return _searchIndex.data;
+  const data=currentBook.pages.map(paras=>(paras||[]).map(p=>_searchNorm(p)));
+  _searchIndex={bookId:currentBook.id,pages:currentBook.pages.length,data:data};
+  return data;
+}
+function runReaderSearch(){
+  const input=document.getElementById("readerSearchInput");
+  const box=document.getElementById("readerSearchResults");
+  const hint=document.getElementById("readerSearchHint");
+  if(!input||!box||!currentBook) return;
+  const q=input.value.trim();
+  _searchQuery=q; _searchResults=[];
+  const total=currentBook.pages.length;
+  if(!q){
+    box.innerHTML="";
+    if(hint) hint.textContent="Escribe una palabra para ver dónde aparece, o un número del 1 al "+total+" para ir a esa página.";
+    return;
+  }
+  /* Solo un número: es una página, no una palabra */
+  if(/^\d+$/.test(q)){
+    const n=parseInt(q,10);
+    if(hint) hint.textContent="Número de página: pulsa «Buscar» o toca el resultado para ir directo.";
+    box.innerHTML=(n>=1&&n<=total)
+      ? '<button type="button" class="reader-search-result" data-goto-page="'+(n-1)+'"><span class="rs-page">Ir a la página '+n+'</span>Este documento tiene '+total+' páginas.</button>'
+      : '<p class="reader-search-empty">Este documento tiene '+total+' páginas: escribe un número del 1 al '+total+'.</p>';
+    return;
+  }
+  if(q.length<2){
+    box.innerHTML='<p class="reader-search-empty">Escribe al menos 2 letras para buscar la palabra.</p>';
+    return;
+  }
+  const nd=_searchNorm(q);
+  const index=_readerSearchIndex();
+  let found=0;
+  const MAX=80;
+  for(let pi=0;pi<index.length&&_searchResults.length<MAX;pi++){
+    for(let i=0;i<index[pi].length&&_searchResults.length<MAX;i++){
+      const hay=index[pi][i];
+      let from=0, idx;
+      while((idx=hay.norm.indexOf(nd.norm,from))!==-1&&_searchResults.length<MAX){
+        found++;
+        _searchResults.push({page:pi,para:i,start:hay.map[idx],end:hay.map[idx+nd.norm.length-1]+1});
+        from=idx+Math.max(1,nd.norm.length);
+      }
+    }
+  }
+  if(!_searchResults.length){
+    if(hint) hint.textContent="Sin resultados para «"+q+"» en este documento.";
+    box.innerHTML='<p class="reader-search-empty">No aparece «'+esc(q)+'». Prueba con otra palabra; no importan las mayúsculas ni los acentos.</p>';
+    return;
+  }
+  if(hint) hint.textContent=_searchResults.length+(found>=MAX?"+":"")+" resultado"+(_searchResults.length===1?"":"s")+" para «"+q+"» · Toca uno para ir a su página.";
+  box.innerHTML=_searchResults.map(function(r,k){
+    const para=(currentBook.pages[r.page]||[])[r.para]||"";
+    const s=Math.max(0,r.start-55), e=Math.min(para.length,r.end+55);
+    const snippet=(s>0?"…":"")+esc(para.slice(s,r.start))+"<mark>"+esc(para.slice(r.start,r.end))+"</mark>"+esc(para.slice(r.end,e))+(e<para.length?"…":"");
+    return '<button type="button" class="reader-search-result" data-result="'+k+'"><span class="rs-page">Página '+(r.page+1)+'</span>'+snippet+'</button>';
+  }).join("");
+}
+function clearSearchHitMarks(){
+  document.querySelectorAll("#paper mark.search-hit").forEach(function(m){
+    const p=m.parentNode; if(!p) return;
+    while(m.firstChild) p.insertBefore(m.firstChild,m);
+    m.remove(); p.normalize();
+  });
+}
+/* Envuelve el tramo [start,end) del texto de un elemento en un
+   <mark class="search-hit">, cruzando los nodos que haga falta (la
+   palabra puede estar partida por un subrayado ya creado). */
+function _wrapSearchHit(el, start, end){
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  const nodes=[]; let pos=0, n;
+  while((n=walker.nextNode())){ nodes.push({node:n,start:pos,end:pos+n.nodeValue.length}); pos+=n.nodeValue.length; }
+  let first=null;
+  for(let i=nodes.length-1;i>=0;i--){
+    const seg=nodes[i];
+    const s=Math.max(start,seg.start), e=Math.min(end,seg.end);
+    if(e<=s) continue;
+    let node=seg.node;
+    const ls=s-seg.start, le=e-seg.start;
+    if(le<node.nodeValue.length) node.splitText(le);
+    if(ls>0) node=node.splitText(ls);
+    const mark=document.createElement("mark");
+    mark.className="search-hit";
+    node.parentNode.insertBefore(mark,node);
+    mark.appendChild(node);
+    first=mark;
+  }
+  return first;
+}
+/* Pinta el resaltado pendiente sobre la vista actual (texto u hoja
+   A4). Si la hoja de esa página aún no se dibujó, la pide y el
+   resaltado se pinta en cuanto esté (ver renderSheetPage). */
+function applySearchHit(){
+  if(!pendingSearchHit||!currentBook) return false;
+  const paper=document.getElementById("paper");
+  if(!paper) return false;
+  clearSearchHitMarks();
+  const pi=pendingSearchHit.page;
+  let first=null;
+  if(isSheetBook()){
+    const sheetEl=paper.querySelector('[data-sheet="'+pi+'"]');
+    if(!sheetEl) return false;
+    if(!sheetEl.classList.contains("rendered")){ queueSheetPage(pi,_contGen); return false; }
+    const st=sheetPageText(pi);
+    const r=_findSearch(st.text,pendingSearchHit.query)||_findSearchNoSpaces(st.text,pendingSearchHit.query);
+    if(!r) return false;
+    st.ranges.forEach(function(rg,idx){
+      const s=Math.max(r[0],rg.start), e=Math.min(r[1],rg.end);
+      if(e<=s) return;
+      const span=sheetEl.querySelector('span[data-item="'+idx+'"]');
+      if(span){ const m=_wrapSearchHit(span,s-rg.start,e-rg.start); if(m&&!first) first=m; }
+    });
+  }else{
+    const sec=paper.querySelector('[data-page-section="'+pi+'"]');
+    if(!sec) return false;
+    let pEl=null, start=pendingSearchHit.start, end=pendingSearchHit.end;
+    if(Number.isInteger(pendingSearchHit.para)) pEl=sec.querySelector('p[data-para="'+pendingSearchHit.para+'"]');
+    if(!pEl){
+      const paras=currentBook.pages[pi]||[];
+      for(let i=0;i<paras.length;i++){
+        const r=_findSearch(paras[i],pendingSearchHit.query);
+        if(r){ pEl=sec.querySelector('p[data-para="'+i+'"]'); start=r[0]; end=r[1]; break; }
+      }
+    }
+    if(!pEl) return false;
+    first=_wrapSearchHit(pEl,start,end);
+  }
+  if(!first) return false;
+  if(pendingSearchHit.scroll){
+    pendingSearchHit.scroll=false;
+    const el=first;
+    setTimeout(function(){ el.scrollIntoView({block:"center",inline:"center",behavior:"auto"}); },60);
+  }
+  return true;
+}
+/* Salto a una página (número escrito o resultado tocado), en lector
+   normal y en pantalla completa, en cualquiera de sus modos. */
+function goToReaderPage(pi, hit){
+  if(!currentBook) return;
+  pi=Math.max(0,Math.min(pi,currentBook.pages.length-1));
+  closeReaderSearch();
+  const bar=document.getElementById("selbar"); if(bar) bar.style.display="none";
+  hideHlbar();
+  if(window.getSelection) window.getSelection().removeAllRanges();
+  pendingSearchHit=hit||null;
+  if(!hit) clearSearchHitMarks();
+  currentPage=pi; updatePagerUI();
+  if(isFullscreenActive()&&readerSettings.mode!=="book"){
+    scrollToPageSection(pi,false);
+    if(isSheetBook()) queueSheetPage(pi,_contGen);
+    requestAnimationFrame(function(){ applySearchHit(); });
+  }else{
+    renderPage();
+    if(!hit&&!isFullscreenActive()) window.scrollTo({top:0});
+  }
+}
+function goToSearchResult(k){
+  const r=_searchResults[k];
+  if(!r) return;
+  goToReaderPage(r.page,{page:r.page,para:r.para,start:r.start,end:r.end,query:_searchQuery,scroll:true});
+}
 (function(){
   const btn=document.getElementById("readerSettingsBtn");
   if(btn) btn.addEventListener("click",function(e){ e.stopPropagation(); toggleReaderSettings(); });
+  const searchBtn=document.getElementById("readerSearchBtn");
+  if(searchBtn) searchBtn.addEventListener("click",function(e){ e.stopPropagation(); toggleReaderSearch(); });
+  const searchInput=document.getElementById("readerSearchInput");
+  if(searchInput) searchInput.addEventListener("input",function(){
+    clearTimeout(_searchTimer);
+    _searchTimer=setTimeout(runReaderSearch,180);
+  });
+  const searchForm=document.getElementById("readerSearchForm");
+  if(searchForm) searchForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!currentBook) return;
+    runReaderSearch();
+    const q=(searchInput?searchInput.value:"").trim();
+    if(/^\d+$/.test(q)){
+      const n=parseInt(q,10);
+      if(n>=1&&n<=currentBook.pages.length) goToReaderPage(n-1,null);
+    }else if(_searchResults.length) goToSearchResult(0);
+  });
+  const searchResults=document.getElementById("readerSearchResults");
+  if(searchResults) searchResults.addEventListener("click",function(e){
+    const t=e.target&&e.target.closest?e.target.closest("[data-result],[data-goto-page]"):null;
+    if(!t) return;
+    e.stopPropagation();
+    if(t.hasAttribute("data-goto-page")) goToReaderPage(parseInt(t.getAttribute("data-goto-page"),10),null);
+    else goToSearchResult(parseInt(t.getAttribute("data-result"),10));
+  });
   document.querySelectorAll("[data-view-mode]").forEach(function(b){
     b.addEventListener("click",function(e){
       e.stopPropagation();
@@ -2479,11 +2806,11 @@ function toggleReaderSettings(){
     });
   });
   document.addEventListener("click",function(e){
-    const panel=document.getElementById("readerSettingsPanel");
-    if(!panel||panel.hidden) return;
     const t=e.target;
-    if(t&&t.closest&&(t.closest("#readerSettingsPanel")||t.closest("#readerSettingsBtn"))) return;
-    closeReaderSettings();
+    const panel=document.getElementById("readerSettingsPanel");
+    if(panel&&!panel.hidden&&!(t&&t.closest&&(t.closest("#readerSettingsPanel")||t.closest("#readerSettingsBtn")))) closeReaderSettings();
+    const searchPanel=document.getElementById("readerSearchPanel");
+    if(searchPanel&&!searchPanel.hidden&&!(t&&t.closest&&(t.closest("#readerSearchPanel")||t.closest("#readerSearchBtn")))) closeReaderSearch();
   });
   const readerEl=document.getElementById("view-reader");
   if(!readerEl) return;
@@ -2493,7 +2820,7 @@ function toggleReaderSettings(){
     return (sel&&!sel.isCollapsed)?sel.toString().trim().length:0;
   }
   function _isControl(t){
-    return !!(t&&t.closest&&t.closest('.reader-bar,button,a,input,select,textarea,#readerSettingsPanel,#selbar,#hlbar,mark[data-hl]'));
+    return !!(t&&t.closest&&t.closest('.reader-bar,button,a,input,select,textarea,#readerSettingsPanel,#readerSearchPanel,#selbar,#hlbar,mark[data-hl]'));
   }
   readerEl.addEventListener("pointerdown",function(e){
     if(tap){ tap=null; return; } /* segundo dedo: es un gesto, no un toque */
@@ -2521,6 +2848,8 @@ function toggleReaderSettings(){
     if(_selLen()>=2) return; /* se acaba de seleccionar texto */
     const panel=document.getElementById("readerSettingsPanel");
     if(panel&&!panel.hidden){ closeReaderSettings(); return; }
+    const searchPanel=document.getElementById("readerSearchPanel");
+    if(searchPanel&&!searchPanel.hidden){ closeReaderSearch(); return; }
     const paper=document.getElementById("paper");
     if(Math.abs(readerEl.scrollTop-g.readerTop)>4) return; /* la vista se desplazó */
     if(paper&&(Math.abs(paper.scrollLeft-g.paperLeft)>4||Math.abs(paper.scrollTop-g.paperTop)>4)) return;
@@ -2532,7 +2861,7 @@ function toggleReaderSettings(){
 })();
 /* En laptop también se sale con la tecla Esc */
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){ const panel=document.getElementById("readerSettingsPanel"); if(panel&&!panel.hidden){ closeReaderSettings(); return; } const _sb=document.getElementById("sidebar"); if(_sb&&_sb.classList.contains("fs-overlay-open")){ closeFsSidebarOverlay(); syncSidebarToggleUI(); return; } if(isFullscreenActive()) toggleFullscreen(); return; }
+  if(e.key==="Escape"){ const panel=document.getElementById("readerSettingsPanel"); if(panel&&!panel.hidden){ closeReaderSettings(); return; } const searchPanel=document.getElementById("readerSearchPanel"); if(searchPanel&&!searchPanel.hidden){ closeReaderSearch(); return; } const _sb=document.getElementById("sidebar"); if(_sb&&_sb.classList.contains("fs-overlay-open")){ closeFsSidebarOverlay(); syncSidebarToggleUI(); return; } if(isFullscreenActive()) toggleFullscreen(); return; }
   if(!currentBook||!document.getElementById("view-reader").classList.contains("open")) return;
   if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||"")) return;
   if(e.key==="ArrowRight") turnPage(1);
@@ -2753,7 +3082,7 @@ function renderPage(){
       paper.style.paddingLeft=side+"px"; paper.style.paddingRight=side+"px";
     }else{ paper.style.paddingLeft=""; paper.style.paddingRight=""; }
     const start=Math.max(0,Math.min(currentPage,currentBook.pages.length-1));
-    requestAnimationFrame(()=>{ if(gen===_contGen) scrollToPageSection(start,false); });
+    requestAnimationFrame(()=>{ if(gen===_contGen){ scrollToPageSection(start,false); applySearchHit(); } });
   }else{
     paper.style.paddingLeft=""; paper.style.paddingRight="";
     const paras=currentBook.pages[currentPage]||[];
@@ -2767,6 +3096,7 @@ function renderPage(){
     _spySections=Array.from(paper.querySelectorAll("[data-page-section]"));
   }
   focusPendingHl(paper);
+  if(!continuous) applySearchHit();
   updatePagerUI();
 }
 /* ============ HOJAS A4 (OPCIÓN EN ⚙️): LA PÁGINA REAL DEL PDF ============
@@ -2920,6 +3250,7 @@ async function renderSheetPage(pi, gen){
   sheetEl.classList.add("rendered");
   _sheetRendered.add(pi);
   if(pendingFocusHl) focusPendingHl(paper);
+  if(pendingSearchHit&&pendingSearchHit.page===pi) applySearchHit();
 }
 /* Cola de una en una: nunca se dibujan dos hojas a la vez compitiendo
    con el dedo que hace scroll o con un botón. */
@@ -2992,6 +3323,7 @@ async function renderSheetMode(){
     updatePagerUI();
     scrollToPageSection(start,false);
     queueSheetPage(start,gen); queueSheetPage(start+1,gen); queueSheetPage(start-1,gen);
+    if(pendingSearchHit) queueSheetPage(pendingSearchHit.page,gen);
     if(window.IntersectionObserver){
       _sheetObserver=new IntersectionObserver(function(entries){
         entries.forEach(function(en){
@@ -3030,6 +3362,7 @@ function refreshHighlightPage(pi){
     }
     /* Si la hoja no está dibujada, se dibujará ya con el subrayado. */
     focusPendingHl(paper);
+    applySearchHit();
     return true;
   }
   const sec=paper.querySelector('[data-page-section="'+pi+'"]');
@@ -3040,6 +3373,7 @@ function refreshHighlightPage(pi){
   sec.replaceWith(fresh);
   const idx=_spySections.indexOf(sec); if(idx!==-1) _spySections[idx]=fresh;
   focusPendingHl(paper);
+  applySearchHit();
   return true;
 }
 /* Ancla de un subrayado creado seleccionando sobre la hoja: página y
@@ -3081,6 +3415,8 @@ function turnPage(d){
   if(n<0||n>=currentBook.pages.length) return toast(n<0?"Ya estás en la primera página":"Fin del libro 🎉");
   const _bar=document.getElementById("selbar"); if(_bar) _bar.style.display="none";
   hideHlbar(); if(window.getSelection) window.getSelection().removeAllRanges();
+  /* Pasar página a mano apaga el resaltado de la búsqueda */
+  pendingSearchHit=null; clearSearchHitMarks();
   currentPage=n;
   if(isFullscreenActive()&&readerSettings.mode!=="book"){ updatePagerUI(); scrollToPageSection(n,true); return; }
   renderPage();
