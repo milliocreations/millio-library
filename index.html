@@ -142,6 +142,13 @@ label.drop{display:block}
 [data-theme="dark"] .guest-note.google-load-note{color:#ff9d8a}
 .guest-note.google-load-note.show{display:block}
 .guest-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+/* Dónde quedan los documentos en Drive: explicación visible con sesión */
+.guest-drive{display:none;margin-top:10px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 11px}
+.guest-card.logged .guest-drive{display:block}
+.guest-drive p{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 7px}
+.guest-drive p strong{color:var(--text)}
+.guest-drive a{font-size:12.5px;font-weight:800;text-decoration:none}
+.guest-drive a:hover{text-decoration:underline}
 /* MAIN */
 .main{min-width:0}
 .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -455,6 +462,11 @@ mark[data-hl]:active{filter:brightness(.92)}
 .sheet-text mark.b{background:rgba(116,178,255,.45)}
 .sheet-text mark.p{background:rgba(255,150,190,.48)}
 .sheet-text ::selection{background:rgba(53,111,240,.38)}
+/* Lectura continua de TEXTO: el navegador no maqueta las páginas fuera de
+   pantalla (content-visibility), así un libro de 300 páginas no bloquea
+   la vista ni hace lentos los botones. Las hojas A4 no lo usan: su alto
+   lo fija la proporción de la página y solo se dibujan las cercanas. */
+.paper:not(.sheet-mode) [data-page-section]{content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media(max-width:860px){
   .reader.expanded .paper.sheet-mode{padding:10px 8px 4px}
 }
@@ -483,9 +495,14 @@ mark[data-hl]:active{filter:brightness(.92)}
           <p class="guest-sub">Con tu cuenta de Google, tus documentos completos —con tus subrayados ya dentro—, categorías, favoritos y avance de lectura se guardan en tu Google Drive y se recuperan en cualquier dispositivo.</p>
           <button class="google-btn" id="googleLoginBtn" onclick="loginWithGoogle()" aria-busy="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg> <span id="googleLoginLabel">Cargando Google…</span></button>
           <p class="guest-note google-load-note" id="googleLoadNote" role="alert">No se pudo cargar Google. Revisa tu conexión o desactiva el bloqueador de anuncios/rastreadores de tu navegador para esta página, y pulsa «Reintentar cargar Google».</p>
-          <p class="guest-note">Cada documento se sube entero y modificado con tus subrayados, en su mismo formato (PDF, ePub o Word), a la carpeta privada de Millio Library en tu Drive. Sin sesión, todo sigue funcionando en este dispositivo.</p>
+          <p class="guest-note">Cada documento se sube entero y modificado con tus subrayados, en su mismo formato (PDF, ePub o Word), a la carpeta <strong>«Millio Library»</strong> de tu Google Drive (la verás en «Mi unidad»). La sincronización es automática: no hay que pulsar nada. Sin sesión, todo sigue funcionando en este dispositivo.</p>
         </div>
         <div class="guest-sync" id="guestSync"><span aria-hidden="true">☁</span> <span id="guestSyncText">Sincronización con Google Drive activada</span></div>
+        <div class="guest-drive" id="guestDrive">
+          <p><strong>¿Dónde están tus documentos?</strong> En tu Google Drive, en la carpeta <strong>«Millio Library»</strong> de «Mi unidad». Ahí va cada documento completo con tus subrayados dentro, en su mismo formato, y se actualiza solo unos segundos después de que subrayes, cambies un color o borres un subrayado.</p>
+          <p>No tienes que pulsar nada para sincronizar. El botón «Descargar copia» del lector es otra cosa: baja una copia del documento a este dispositivo.</p>
+          <a id="driveFolderLink" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">Abrir mi carpeta «Millio Library» en Drive ↗</a>
+        </div>
         <button class="guest-logout-btn" id="guestLogoutBtn" style="display:none" onclick="logoutGoogle()">Cerrar sesión</button>
       </div>
     </div>
@@ -599,7 +616,7 @@ mark[data-hl]:active{filter:brightness(.92)}
         <span id="fontSizeLabel" style="font-size:12.5px;font-weight:700;color:var(--muted);min-width:34px;text-align:center">17px</span>
         <button class="btn" onclick="changeFont(1)" aria-label="Aumentar tamaño de letra">A+</button>
         <button class="btn fs-btn" id="fsBtn" onclick="toggleFullscreen()" aria-pressed="false" title="Leer en pantalla completa para ver más texto">⛶ Pantalla completa</button>
-        <button class="btn" id="saveDocBtn" onclick="saveDocument()">💾 Guardar documento</button>
+        <button class="btn" id="saveDocBtn" onclick="saveDocument()" title="Descarga una copia a este dispositivo. Para sincronizar con Drive no hace falta: con tu sesión iniciada se actualiza solo en la carpeta «Millio Library» de tu Drive">⬇ Descargar copia</button>
         <button class="btn primary" id="hlNavBtn" onclick="showView('highlights',document.querySelector('[data-nav=highlights]'));closeReader(true)">🖍️ Mis subrayados</button>
       </div>
       <div class="reader-wrap">
@@ -622,7 +639,7 @@ mark[data-hl]:active{filter:brightness(.92)}
           <span class="page-ind" id="pageInd">Página 1 de 1</span>
           <button class="btn primary" onclick="turnPage(1)">Siguiente →</button>
         </div>
-        <p class="reader-foot-note" style="text-align:center;color:var(--muted);font-size:12.5px;margin-top:14px">Millio Library · MiCs — Lector sin edición. Con «Guardar documento» descargas este libro completo, con todas sus páginas, en su mismo formato (PDF, ePub o Word) y con tus subrayados ya aplicados dentro, para estudiarlo fuera de la web. Con tu sesión de Google iniciada, ese mismo documento completo y modificado se sube solo a tu Drive cada vez que cambian tus subrayados.</p>
+        <p class="reader-foot-note" style="text-align:center;color:var(--muted);font-size:12.5px;margin-top:14px">Millio Library · MiCs — Lector sin edición. Con «Descargar copia» bajas este libro completo a este dispositivo, con todas sus páginas, en su mismo formato (PDF, ePub o Word) y con tus subrayados ya aplicados dentro, para estudiarlo fuera de la web. Eso no es la sincronización: con tu sesión de Google iniciada, ese mismo documento completo y modificado se actualiza solo, sin pulsar nada, en la carpeta «Millio Library» de tu Google Drive cada vez que cambian tus subrayados.</p>
       </div>
     </section>
   </main>
@@ -695,8 +712,8 @@ mark[data-hl]:active{filter:brightness(.92)}
     <li><strong>Lector PDF / ePub / Word:</strong> se usa PDF.js, Mammoth.js y JSZip desde CDN, en la función <code>handleFile()</code>. Si un PDF trae la fuente incrustada sin el mapa de caracteres correcto (se lee «ProgramaciÛn», «Õndice», «INTRODUCCI"N»), la función <code>repairPdfItemStrs()</code> corrige esos acentos al extraer el texto, y <code>groupPdfPageParas()</code> agrupa los fragmentos por líneas y párrafos para que el índice no salga fundido en un solo bloque. Si la fuente dibuja cada vocal acentuada como fragmento aparte, <code>pdfSepAfter()</code> decide por la geometría si dos fragmentos van pegados o con espacio, para que no salga «TE Ó RICO» en vez de «TEÓRICO». <strong>Hojas A4:</strong> un PDF subido se lee como la página real del documento — <code>renderSheetMode()</code> dibuja cada página con PDF.js en una hoja blanca con su proporción y maquetación originales, y <code>buildSheetTextLayer()</code> coloca encima una capa de texto invisible y seleccionable para subrayar sobre la propia página (el ancla de esos subrayados la captura <code>captureSheetAnchor()</code>); en ese modo, A− / A+ son el zoom de la hoja. En la hoja los colores de subrayado van translúcidos (reglas <code>.sheet-text mark.*</code>): la capa va sobre el lienzo y un fondo opaco taparía la letra impresa. Los ePub, los Word y los libros de ejemplo sin archivo original siguen en la vista de texto.</li>
     <li><strong>Viñetas y responsive:</strong> la rejilla <code>.grid</code> usa viñetas compactas con media queries por ancho y <code>orientation</code> más la función <code>fitGridColumns()</code>, que mide el ancho real de la rejilla al cargar, al redimensionar y al girar, y fija las columnas: 3 en vertical en teléfono, 5 en horizontal en teléfono (se reconoce por el alto ≤500px al girar), 4 en vertical y 6 en horizontal en tablet, fluida en laptop.</li>
     <li><strong>Barra lateral:</strong> busca <code>toggleSidebarVisibility()</code> y la clase <code>.sidebar-collapsed</code> — el icono de panel (rectángulo con franja izquierda, tipo ChatGPT web) está en la barra superior, dentro de la propia barra y en el lector; en escritorio oculta la barra y ensancha el contenido, en móvil abre/cierra el panel superpuesto. Además, un listener de clic en <code>document</code> EN FASE DE CAPTURA la cierra cuando el clic cae fuera de la barra y no es el propio botón: en captura decide con el DOM intacto, antes de que cualquier onclick repinte el interior y desconecte el botón pulsado (en burbuja, ese clic interno podía leerse como «fuera» en algunos navegadores y el pliegue fallaba). <strong>Categorías plegables:</strong> el conjunto <code>collapsedCats</code> y la función <code>toggleCatCollapse()</code> — cada flecha ▾ lleva <code>data-cat-toggle</code> con el índice de su categoría y un listener delegado en <code>#catTree</code> la pliega o despliega sin cambiar la selección y sin depender del nombre entrecomillado. <strong>Favoritos:</strong> la estrella de cada portada (esquina superior izquierda, opuesta a la papelera) llama a <code>toggleFavorite()</code> y alterna el campo <code>fav</code> del libro; la etiqueta de formato va en la esquina inferior derecha para no chocar con ninguno de los dos botones.</li>
-    <li><strong>Pantalla completa:</strong> busca <code>toggleFullscreen()</code> y los estilos <code>.reader.expanded</code> — es una capa propia que cubre toda la pantalla, sin la Fullscreen API del navegador (que en el visor de la app y en Safari móvil podía congelar la vista). En este modo la barra del lector es una sola fila solo con volver, A− / A+ y «✕ Salir» (se ocultan título, «Guardar documento» y «Mis subrayados»), la fila de colores desaparece, la hoja pierde su marco y va a todo el ancho, y <code>renderPage()</code> pinta el libro en lectura continua — todas las páginas seguidas con su separador — para que quepa más texto de verdad, pero SIN congelar la pantalla: pinta al instante la página actual y añade el resto por trozos de 4 páginas en segundo plano (pintarlo todo de golpe en un solo innerHTML bloqueaba la vista con libros largos). Respeta el tamaño de letra de <code>--reader-size</code> (A− / A+).</li>
-    <li><strong>Cuenta de Google y Drive:</strong> busca <code>loginWithGoogle()</code> y <code>syncDocumentsToDrive()</code> — con sesión iniciada, cada documento que subes se guarda en la carpeta privada de la app en tu Drive completo y ya modificado con tus subrayados (<code>buildModifiedDocument()</code>, el mismo archivo de «Guardar documento»), más una copia del original para abrirlo igual en otro dispositivo (<code>restoreDocumentsFromDrive()</code>); un JSON (<code>syncSnapshot()</code>) guarda categorías, subrayados, favoritos y avance.</li>
+    <li><strong>Pantalla completa:</strong> busca <code>toggleFullscreen()</code> y los estilos <code>.reader.expanded</code> — es una capa propia que cubre toda la pantalla, sin la Fullscreen API del navegador (que en el visor de la app y en Safari móvil podía congelar la vista). En este modo la barra del lector es una sola fila solo con volver, A− / A+ y «✕ Salir» (se ocultan título, «Descargar copia» y «Mis subrayados»), la fila de colores desaparece, la hoja pierde su marco y va a todo el ancho, y la lectura es continua — todas las páginas seguidas con su separador — pero SIN congelar la pantalla: en PDF solo se dibujan la hoja visible y las vecinas (<code>queueSheetPage()</code> con IntersectionObserver; las lejanas liberan su lienzo), en texto las páginas fuera de pantalla no se maquetan (<code>content-visibility</code>), y subrayar repinta solo su página (<code>refreshHighlightPage()</code>), nunca el libro entero. Respeta el tamaño de letra de <code>--reader-size</code> (A− / A+).</li>
+    <li><strong>Cuenta de Google y Drive:</strong> busca <code>loginWithGoogle()</code> y <code>syncDocumentsToDrive()</code> — con sesión iniciada, cada documento que subes se guarda completo y ya modificado con tus subrayados (<code>buildModifiedDocument()</code>, el mismo archivo de «Descargar copia») en la carpeta VISIBLE «Millio Library» de tu Drive (permiso <code>drive.file</code>, solo archivos de la app; <code>ensureDriveFolder()</code>), para que puedas verlo y abrirlo allí; la copia del original y un JSON (<code>syncSnapshot()</code>) con categorías, subrayados, favoritos y avance van en la carpeta privada invisible (<code>drive.appdata</code>). La cuenta se recuerda en este navegador (<code>rememberedAccount()</code>) y la sesión se reconecta sola al volver; el botón «atrás» deshace niveles (pantalla completa → lector → biblioteca) gracias al historial (<code>navPush()</code>).</li>
   </ul>
   <p>Descarga una copia del código de esta página para guardarla y editarla donde quieras:</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" style="flex:1" onclick="downloadCode()">↓ Descargar index.html</button><button class="btn" onclick="closeModal('codeModal')">Cerrar</button></div>
@@ -757,7 +774,7 @@ function setThemeMode(m){ themeMode=m; applyTheme(); toast(m==="light"?"Tema cla
    en Google Drive (appDataFolder, permiso drive.appdata), como ReadEra
    Premium: a Drive se suben los DOCUMENTOS COMPLETOS ya modificados con
    tus subrayados dentro, en su mismo formato (PDF, ePub o Word) — el mismo
-   archivo que descarga «Guardar documento» — y se vuelven a subir cada vez
+   archivo que descarga «Descargar copia» — y se vuelven a subir cada vez
    que cambian los subrayados de ese libro. Además se guarda una copia del
    archivo original sin tocar, para que en otro dispositivo el libro se
    abra igual (hojas A4 en PDF) y puedas seguir subrayando o borrar un
@@ -765,9 +782,18 @@ function setThemeMode(m){ themeMode=m; applyTheme(); toast(m==="light"?"Tema cla
    guarda categorías, subrayados, favoritos, avance y qué archivo de Drive
    corresponde a cada libro. Sin sesión, el Modo invitado funciona igual. */
 const GOOGLE_CLIENT_ID="419045437889-ha0415o0mf4ogmbm5dc2eg3qviqhnot2.apps.googleusercontent.com";
-const DRIVE_SCOPE="openid email profile https://www.googleapis.com/auth/drive.appdata";
+/* drive.appdata = carpeta privada invisible (JSON y originales).
+   drive.file = solo los archivos que crea Millio Library: permite la
+   carpeta VISIBLE «Millio Library» en «Mi unidad», donde Emilio puede
+   ver y abrir sus documentos completos ya subrayados. No da acceso al
+   resto de su Drive. Al entrar la primera vez con este permiso, Google
+   pedirá aceptarlo una vez. */
+const DRIVE_SCOPE="openid email profile https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/drive.file";
+const DRIVE_FOLDER_NAME="Millio Library";
+const REMEMBER_KEY="millio-library-google-account";
 const SYNC_FILE_NAME="millio-library-sync.json";
-let googleToken=null, googleUser=null, tokenClient=null, driveFileId=null;
+let googleToken=null, googleUser=null, tokenClient=null, driveFileId=null, driveFolderId=null;
+let silentLoginAttempt=false, lastSaveAt=0;
 let lastSyncedHash="", syncBusy=false, applyingRemote=false;
 let deletedBookIds=[]; /* libros borrados: para borrarlos también en tus otros dispositivos y quitar sus archivos de Drive */
 let docSyncBusy=false, syncAllBusy=false;
@@ -779,9 +805,31 @@ function toggleGuest(forceOpen){
   document.getElementById("guestToggle").setAttribute("aria-expanded", willOpen?"true":"false");
 }
 function setSyncStatus(text){
-  const el=document.getElementById("guestSyncText"); if(el) el.textContent=text;
+  const el=document.getElementById("guestSyncText"); if(el&&el.textContent!==text) el.textContent=text;
   const sub=document.getElementById("guestSubtitle");
-  if(googleUser&&sub) sub.textContent=text;
+  if(googleUser&&sub&&sub.textContent!==text) sub.textContent=text;
+}
+/* Recordar SOLO qué cuenta entró (correo/nombre/foto, nunca el token):
+   así, al volver a la biblioteca, la sesión se reconecta sola y no hay
+   que iniciar sesión cada vez. Cerrar sesión lo borra. */
+function rememberGoogleAccount(){
+  try{ if(googleUser&&googleUser.email) localStorage.setItem(REMEMBER_KEY,JSON.stringify({email:googleUser.email,name:googleUser.name||"",picture:googleUser.picture||""})); }catch(e){}
+}
+function rememberedAccount(){
+  try{ const a=JSON.parse(localStorage.getItem(REMEMBER_KEY)||"null"); return (a&&a.email)?a:null; }catch(e){ return null; }
+}
+function forgetGoogleAccount(){ try{ localStorage.removeItem(REMEMBER_KEY); }catch(e){} }
+function showReconnectButton(acct){
+  toggleGuest(true);
+  document.getElementById("guestTitle").textContent=acct.name||acct.email;
+  document.getElementById("guestSubtitle").textContent="Reconectando con tu Google Drive…";
+  if(acct.picture) document.getElementById("guestAvatar").innerHTML='<img src="'+acct.picture+'" alt="">';
+  const label=document.getElementById("googleLoginLabel");
+  if(label) label.textContent="Continuar como "+(acct.name||acct.email);
+}
+function updateDriveFolderLink(){
+  const a=document.getElementById("driveFolderLink");
+  if(a&&driveFolderId) a.href="https://drive.google.com/drive/folders/"+driveFolderId;
 }
 /* --- Carga del script de Google, con reintentos ---
    Antes, si el script tardaba o un bloqueador lo frenaba, el botón decía
@@ -851,6 +899,16 @@ function ensureTokenClient(){
     client_id:GOOGLE_CLIENT_ID, scope:DRIVE_SCOPE,
     callback:onGoogleToken,
     error_callback:function(err){
+      if(silentLoginAttempt){
+        /* La reconexión automática no pudo ser silenciosa (el navegador
+           exige un toque): queda el botón «Continuar como…», un toque y
+           dentro, sin elegir cuenta ni aceptar permisos de nuevo. */
+        silentLoginAttempt=false;
+        const acct=rememberedAccount();
+        setGoogleBtn("ready");
+        if(acct){ showReconnectButton(acct); document.getElementById("guestSubtitle").textContent="Toca para reconectar con tu Drive"; }
+        return;
+      }
       setGoogleBtn("ready");
       if(err&&err.type==="popup_closed") toast("Inicio de sesión cancelado");
       else if(err&&err.type==="popup_failed_to_open") toast("Tu navegador bloqueó la ventana de Google. Pulsa otra vez «Iniciar sesión con Google»");
@@ -870,13 +928,30 @@ async function loginWithGoogle(){
     }
   }
   setGoogleBtn("busy");
-  tokenClient.requestAccessToken({prompt: googleToken?"":"consent"});
+  /* prompt:"" — Google solo muestra pantalla si hace falta (elegir cuenta
+     o aceptar un permiso nuevo); antes se forzaba «consent» en cada
+     entrada y había que aceptar todo otra vez. */
+  const req={prompt:""};
+  const acct=rememberedAccount(); if(acct) req.hint=acct.email;
+  tokenClient.requestAccessToken(req);
 }
 /* Se empieza a cargar Google en cuanto abre la página, y si falló se
    reintenta solo cuando vuelve la conexión. */
 loadGoogle();
 window.addEventListener("online",function(){ if(googleLoadFailed) loadGoogle(); });
+/* Al abrir la biblioteca, si ya habías iniciado sesión en este navegador,
+   se reconecta solo con esa cuenta (sin pulsar nada). */
+(async function tryReconnect(){
+  const acct=rememberedAccount(); if(!acct) return;
+  showReconnectButton(acct);
+  const ok=await loadGoogle();
+  if(!ok||googleToken||!ensureTokenClient()) return;
+  silentLoginAttempt=true;
+  try{ tokenClient.requestAccessToken({prompt:"",hint:acct.email}); }
+  catch(e){ silentLoginAttempt=false; }
+})();
 async function onGoogleToken(resp){
+  silentLoginAttempt=false;
   setGoogleBtn("ready");
   if(!resp||!resp.access_token) return toast("No se pudo iniciar sesión con Google");
   googleToken=resp.access_token;
@@ -889,13 +964,15 @@ async function onGoogleToken(resp){
   document.getElementById("guestTitle").textContent=googleUser.name||googleUser.email||"Mi cuenta de Google";
   document.getElementById("guestLogoutBtn").style.display="block";
   if(googleUser.picture) document.getElementById("guestAvatar").innerHTML='<img src="'+googleUser.picture+'" alt="">';
+  rememberGoogleAccount();
   toggleGuest(true);
   setSyncStatus("Conectando con tu Google Drive…");
   await loadFromDrive();
 }
 function logoutGoogle(){
   if(googleToken&&window.google&&google.accounts&&google.accounts.oauth2) google.accounts.oauth2.revoke(googleToken,function(){});
-  googleToken=null; googleUser=null; driveFileId=null; lastSyncedHash="";
+  forgetGoogleAccount();
+  googleToken=null; googleUser=null; driveFileId=null; driveFolderId=null; lastSyncedHash="";
   const card=document.getElementById("guestCard"); card.classList.remove("logged");
   document.getElementById("guestTitle").textContent="Modo invitado";
   document.getElementById("guestSubtitle").textContent="Sin sesión iniciada";
@@ -907,7 +984,8 @@ function logoutGoogle(){
    archivos aparte en Drive, ver syncDocumentsToDrive) --- */
 function syncSnapshot(){
   return {
-    app:"millio-library", version:2, updatedAt:new Date().toISOString(),
+    app:"millio-library", version:3, updatedAt:new Date().toISOString(),
+    driveFolderId:driveFolderId,
     categories:categories,
     highlights:highlights,
     deletedBookIds:deletedBookIds,
@@ -918,14 +996,26 @@ function syncSnapshot(){
       originalName:b.originalName||null,
       driveDoc:b.driveDoc||null,
       driveOriginal:b.driveOriginal||null,
-      pages:b.pages
+      /* Si el documento completo ya está en Drive, su texto NO viaja en
+         el JSON (en otro dispositivo se reconstruye del original): el
+         JSON pasa de megas a unos KB y guardarlo deja de pesar sobre la
+         lectura. Sin original en Drive, las páginas sí se guardan. */
+      pages:(b.driveOriginal&&b.driveOriginal.fileId)?[]:b.pages
     };})
   };
 }
-function snapshotHash(snap){ const c=Object.assign({},snap); delete c.updatedAt; return JSON.stringify(c); }
+/* Huella ligera para detectar cambios cada pocos segundos sin serializar
+   el texto entero de todos los libros (eso, con un manual de 133 páginas,
+   daba tirones mientras leías). */
+function snapshotHash(snap){
+  const c=Object.assign({},snap); delete c.updatedAt;
+  c.books=(snap.books||[]).map(function(b){ const x=Object.assign({},b); delete x.pages; return x; });
+  return JSON.stringify(c);
+}
 function applySnapshot(snap){
   if(!snap||snap.app!=="millio-library") return false;
   applyingRemote=true;
+  if(snap.driveFolderId&&!driveFolderId){ driveFolderId=snap.driveFolderId; updateDriveFolderLink(); }
   if(Array.isArray(snap.categories)&&snap.categories.length) categories=snap.categories;
   if(Array.isArray(snap.highlights)) highlights=snap.highlights;
   if(Array.isArray(snap.deletedBookIds)){
@@ -945,7 +1035,7 @@ function applySnapshot(snap){
         if(m.driveDoc) local.driveDoc=m.driveDoc;
         if(m.driveOriginal) local.driveOriginal=m.driveOriginal;
       }
-      else if(m.pages&&m.pages.length){ books.push({id:m.id,title:m.title,author:m.author,cat:m.cat,sub:m.sub,format:m.format,progress:m.progress,color:m.color||"#356FF0",cover:m.cover||null,fav:!!m.fav,pages:m.pages,originalBuffer:null,originalName:m.originalName||null,pdfItems:null,pdfDoc:null,pdfPageSizes:null,driveDoc:m.driveDoc||null,driveOriginal:m.driveOriginal||null}); }
+      else if((m.pages&&m.pages.length)||(m.driveOriginal&&m.driveOriginal.fileId)||(m.driveDoc&&m.driveDoc.fileId)){ books.push({id:m.id,title:m.title,author:m.author,cat:m.cat,sub:m.sub,format:m.format,progress:m.progress,color:m.color||"#356FF0",cover:m.cover||null,fav:!!m.fav,pages:(m.pages&&m.pages.length)?m.pages:[["Descargando este documento de tu Drive…"]],originalBuffer:null,originalName:m.originalName||null,pdfItems:null,pdfDoc:null,pdfPageSizes:null,driveDoc:m.driveDoc||null,driveOriginal:m.driveOriginal||null}); }
     });
     /* Libros borrados en otro dispositivo se retiran también aquí; una
        subida local reciente aún sin sincronizar se conserva. */
@@ -971,6 +1061,27 @@ async function driveFetch(url,options,retry){
   }
   return r;
 }
+/* Carpeta VISIBLE «Millio Library» en «Mi unidad»: ahí van los documentos
+   completos ya subrayados, con su nombre de verdad, para que puedas
+   verlos y abrirlos en Drive. El JSON y la copia original sin tocar
+   siguen en la carpeta privada invisible de la app. */
+async function ensureDriveFolder(){
+  if(driveFolderId){ updateDriveFolderLink(); return driveFolderId; }
+  if(!googleToken) return null;
+  try{
+    const q=encodeURIComponent("name='"+DRIVE_FOLDER_NAME+"' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+    const r=await driveFetch("https://www.googleapis.com/drive/v3/files?spaces=drive&q="+q+"&fields=files(id,name)");
+    if(r.ok){
+      const data=await r.json();
+      if(data.files&&data.files.length){ driveFolderId=data.files[0].id; updateDriveFolderLink(); return driveFolderId; }
+    }
+    const c=await driveFetch("https://www.googleapis.com/drive/v3/files?fields=id",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name:DRIVE_FOLDER_NAME,mimeType:"application/vnd.google-apps.folder"})});
+    if(c.ok){ const created=await c.json(); driveFolderId=created.id; updateDriveFolderLink(); }
+  }catch(e){ console.warn(e); }
+  return driveFolderId;
+}
 async function loadFromDrive(){
   try{
     const q=encodeURIComponent("name='"+SYNC_FILE_NAME+"'");
@@ -987,17 +1098,19 @@ async function loadFromDrive(){
         /* Baja los documentos completos que falten en este dispositivo y
            sube los que tengas aquí y aún no estén en Drive; si al final la
            biblioteca difiere de la copia de Drive, se guarda el JSON. */
+        await ensureDriveFolder();
         await restoreDocumentsFromDrive();
         await syncDocumentsToDrive(true);
         if(snapshotHash(syncSnapshot())!==remoteHash) await saveToDrive(true);
-        setSyncStatus("Sincronizado con Google Drive");
-        toast("Sesión iniciada · Biblioteca y documentos recuperados de tu Drive");
+        setSyncStatus("Sincronizado · Carpeta «Millio Library» en tu Drive");
+        toast("Sesión iniciada · Biblioteca recuperada · Tus documentos están en Drive › Millio Library");
         return;
       }
     }
+    await ensureDriveFolder();
     await saveToDrive(true);
     if(await syncDocumentsToDrive(true)) await saveToDrive(true);
-    toast("Sesión iniciada · Tu biblioteca y tus documentos completos se guardarán en tu Drive");
+    toast("Sesión iniciada · Tus documentos se guardarán en la carpeta «Millio Library» de tu Drive");
   }catch(e){
     setSyncStatus("Sesión iniciada · Drive no respondió, se reintentará");
     toast("Sesión iniciada, pero Drive no respondió. Se reintentará al hacer cambios");
@@ -1007,6 +1120,7 @@ async function saveToDrive(force){
   if(!googleToken||syncBusy||applyingRemote) return;
   const snap=syncSnapshot(); const hash=snapshotHash(snap);
   if(!force&&hash===lastSyncedHash) return;
+  if(!force&&Date.now()-lastSaveAt<8000) return; /* se reintenta en el siguiente ciclo */
   syncBusy=true; setSyncStatus("Guardando en Google Drive…");
   try{
     const body=JSON.stringify(snap);
@@ -1024,10 +1138,11 @@ async function saveToDrive(force){
       if(r.ok){ const created=await r.json(); driveFileId=created.id; }
     }
     if(!r.ok) throw new Error("save "+r.status);
-    lastSyncedHash=hash;
+    lastSyncedHash=hash; lastSaveAt=Date.now();
     const now=new Date();
     setSyncStatus("Sincronizado · "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"));
   }catch(e){
+    lastSaveAt=Date.now();
     setSyncStatus("Sin guardar en Drive · se reintentará");
   }finally{ syncBusy=false; }
 }
@@ -1052,8 +1167,8 @@ function docSignature(book){
    solo admite hasta 5 MB y un documento completo puede pesar más: primero
    se pide la sesión de subida con el nombre y luego se envían los bytes.
    Si fileId ya existe, se actualiza ese mismo archivo de Drive. */
-async function driveUploadFile(fileId, name, mime, blob){
-  const meta=fileId?{name:name,mimeType:mime}:{name:name,mimeType:mime,parents:["appDataFolder"]};
+async function driveUploadFile(fileId, name, mime, blob, parents){
+  const meta=fileId?{name:name,mimeType:mime}:{name:name,mimeType:mime,parents:parents||["appDataFolder"]};
   const startUrl=fileId
     ? "https://www.googleapis.com/upload/drive/v3/files/"+fileId+"?uploadType=resumable&fields=id"
     : "https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id";
@@ -1074,7 +1189,7 @@ async function driveDeleteFile(fileId){
 }
 /* Sube a Drive, de cada libro que subiste tú, el documento COMPLETO ya
    modificado con tus subrayados dentro (el mismo archivo que descarga
-   «Guardar documento», en su mismo formato) y una copia del original sin
+   «Descargar copia», en su mismo formato) y una copia del original sin
    tocar. El modificado solo se resube cuando su firma cambió, y espera
    unos segundos desde el último cambio de subrayados por si sigues
    subrayando (salvo al iniciar sesión o al subir el libro: force).
@@ -1088,7 +1203,9 @@ async function syncDocumentsToDrive(force){
       if(books.indexOf(book)===-1) continue;
       if(!book.originalBuffer) continue; /* libros de ejemplo: no tienen archivo que subir */
       const sig=docSignature(book);
-      const docStale=!book.driveDoc||book.driveDoc.sig!==sig;
+      /* También está «viejo» si aún vive en la carpeta invisible de antes:
+         se mueve a la carpeta visible «Millio Library» de tu Drive. */
+      const docStale=!book.driveDoc||book.driveDoc.sig!==sig||(driveFolderId&&!book.driveDoc.visible);
       const origMissing=!book.driveOriginal||!book.driveOriginal.fileId;
       if(!docStale&&!origMissing) continue;
       if(!force&&docStale&&!origMissing){
@@ -1096,7 +1213,7 @@ async function syncDocumentsToDrive(force){
         if(!seen||seen.sig!==sig){ docSigSeen[book.id]={sig:sig,at:Date.now()}; continue; }
         if(Date.now()-seen.at<8000) continue;
       }
-      setSyncStatus("Subiendo «"+book.title+"» completo a Drive…");
+      setSyncStatus("Actualizando «"+book.title+"» en Drive › Millio Library…");
       try{
         const fmt=(book.format||"PDF").toUpperCase();
         const ext=fmt==="EPUB"?"epub":(fmt==="DOCX"||fmt==="DOC")?"docx":"pdf";
@@ -1109,10 +1226,22 @@ async function syncDocumentsToDrive(force){
         }
         if(docStale){
           const mine=highlights.filter(function(h){return h.bookId===book.id;});
+          /* Construir el documento modificado es trabajo pesado: se hace
+             cuando el navegador está libre, para no congelar la lectura
+             ni los botones mientras subrayas en pantalla completa. */
+          await new Promise(function(res){
+            if(window.requestIdleCallback) requestIdleCallback(res,{timeout:2500});
+            else setTimeout(res,60);
+          });
           const built=await buildModifiedDocument(book,mine);
-          const docName="millio-doc-"+book.id+"-"+_baseName(book,built.ext);
-          const docId=await driveUploadFile(book.driveDoc?book.driveDoc.fileId:null,docName,built.mime,built.blob);
-          book.driveDoc={fileId:docId,name:docName,ext:built.ext,sig:sig,updatedAt:new Date().toISOString()};
+          await ensureDriveFolder();
+          const visible=!!driveFolderId;
+          const docName=visible?_baseName(book,built.ext):"millio-doc-"+book.id+"-"+_baseName(book,built.ext);
+          const oldDoc=book.driveDoc;
+          const migrate=visible&&oldDoc&&oldDoc.fileId&&!oldDoc.visible;
+          const docId=await driveUploadFile(migrate?null:(oldDoc?oldDoc.fileId:null),docName,built.mime,built.blob,visible?[driveFolderId]:null);
+          book.driveDoc={fileId:docId,name:docName,ext:built.ext,sig:sig,visible:visible,updatedAt:new Date().toISOString()};
+          if(migrate) await driveDeleteFile(oldDoc.fileId);
           changed=true;
         }
         delete docSigSeen[book.id];
@@ -1121,11 +1250,11 @@ async function syncDocumentsToDrive(force){
           await driveDeleteFile(book.driveDoc&&book.driveDoc.fileId);
           await driveDeleteFile(book.driveOriginal&&book.driveOriginal.fileId);
         }
-      }catch(e){ console.warn(e); failed=true; }
+      }catch(e){ console.warn(e); failed=true; docSigSeen[book.id]={sig:sig,at:Date.now()+52000}; }
     }
   }finally{ docSyncBusy=false; }
   if(failed) setSyncStatus("Sin subir algún documento a Drive · se reintentará");
-  else if(changed){ const now=new Date(); setSyncStatus("Documentos en Drive · "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")); }
+  else if(changed){ const now=new Date(); setSyncStatus("En Drive › Millio Library · "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")); }
   return changed;
 }
 /* Al iniciar sesión en otro dispositivo, baja de Drive el documento
@@ -1171,8 +1300,41 @@ document.addEventListener("visibilitychange",function(){ if(document.hidden&&goo
 
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ if(themeMode==="system") applyTheme(); });
 
-/* ============ NAVEGACIÓN ============ */
+/* ============ NAVEGACIÓN E HISTORIAL ============
+   El botón «atrás» del teléfono/navegador ya no te saca de la biblioteca
+   al portafolio: cada nivel (biblioteca → subrayados → lector → pantalla
+   completa) es una entrada del historial, así «atrás» deshace un nivel
+   cada vez, como en una app. */
+let _applyingPop=false;
+function navPush(kind){ try{ history.pushState({millio:kind},""); }catch(e){} }
+function navReplace(kind){ try{ history.replaceState({millio:kind},""); }catch(e){} }
+function navKind(){ try{ return (history.state&&history.state.millio)||"library"; }catch(e){ return "library"; } }
+navReplace("library");
+window.addEventListener("popstate",function(e){
+  const kind=(e.state&&e.state.millio)||"library";
+  _applyingPop=true;
+  try{
+    const reader=document.getElementById("view-reader");
+    if(kind==="fullscreen"){
+      if(reader.classList.contains("open")&&!isFullscreenActive()){
+        reader.classList.add("expanded"); document.body.classList.add("fs-locked");
+        updateFsBtn(); renderPage(); scrollToPageSection(currentPage,false);
+      }
+    }else if(kind==="reader"){
+      if(isFullscreenActive()) exitFullscreenIfActive();
+      else if(!reader.classList.contains("open")&&currentBook) openBook(currentBook.id,currentPage);
+    }else{
+      if(reader.classList.contains("open")) closeReaderUI(true);
+      showView(kind==="highlights"?"highlights":"library",document.querySelector("[data-nav="+(kind==="highlights"?"highlights":"library")+"]"));
+    }
+  }finally{ _applyingPop=false; }
+});
 function showView(name, btn){
+  if(!_applyingPop){
+    const readerOpen=document.getElementById("view-reader").classList.contains("open");
+    if(name==="highlights"&&!readerOpen&&navKind()==="library") navPush("highlights");
+    else if(name==="library"&&navKind()==="highlights"){ history.back(); return; }
+  }
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
   document.getElementById("view-"+name).classList.add("active");
   document.querySelectorAll("[data-nav]").forEach(b=>b.classList.remove("active"));
@@ -1530,7 +1692,9 @@ function confirmDeleteBook(){
 
 /* ============ LECTOR ============ */
 function openBook(id, page, focusHlId){
+  const wasOpen=document.getElementById("view-reader").classList.contains("open");
   currentBook=books.find(b=>b.id===id); if(!currentBook) return;
+  if(!wasOpen&&!_applyingPop) navPush("reader");
   currentPage=Math.min(page||0, currentBook.pages.length-1);
   if(focusHlId){ pendingFocusHl=focusHlId; pendingFocusScroll=true; }
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
@@ -1538,17 +1702,30 @@ function openBook(id, page, focusHlId){
   document.getElementById("view-reader").classList.add("open");
   document.getElementById("readerTitle").textContent=currentBook.title+" — "+currentBook.author;
   const _fmt=(currentBook.format||"PDF").toUpperCase();
-  document.getElementById("saveDocBtn").textContent="💾 Guardar documento ("+(_fmt==="DOCX"||_fmt==="DOC" ? ".docx" : _fmt==="EPUB" ? ".epub" : ".pdf")+")";
+  document.getElementById("saveDocBtn").textContent="⬇ Descargar copia ("+(_fmt==="DOCX"||_fmt==="DOC" ? ".docx" : _fmt==="EPUB" ? ".epub" : ".pdf")+")";
   renderPage(); if(typeof updateFsBtn==="function") updateFsBtn(); window.scrollTo({top:0});
 }
-function closeReader(silent){
-  exitFullscreenIfActive();
+function closeReaderUI(silent){
+  exitFullscreenIfActive(true);
+  disconnectSheetObserver(); _spySections=[];
   hideHlbar(); const _sb=document.getElementById("selbar"); if(_sb) _sb.style.display="none";
   document.getElementById("view-reader").classList.remove("open");
   document.getElementById("view-reader").classList.remove("sheet-mode");
   document.getElementById("topbar").style.display="";
   if(!silent) showView("library",document.querySelector("[data-nav=library]"));
   renderBooks(); renderCategories();
+}
+function closeReader(silent){
+  if(silent){
+    closeReaderUI(true);
+    if(!_applyingPop) navReplace(document.getElementById("view-highlights").classList.contains("active")?"highlights":"library");
+    return;
+  }
+  /* «← Biblioteca» y el botón atrás hacen lo mismo: deshacen los niveles
+     del historial (pantalla completa y lector) sin salir al portafolio. */
+  const kind=navKind();
+  if(!_applyingPop&&(kind==="reader"||kind==="fullscreen")){ history.go(kind==="fullscreen"?-2:-1); return; }
+  closeReaderUI(false);
 }
 /* ============ PANTALLA COMPLETA DEL LECTOR ============
    Al activarla, la barra se reduce a una sola fila con lo esencial (volver,
@@ -1578,21 +1755,25 @@ function updateFsBtn(){
   btn.textContent= on ? "✕ Salir" : "⛶ Pantalla completa";
   const lbl=document.getElementById("fontSizeLabel"); if(lbl) lbl.textContent=isSheetBook()?Math.round(sheetZoom*100)+"%":readerSize+"px";
 }
-function exitFullscreenIfActive(){
+function exitFullscreenIfActive(noRender){
   const reader=document.getElementById("view-reader");
   if(reader && reader.classList.contains("expanded")){
     reader.classList.remove("expanded"); document.body.classList.remove("fs-locked");
     updateFsBtn();
     /* Al salir se vuelve a la vista paginada normal, en la página actual */
-    if(currentBook) renderPage();
-    window.scrollTo({top:0});
+    if(currentBook&&!noRender) renderPage();
+    if(!noRender) window.scrollTo({top:0});
     return;
   }
   updateFsBtn();
 }
 function toggleFullscreen(){
   const reader=document.getElementById("view-reader"); if(!reader) return;
-  if(isFullscreenActive()){ exitFullscreenIfActive(); return; }
+  if(isFullscreenActive()){
+    if(!_applyingPop&&navKind()==="fullscreen"){ history.back(); return; }
+    exitFullscreenIfActive(); return;
+  }
+  if(!_applyingPop) navPush("fullscreen");
   /* Cerrar las cápsulas abiertas: al cambiar de modo quedarían descolocadas */
   hideHlbar(); const _sb=document.getElementById("selbar"); if(_sb) _sb.style.display="none";
   if(window.getSelection) window.getSelection().removeAllRanges();
@@ -1613,7 +1794,7 @@ function scrollToPageSection(pi,smooth){
   reader.scrollTo({top:Math.max(0,reader.scrollTop+delta-54),behavior:smooth?"smooth":"auto"});
 }
 /* En laptop también se sale con la tecla Esc */
-document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&isFullscreenActive()) exitFullscreenIfActive(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&isFullscreenActive()) toggleFullscreen(); });
 /* ============ GIRO: COLUMNAS SEGÚN EL ANCHO REAL DE LA REJILLA ============
    Red de seguridad además del CSS: al cargar, al redimensionar la ventana y
    al girar el dispositivo se mide el ancho real de la rejilla y la
@@ -1646,8 +1827,11 @@ window.addEventListener("orientationchange",()=>{ setTimeout(()=>{ hideHlbar(); 
 /* En modo hoja A4, al girar o redimensionar hay que redibujar la página:
    el lienzo y la capa de texto se calculan para el ancho que tenga la
    hoja en ese momento, y con otro ancho quedarían desalineados. */
-let _sheetResizeT=null;
+let _sheetResizeT=null, _lastReaderWidth=window.innerWidth;
 window.addEventListener("resize",function(){
+  const w=window.innerWidth;
+  if(Math.abs(w-_lastReaderWidth)<24) return;
+  _lastReaderWidth=w;
   if(!isSheetBook()||!document.getElementById("view-reader").classList.contains("open")) return;
   clearTimeout(_sheetResizeT);
   _sheetResizeT=setTimeout(()=>{ if(isSheetBook()) renderPage(); },260);
@@ -1803,57 +1987,24 @@ function renderPage(){
   paper.style.setProperty("--reader-size",readerSize+"px");
   const continuous=isFullscreenActive();
   const headerHtml=`<h2>${esc(currentBook.title)}</h2><div class="by">${esc(currentBook.author)} · ${currentBook.format} · ${esc(currentBook.cat)} › ${esc(currentBook.sub)}</div>`;
-  const reader=document.getElementById("view-reader");
+  disconnectSheetObserver();
   _contGen++; const gen=_contGen;
   if(continuous){
-    /* LECTURA CONTINUA SIN CONGELAR LA PANTALLA (fallo de Emilio: «doy
-       clic a pantalla completa y todo se congela»). La causa: el modo
-       continuo construía de golpe, en un solo innerHTML síncrono, el
-       libro ENTERO (su manual tiene 133 páginas; el límite son 300), y
-       el navegador quedaba bloqueado maquetando cientos de páginas con
-       el texto justificado e hiphenado hasta que la vista parecía
-       muerta y ni «✕ Salir» respondía. Ahora se pinta AL INSTANTE solo
-       la página actual — la pantalla completa se abre y responde en el
-       acto — y el resto del libro se va añadiendo por trozos de 4
-       páginas en segundo plano (setTimeout entre trozos, para dejar
-       respirar al hilo principal): primero hacia adelante y luego hacia
-       atrás, corrigiendo el scroll al anteponer para que lo que estás
-       leyendo no salte. Salir, cambiar la letra o subrayar cancela los
-       trozos pendientes subiendo la generación. */
-    const total=currentBook.pages.length;
-    const start=Math.max(0,Math.min(currentPage,total-1));
-    paper.innerHTML=headerHtml+pageSectionHTML(currentBook.pages[start]||[], start);
-    updatePagerUI();
+    /* LECTURA CONTINUA SIN CONGELAR (fallo de Emilio en pantalla completa:
+       «se congeló todo y cada botón reaccionaba lento»). Antes el libro se
+       iba añadiendo por trozos en segundo plano y CADA subrayado volvía a
+       empezar ese proceso entero, compitiendo con los botones. Ahora las
+       secciones se crean una sola vez y el navegador no maqueta las que
+       están fuera de pantalla (content-visibility en el CSS); subrayar
+       solo repinta SU página (refreshHighlightPage). */
+    let html=headerHtml;
+    for(let pi=0;pi<currentBook.pages.length;pi++) html+=pageSectionHTML(currentBook.pages[pi]||[],pi);
+    paper.innerHTML=html;
+    _spySections=Array.from(paper.querySelectorAll("[data-page-section]"));
+    const start=Math.max(0,Math.min(currentPage,currentBook.pages.length-1));
     requestAnimationFrame(()=>{ if(gen===_contGen) scrollToPageSection(start,false); });
-    let before=start-1, after=start+1;
-    const step=()=>{
-      if(gen!==_contGen||!isFullscreenActive()||!currentBook) return;
-      let frag="", n=0;
-      while(after<total&&n<4){ frag+=pageSectionHTML(currentBook.pages[after]||[], after); after++; n++; }
-      if(frag){
-        const tmp=document.createElement("div"); tmp.innerHTML=frag;
-        while(tmp.firstChild) paper.appendChild(tmp.firstChild);
-      }
-      if(before>=0){
-        const from=Math.max(0,before-3);
-        let pfrag="";
-        for(let pi=from;pi<=before;pi++) pfrag+=pageSectionHTML(currentBook.pages[pi]||[], pi);
-        before=from-1;
-        const firstSec=paper.querySelector("[data-page-section]");
-        if(firstSec&&pfrag){
-          const oldTop=firstSec.getBoundingClientRect().top;
-          const tmp2=document.createElement("div"); tmp2.innerHTML=pfrag;
-          const nodes=[]; while(tmp2.firstChild) nodes.push(tmp2.firstChild);
-          nodes.forEach(nd=>paper.insertBefore(nd,firstSec));
-          /* Lo ya pintado no debe saltar: se compensa el scroll con el
-             alto exacto que las páginas antepuestas lo han empujado */
-          reader.scrollTop+=firstSec.getBoundingClientRect().top-oldTop;
-        }
-      }
-      if(before>=0||after<total) setTimeout(step,40);
-    };
-    if(total>1) setTimeout(step,40);
   }else{
+    _spySections=[];
     const paras=currentBook.pages[currentPage]||[];
     const pageHls=highlights.filter(h=>h.bookId===currentBook.id&&h.page===currentPage+1);
     const perPara=computeHighlightIntervals(paras, pageHls);
@@ -1878,7 +2029,7 @@ function renderPage(){
    (mismos colores y misma cápsula de edición que en la vista de texto)
    y su ancla guarda la posición en caracteres dentro del texto de la
    página, reconstruido con los separadores geométricos «g» de pdfItems
-   — el mismo texto que usa «Guardar documento» para pintar el PDF. */
+   — el mismo texto que usa «Descargar copia» para pintar el PDF. */
 let sheetZoom=1;
 function isSheetBook(){ return !!(currentBook && currentBook.format==="PDF" && currentBook.pdfDoc && currentBook.pdfPageSizes); }
 function sheetPageText(pi){
@@ -1931,16 +2082,50 @@ function buildSheetTextLayer(pi, layerEl, scaleCss){
     html+='<span data-item="'+idx+'" data-pageidx="'+pi+'" style="left:'+left.toFixed(1)+'px;top:'+top.toFixed(1)+'px;font-size:'+fs.toFixed(1)+'px">'+renderParaWithMarks(str,perItem[idx])+'</span>';
   });
   layerEl.innerHTML=html;
-  /* Cada fragmento se estira horizontalmente a su ancho real en el PDF:
-     así el texto invisible (y sus subrayados) cubre exactamente los
-     glifos dibujados, aunque la fuente de la capa no sea la del PDF. */
-  layerEl.querySelectorAll("span[data-item]").forEach(sp=>{
+  /* Cada fragmento se estira horizontalmente a su ancho real en el PDF.
+     Se miden TODOS los anchos primero y se aplican los estiramientos
+     después: medir-escribir-medir forzaba un recalculo de maquetación
+     por fragmento (cientos por página) y era parte del congelamiento. */
+  const spans=Array.from(layerEl.querySelectorAll("span[data-item]"));
+  const widths=spans.map(sp=>sp.getBoundingClientRect().width);
+  spans.forEach((sp,i)=>{
     const it=items[parseInt(sp.getAttribute("data-item"),10)];
     const target=(it&&it.w?it.w:0)*scaleCss;
-    if(!target) return;
-    const nat=sp.getBoundingClientRect().width;
-    if(nat>0) sp.style.transform="scaleX("+(target/nat).toFixed(3)+")";
+    if(target&&widths[i]>0) sp.style.transform="scaleX("+(target/widths[i]).toFixed(3)+")";
   });
+}
+/* ============ HOJAS VIRTUALIZADAS (la causa del congelamiento) ============
+   Antes, en pantalla completa se dibujaban TODAS las hojas del PDF una
+   tras otra y quedaban vivas en la página: un manual de 133 páginas eran
+   133 lienzos grandes en memoria, y cada subrayado repetía el proceso
+   entero — por eso «se congeló todo» y cada botón tardaba. Ahora todas
+   las páginas existen como hueco blanco con su proporción exacta (el
+   scroll y los saltos de página son exactos), pero solo se dibujan la
+   hoja visible y las vecinas (IntersectionObserver con margen de una
+   pantalla); al alejarse, su lienzo y su capa de texto se liberan. En
+   memoria hay unas 5 hojas, tenga el libro 10 o 300 páginas. */
+let _sheetObserver=null, _sheetQueue=[], _sheetBusy=false, _sheetQueueGen=0;
+const _sheetRendered=new Set(), _sheetWanted=new Set(), _sheetTasks=new Map();
+let _spySections=[];
+function disconnectSheetObserver(){
+  if(_sheetObserver){ _sheetObserver.disconnect(); _sheetObserver=null; }
+  _sheetQueueGen++;
+  _sheetTasks.forEach(function(t){ try{ t.cancel(); }catch(e){} });
+  _sheetTasks.clear();
+  _sheetQueue=[]; _sheetWanted.clear(); _sheetRendered.clear();
+}
+function unloadSheetPage(pi){
+  const task=_sheetTasks.get(pi);
+  if(task){ try{ task.cancel(); }catch(e){} _sheetTasks.delete(pi); }
+  if(!_sheetRendered.has(pi)) return;
+  _sheetRendered.delete(pi);
+  const sheetEl=document.querySelector('#paper [data-sheet="'+pi+'"]');
+  if(!sheetEl) return;
+  sheetEl.classList.remove("rendered");
+  const canvas=sheetEl.querySelector("canvas");
+  if(canvas){ canvas.width=0; canvas.height=0; }
+  const layer=sheetEl.querySelector(".sheet-text");
+  if(layer) layer.innerHTML="";
 }
 async function renderSheetPage(pi, gen){
   const paper=document.getElementById("paper");
@@ -1951,78 +2136,118 @@ async function renderSheetPage(pi, gen){
   try{
     const page=await currentBook.pdfDoc.getPage(pi+1);
     if(gen!==_contGen) return;
-    const dpr=Math.min(window.devicePixelRatio||1,2);
-    const vp=page.getViewport({scale:scaleCss*dpr});
+    /* Lienzo con tope: en pantalla completa basta 1,5× y 1500px de ancho;
+       más resolución solo consume memoria y hace lentos los botones. */
+    const dpr=Math.min(window.devicePixelRatio||1,isFullscreenActive()?1.5:2);
+    const scale=Math.min(scaleCss*dpr,1500/size.w);
+    const vp=page.getViewport({scale:scale});
     const canvas=sheetEl.querySelector("canvas");
     if(canvas){
       canvas.width=Math.round(vp.width); canvas.height=Math.round(vp.height);
-      await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;
+      const task=page.render({canvasContext:canvas.getContext("2d"),viewport:vp});
+      _sheetTasks.set(pi,task);
+      try{ await task.promise; }finally{ _sheetTasks.delete(pi); }
     }
-  }catch(e){ console.warn(e); }
+  }catch(e){ if(!e||e.name!=="RenderingCancelledException") console.warn(e); }
   if(gen!==_contGen) return;
   buildSheetTextLayer(pi, sheetEl.querySelector(".sheet-text"), scaleCss);
+  sheetEl.classList.add("rendered");
+  _sheetRendered.add(pi);
+  if(pendingFocusHl) focusPendingHl(paper);
+}
+/* Cola de una en una: nunca se dibujan dos hojas a la vez compitiendo
+   con el dedo que hace scroll o con un botón. */
+function queueSheetPage(pi, gen){
+  if(pi<0||!currentBook||pi>=currentBook.pages.length) return;
+  if(_sheetRendered.has(pi)||_sheetWanted.has(pi)) return;
+  _sheetWanted.add(pi); _sheetQueue.push({pi:pi,gen:gen});
+  if(_sheetBusy) return;
+  _sheetBusy=true;
+  const qgen=_sheetQueueGen;
+  (async function(){
+    while(_sheetQueue.length&&qgen===_sheetQueueGen){
+      const job=_sheetQueue.shift();
+      if(job.gen===_contGen) await renderSheetPage(job.pi,job.gen);
+      _sheetWanted.delete(job.pi);
+      await new Promise(function(r){ setTimeout(r,0); });
+    }
+    _sheetBusy=false;
+    /* Si entre tanto se repintó la vista y quedaron hojas en cola de la
+       nueva generación, se sigue con ellas en vez de perderlas. */
+    if(_sheetQueue.length){
+      const first=_sheetQueue[0];
+      _sheetWanted.delete(first.pi); _sheetQueue.shift();
+      queueSheetPage(first.pi,first.gen);
+    }
+  })();
 }
 function sheetSectionHTML(pi, withMark){
   const size=currentBook.pdfPageSizes[pi];
   return '<div data-page-section="'+pi+'">'+(withMark?'<div class="fs-page-mark">Página '+(pi+1)+' de '+currentBook.pages.length+'</div>':"")+'<div class="sheet" data-sheet="'+pi+'" style="aspect-ratio:'+size.w+" / "+size.h+'"><canvas class="sheet-canvas"></canvas><div class="sheet-text"></div></div></div>';
 }
-/* Pinta el lector en modo hoja: una sola hoja en vista normal (con los
-   botones de borde y el paginador de siempre) y, en pantalla completa,
-   lectura continua de hojas — la actual al instante y el resto por
-   trozos de 2 en segundo plano, con la misma generación (_contGen) que
-   cancela lo pendiente al salir o cambiar de página, para que dibujar
-   lienzos de un libro largo no congele la pantalla. */
 async function renderSheetMode(){
   const paper=document.getElementById("paper");
   const reader=document.getElementById("view-reader");
   paper.classList.add("sheet-mode"); reader.classList.add("sheet-mode");
   paper.style.setProperty("--sheet-zoom",sheetZoom);
+  disconnectSheetObserver();
   _contGen++; const gen=_contGen;
   const total=currentBook.pages.length;
   const start=Math.max(0,Math.min(currentPage,total-1));
   if(isFullscreenActive()){
     paper.style.maxWidth=""; paper.style.margin="";
-    paper.innerHTML=sheetSectionHTML(start,true);
+    let html="";
+    for(let pi=0;pi<total;pi++) html+=sheetSectionHTML(pi,true);
+    paper.innerHTML=html;
+    _spySections=Array.from(paper.querySelectorAll("[data-page-section]"));
     updatePagerUI();
-    await renderSheetPage(start,gen);
-    if(gen!==_contGen) return;
     scrollToPageSection(start,false);
-    focusPendingHl(paper);
-    let before=start-1, after=start+1;
-    const step=async()=>{
-      if(gen!==_contGen||!isFullscreenActive()||!currentBook) return;
-      let n=0;
-      while(after<total&&n<2){
-        const tmp=document.createElement("div"); tmp.innerHTML=sheetSectionHTML(after,true);
-        paper.appendChild(tmp.firstChild);
-        await renderSheetPage(after,gen); after++; n++;
-        if(gen!==_contGen) return;
-      }
-      if(before>=0){
-        const from=Math.max(0,before-1);
-        let frag="";
-        for(let pi=from;pi<=before;pi++) frag+=sheetSectionHTML(pi,true);
-        const firstSec=paper.querySelector("[data-page-section]");
-        if(firstSec&&frag){
-          const oldTop=firstSec.getBoundingClientRect().top;
-          const tmp2=document.createElement("div"); tmp2.innerHTML=frag;
-          const nodes=[]; while(tmp2.firstChild) nodes.push(tmp2.firstChild);
-          nodes.forEach(nd=>paper.insertBefore(nd,firstSec));
-          reader.scrollTop+=firstSec.getBoundingClientRect().top-oldTop;
-          for(let pi=from;pi<=before;pi++){ await renderSheetPage(pi,gen); if(gen!==_contGen) return; }
-        }
-        before=from-1;
-      }
-      if(before>=0||after<total) setTimeout(step,30);
-    };
-    if(total>1) setTimeout(step,30);
+    queueSheetPage(start,gen); queueSheetPage(start+1,gen); queueSheetPage(start-1,gen);
+    if(window.IntersectionObserver){
+      _sheetObserver=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          const pi=parseInt(en.target.getAttribute("data-page-section"),10);
+          if(en.isIntersecting) queueSheetPage(pi,gen);
+          else if(Math.abs(pi-currentPage)>3) unloadSheetPage(pi);
+        });
+      },{root:reader,rootMargin:"100% 0px 100% 0px",threshold:0});
+      _spySections.forEach(function(sec){ _sheetObserver.observe(sec); });
+    }
   }else{
+    _spySections=[];
     paper.style.maxWidth=Math.round(780*sheetZoom)+"px"; paper.style.margin="0 auto";
     paper.innerHTML=sheetSectionHTML(start,false);
     updatePagerUI();
     await renderSheetPage(start,gen);
     if(gen===_contGen) focusPendingHl(paper);
   }
+}
+/* Repinta SOLO la página de un subrayado nuevo/editado/borrado, sin
+   redibujar el libro entero (eso era lo que congelaba la pantalla
+   completa al subrayar). Devuelve false si toca repintar la vista. */
+function refreshHighlightPage(pi){
+  if(!currentBook||pi<0||pi>=currentBook.pages.length) return false;
+  const paper=document.getElementById("paper");
+  if(isSheetBook()){
+    const sheetEl=paper.querySelector('[data-sheet="'+pi+'"]');
+    if(!sheetEl) return false;
+    if(sheetEl.classList.contains("rendered")){
+      const size=currentBook.pdfPageSizes[pi];
+      buildSheetTextLayer(pi,sheetEl.querySelector(".sheet-text"),sheetEl.clientWidth/size.w);
+    }
+    /* Si la hoja no está dibujada, se dibujará ya con el subrayado. */
+    focusPendingHl(paper);
+    return true;
+  }
+  const sec=paper.querySelector('[data-page-section="'+pi+'"]');
+  if(!sec) return false;
+  const tmp=document.createElement("div");
+  tmp.innerHTML=pageSectionHTML(currentBook.pages[pi]||[],pi);
+  const fresh=tmp.firstChild;
+  sec.replaceWith(fresh);
+  const idx=_spySections.indexOf(sec); if(idx!==-1) _spySections[idx]=fresh;
+  focusPendingHl(paper);
+  return true;
 }
 /* Ancla de un subrayado creado seleccionando sobre la hoja: página y
    posiciones en caracteres dentro del texto de esa página. */
@@ -2077,22 +2302,18 @@ document.addEventListener("DOMContentLoaded",()=>{
   const reader=document.getElementById("view-reader"); if(!reader) return;
   reader.addEventListener("scroll",()=>{
     if(editingHlId) hideHlbar();
-    if(!isFullscreenActive()||!currentBook||_spyTick) return;
+    if(!isFullscreenActive()||!currentBook||_spyTick||!_spySections.length) return;
     _spyTick=true;
     requestAnimationFrame(()=>{
       _spyTick=false;
       const top=reader.getBoundingClientRect().top+70;
-      let cur=currentPage;
-      const secs=reader.querySelectorAll("[data-page-section]");
-      for(let si=0;si<secs.length;si++){
-        /* Las secciones van en orden: en cuanto una queda por debajo del
-           punto de lectura, las demás también — no hace falta medirlas
-           todas en cada scroll (con el libro entero pintado eran cientos
-           de mediciones por frame y pesaban sobre la lectura continua) */
-        if(secs[si].getBoundingClientRect().top<=top) cur=parseInt(secs[si].getAttribute("data-page-section"),10);
-        else break;
-      }
-      if(cur!==currentPage){ currentPage=cur; updatePagerUI(); }
+      let idx=Math.max(0,Math.min(currentPage,_spySections.length-1));
+      /* Solo se miden la sección actual y sus vecinas hasta dar con la
+         que está bajo el punto de lectura: unas pocas mediciones por
+         frame, no cientos. */
+      while(idx+1<_spySections.length&&_spySections[idx+1].getBoundingClientRect().top<=top) idx++;
+      while(idx>0&&_spySections[idx].getBoundingClientRect().top>top) idx--;
+      if(idx!==currentPage){ currentPage=idx; updatePagerUI(); }
     });
   },{passive:true});
 });
@@ -2193,13 +2414,17 @@ function changeHlColor(c){
   const id=editingHlId;
   hideHlbar();
   pendingFocusHl=id; pendingFocusScroll=false;
-  renderPage(); updateCounts();
+  if(!refreshHighlightPage(hl.page-1)) renderPage();
+  updateCounts();
   toast("Color del subrayado cambiado");
 }
 function deleteHlFromPopup(){
   if(!editingHlId) return;
+  const hl=highlights.find(h=>h.id===editingHlId);
   highlights=highlights.filter(h=>h.id!==editingHlId);
-  hideHlbar(); renderPage(); updateCounts();
+  hideHlbar();
+  if(!hl||!refreshHighlightPage(hl.page-1)) renderPage();
+  updateCounts();
   toast("Subrayado eliminado");
 }
 /* Tocar / hacer clic en una marca abre su cápsula; tocar fuera la cierra.
@@ -2278,7 +2503,9 @@ function applyHighlight(color){
       const hlS={id:Date.now(),bookId:currentBook.id,bookTitle:currentBook.title,text,page:sa.page+1,color:hlColor,date:"Ahora mismo",anchor:sa};
       highlights.unshift(hlS);
       pendingFocusHl=hlS.id; pendingFocusScroll=false;
-      hideSelbar(); renderPage(); updateCounts(); toast("Subrayado guardado · Página "+hlS.page);
+      hideSelbar();
+      if(!refreshHighlightPage(sa.page)) renderPage();
+      updateCounts(); toast("Subrayado guardado · Página "+hlS.page);
       return;
     }
   }
@@ -2292,7 +2519,9 @@ function applyHighlight(color){
   if(anchor) hl.anchor=anchor;
   highlights.unshift(hl);
   pendingFocusHl=hl.id; pendingFocusScroll=false;
-  hideSelbar(); renderPage(); updateCounts(); toast("Subrayado guardado · Página "+hlPage);
+  hideSelbar();
+  if(!refreshHighlightPage(hlPage-1)) renderPage();
+  updateCounts(); toast("Subrayado guardado · Página "+hlPage);
 }
 function updateCounts(){ document.getElementById("countHl").textContent=highlights.length; document.getElementById("stHl").textContent=highlights.length; }
 
@@ -2322,7 +2551,7 @@ function exportHighlights(){
   download("millio-subrayados.txt",txt); toast("Lista de subrayados descargada");
 }
 /* ============ GUARDAR EN EL MISMO FORMATO QUE EL ORIGINAL ============
-   «Guardar documento» ya NO descarga un HTML: descarga el mismo tipo de
+   «Descargar copia» ya NO descarga un HTML: descarga el mismo tipo de
    archivo que el libro — PDF como .pdf, ePub como .epub y Word como .docx —
    con los subrayados ya aplicados dentro del propio documento:
    · Si subiste el archivo, se parte de tus bytes originales (se conserva el
@@ -2368,9 +2597,7 @@ async function saveDocument(){
        todas sus páginas y párrafos, no solo los subrayados. */
     const built=await buildModifiedDocument(book,mine);
     downloadBlob(_baseName(book,built.ext), built.blob);
-    toast(fmt==="EPUB" ? "ePub completo guardado con tus subrayados"
-      : (fmt==="DOCX"||fmt==="DOC") ? "Documento Word (.docx) completo guardado con tus subrayados"
-      : "PDF completo guardado con tus subrayados");
+    toast("Copia descargada a este dispositivo"+(googleToken?" · En Drive se actualiza solo, en la carpeta «Millio Library»":""));
   }catch(e){
     console.warn(e);
     /* Último recurso: si algo falla al aplicar los subrayados, se descarga
@@ -2703,7 +2930,7 @@ async function extractEpubCover(zip){
    es siempre el mismo para cada letra, se puede deshacer con sustituciones
    carácter a carácter (todas conservan la longitud, así las posiciones de
    los fragmentos — pdfItems — siguen alineadas con el texto reparado y
-   «Guardar documento» sigue pintando los subrayados en su sitio):
+   «Descargar copia» sigue pintando los subrayados en su sitio):
      Û → ó (Ó entre mayúsculas) · Õ → Í · È → é (É al inicio de palabra)
      " o ¨ entre mayúsculas → Ó · ø → ¿ · · pegado a letras → á
    Solo se aplica cuando la página muestra varias marcas inequívocas de
@@ -2758,7 +2985,7 @@ function repairPdfItemStrs(strs){
    de la letra, o solapado, como pasa con el glifo suelto de la vocal
    acentuada), se unen SIN espacio; si el hueco es de palabra, con
    espacio; y entre líneas distintas siempre hay espacio. El resultado
-   (0 o 1) se guarda en pdfItems como «g» para que «Guardar documento»
+   (0 o 1) se guarda en pdfItems como «g» para que «Descargar copia»
    reconstruya exactamente el mismo texto al pintar los subrayados. */
 function pdfSepAfter(items, j){
   const it=items[j], nx=items[j+1];
@@ -2901,7 +3128,7 @@ async function parseDocumentBuffer(originalBuffer, fileName){
 async function handleFile(file){
   if(!file) return;
   toast("Leyendo «"+file.name+"»…");
-  /* Guardamos los bytes del archivo original: «Guardar documento» parte de
+  /* Guardamos los bytes del archivo original: «Descargar copia» parte de
      este original para descargar el MISMO tipo de archivo (PDF→PDF,
      ePub→ePub, Word→Word) con los subrayados aplicados, en lugar de
      convertirlo a HTML, y con sesión de Google ese documento completo ya
