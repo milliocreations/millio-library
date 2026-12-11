@@ -516,6 +516,10 @@ mark[data-hl]:active{filter:brightness(.92)}
 .reader.expanded.mode-horizontal .paper.sheet-mode [data-page-section]{align-items:center}
 .reader.expanded.mode-book .paper.sheet-mode,.reader.expanded.mode-horizontal .paper.sheet-mode{padding-top:8px}
 .reader.expanded.mode-book .sheet,.reader.expanded.mode-horizontal .sheet{width:min(100%,calc((100dvh - 122px)*var(--ar,.707)*var(--sheet-zoom,1)))}
+
+/* Horizontal en texto: columna de lectura centrada, no a todo el ancho */
+.reader.expanded.mode-horizontal .paper:not(.sheet-mode) [data-page-section]>p{max-width:880px;margin-left:auto;margin-right:auto;width:100%}
+.reader.expanded .reader-settings-btn{background:var(--accent);color:#fff;border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -837,8 +841,8 @@ document.addEventListener("click",function(e){
   const panel=document.getElementById("readerSettings");
   if(panel&&panel.classList.contains("open")&&!panel.contains(e.target)) panel.classList.remove("open");
 });
-function setReadMode(v){ readMode=v; saveReaderSettings(); applyReaderSettings(); if(currentBook&&isFullscreenActive()){ renderPage(); scrollToPageSection(currentPage,false); } toast(v==="book"?"Modo libro: página a página":v==="vertical"?"Desplazamiento vertical":"Desplazamiento horizontal"); }
-function setPageGap(v){ pageGap=v; saveReaderSettings(); applyReaderSettings(); if(currentBook&&isFullscreenActive()) scrollToPageSection(currentPage,false); toast(v==="joined"?"Páginas juntas":"Páginas con márgenes"); }
+function setReadMode(v){ readMode=v; document.getElementById("readerSettings").classList.remove("open"); saveReaderSettings(); applyReaderSettings(); if(currentBook&&isFullscreenActive()){ renderPage(); scrollToPageSection(currentPage,false); } toast(v==="book"?"Modo libro: página a página":v==="vertical"?"Desplazamiento vertical":"Desplazamiento horizontal"); }
+function setPageGap(v){ pageGap=v; document.getElementById("readerSettings").classList.remove("open"); saveReaderSettings(); applyReaderSettings(); if(currentBook&&isFullscreenActive()) scrollToPageSection(currentPage,false); toast(v==="joined"?"Páginas juntas":"Páginas con márgenes"); }
 function isContinuousMode(){ return isFullscreenActive()&&readMode!=="book"; }
 /* Tocar cualquier parte de los bordes pasa página (sin flechas sobre el
    documento). Solo con un toque limpio: si hay texto seleccionado o se
@@ -846,11 +850,14 @@ function isContinuousMode(){ return isFullscreenActive()&&readMode!=="book"; }
 document.addEventListener("DOMContentLoaded",function(){
   applyReaderSettings();
   const stage=document.getElementById("pageStage"); if(!stage) return;
+  let _downX=null,_downY=null;
+  stage.addEventListener("pointerdown",function(e){ _downX=e.clientX; _downY=e.clientY; });
   stage.addEventListener("click",function(e){
     if(!currentBook) return;
     if(e.target.closest("mark,a,button")) return;
-    const sel=window.getSelection&&window.getSelection();
-    if(sel&&!sel.isCollapsed&&String(sel).trim()) return;
+    /* Solo toque limpio: si se arrastró para seleccionar texto, no pasa
+       página. Una selección anterior ya no bloquea el clic en el borde. */
+    if(_downX!==null&&Math.hypot(e.clientX-_downX,e.clientY-_downY)>10) return;
     const r=stage.getBoundingClientRect(); if(!r.width) return;
     /* Tercios de la pantalla, como ReadEra: la hoja va centrada y su
        borde no coincide con el borde de la pantalla (con zonas del 18%
@@ -2406,7 +2413,7 @@ function turnPage(d){
   hideHlbar(); if(window.getSelection) window.getSelection().removeAllRanges();
   currentPage=n;
   if(isContinuousMode()){ updatePagerUI(); scrollToPageSection(n,true); return; }
-  renderPage(); window.scrollTo({top:0,behavior:"smooth"});
+  renderPage(); const _r=document.getElementById("view-reader"); if(_r) _r.scrollTop=0; window.scrollTo({top:0,behavior:"smooth"});
 }
 /* En lectura continua, la página «actual» sigue al scroll del lector: así el
    indicador y los bordes ‹ › siempre parten de donde estás leyendo */
