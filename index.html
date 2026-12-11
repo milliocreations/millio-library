@@ -501,6 +501,21 @@ mark[data-hl]:active{filter:brightness(.92)}
 .reader.expanded.mode-horizontal .paper.sheet-mode .sheet{max-width:min(880px,100%)}
 .reader.expanded.mode-horizontal.pages-joined .paper [data-page-section]{padding:0}
 .reader.expanded.mode-horizontal .pager{flex-shrink:0}
+
+/* Pantalla completa sin deslizar dentro de la página (captura de Emilio):
+   la hoja A4 se ajusta entera al alto de la pantalla en modo libro y
+   horizontal, y el paginador grande se reduce a una pastilla con el
+   número de página (se pasa página tocando los bordes). */
+.reader-settings-btn{color:var(--text);background:var(--panel);border:1px solid var(--border);font-size:16px}
+.reader.expanded .pager{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:86;margin:0;padding:5px 14px;background:color-mix(in srgb, var(--panel) 88%, transparent);backdrop-filter:blur(6px);border:1px solid var(--border);border-radius:999px;justify-content:center}
+.reader.expanded .pager .btn{display:none}
+.reader.expanded.mode-horizontal .fs-page-mark{display:none}
+.reader.expanded.mode-horizontal .paper{padding:8px 0 40px}
+.reader.expanded.mode-horizontal .paper [data-page-section]{overflow-y:hidden}
+.reader.expanded.mode-horizontal .paper:not(.sheet-mode) [data-page-section]{overflow-y:auto}
+.reader.expanded.mode-horizontal .paper.sheet-mode [data-page-section]{align-items:center}
+.reader.expanded.mode-book .paper.sheet-mode,.reader.expanded.mode-horizontal .paper.sheet-mode{padding-top:8px}
+.reader.expanded.mode-book .sheet,.reader.expanded.mode-horizontal .sheet{width:min(100%,calc((100dvh - 122px)*var(--ar,.707)*var(--sheet-zoom,1)))}
 </style>
 </head>
 <body>
@@ -2273,7 +2288,7 @@ function queueSheetPage(pi, gen){
 }
 function sheetSectionHTML(pi, withMark){
   const size=currentBook.pdfPageSizes[pi];
-  return '<div data-page-section="'+pi+'">'+(withMark?'<div class="fs-page-mark">Página '+(pi+1)+' de '+currentBook.pages.length+'</div>':"")+'<div class="sheet" data-sheet="'+pi+'" style="aspect-ratio:'+size.w+" / "+size.h+'"><canvas class="sheet-canvas"></canvas><div class="sheet-text"></div></div></div>';
+  return '<div data-page-section="'+pi+'">'+(withMark?'<div class="fs-page-mark">Página '+(pi+1)+' de '+currentBook.pages.length+'</div>':"")+'<div class="sheet" data-sheet="'+pi+'" style="aspect-ratio:'+size.w+" / "+size.h+';--ar:'+(size.w/size.h)+'"><canvas class="sheet-canvas"></canvas><div class="sheet-text"></div></div></div>';
 }
 async function renderSheetMode(){
   const paper=document.getElementById("paper");
