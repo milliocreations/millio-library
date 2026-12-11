@@ -8,6 +8,7 @@
 <title>Millio Library — by MiCs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -129,6 +130,12 @@ label.drop{display:block}
 .guest-sync{display:none;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:9px;padding:8px 10px;margin-top:10px}
 .guest-card.logged .guest-sync{display:flex}
 .guest-card.logged .guest-form{display:none}
+.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:10px;padding:11px;font-weight:700;cursor:pointer;font-size:14px;margin-top:4px}
+.google-btn:hover{background:#f8f9fa;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.google-btn:disabled{opacity:.6;cursor:wait}
+.google-btn svg{width:19px;height:19px;flex-shrink:0}
+.guest-note{font-size:11.5px;line-height:1.5;color:var(--muted);margin:10px 0 0;text-align:center}
+.guest-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 /* MAIN */
 .main{min-width:0}
 .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -460,22 +467,19 @@ mark[data-hl]:active{filter:brightness(.92)}
     <!-- MODO INVITADO / INICIAR SESIÓN -->
     <div class="guest-card" id="guestCard">
       <button class="guest-head" id="guestToggle" onclick="toggleGuest()" aria-expanded="false" aria-controls="guestBody">
-        <span class="guest-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 19.2c1.4-3.2 4.1-4.8 7.5-4.8s6.1 1.6 7.5 4.8"/></svg></span>
+        <span class="guest-avatar" id="guestAvatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 19.2c1.4-3.2 4.1-4.8 7.5-4.8s6.1 1.6 7.5 4.8"/></svg></span>
         <span class="guest-head-text"><strong id="guestTitle">Modo invitado</strong><span id="guestSubtitle">Sin sesión iniciada</span></span>
         <span class="guest-chevron" aria-hidden="true">▾</span>
       </button>
       <div class="guest-body" id="guestBody">
         <div class="guest-form" id="guestForm">
           <p class="guest-lead">Inicia sesión para la sincronización en la nube</p>
-          <p class="guest-sub">De modo que podrás guardar tus avances, tu progreso de lectura y tus textos subrayados y recuperarlos en cualquier dispositivo.</p>
-          <label for="guestEmail">Correo electrónico</label>
-          <input id="guestEmail" type="email" placeholder="tu@correo.com" autocomplete="email">
-          <label for="guestPass">Contraseña</label>
-          <input id="guestPass" type="password" placeholder="Tu contraseña" autocomplete="current-password">
-          <button class="guest-login-btn" onclick="loginGuest()">Iniciar sesión</button>
+          <p class="guest-sub">Con tu cuenta de Google, tus subrayados, categorías, favoritos y avance de lectura se guardan en tu Google Drive y se recuperan en cualquier dispositivo.</p>
+          <button class="google-btn" id="googleLoginBtn" onclick="loginWithGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg> Iniciar sesión con Google</button>
+          <p class="guest-note">Se guarda en la carpeta privada de Millio Library en tu Drive. Sin sesión, todo sigue funcionando en este dispositivo.</p>
         </div>
-        <div class="guest-sync" id="guestSync"><span aria-hidden="true">☁</span> Sincronización en la nube activada</div>
-        <button class="guest-logout-btn" id="guestLogoutBtn" style="display:none" onclick="logoutGuest()">Cerrar sesión</button>
+        <div class="guest-sync" id="guestSync"><span aria-hidden="true">☁</span> <span id="guestSyncText">Sincronización con Google Drive activada</span></div>
+        <button class="guest-logout-btn" id="guestLogoutBtn" style="display:none" onclick="logoutGoogle()">Cerrar sesión</button>
       </div>
     </div>
 
@@ -739,36 +743,181 @@ function applyTheme(){
 }
 function setThemeMode(m){ themeMode=m; applyTheme(); toast(m==="light"?"Tema claro activado":m==="dark"?"Tema oscuro activado":"Tema según tu sistema"); }
 
-/* ============ MODO INVITADO / INICIAR SESIÓN ============ */
-let guestLogged=false, guestEmail="";
+/* ============ CUENTA GOOGLE + SINCRONIZACIÓN CON DRIVE ============
+   Inicio de sesión real con Google Identity Services (flujo de token en el
+   navegador, sin servidor) y sincronización en la carpeta privada de la app
+   en Google Drive (appDataFolder, permiso drive.appdata): un único archivo
+   JSON con categorías, subrayados, favoritos y avance. Los archivos
+   originales subidos no se suben a Drive; sí su texto, para poder leerlos
+   en otro dispositivo. Sin sesión, el Modo invitado funciona igual. */
+const GOOGLE_CLIENT_ID="419045437889-ha0415o0mf4ogmbm5dc2eg3qviqhnot2.apps.googleusercontent.com";
+const DRIVE_SCOPE="openid email profile https://www.googleapis.com/auth/drive.appdata";
+const SYNC_FILE_NAME="millio-library-sync.json";
+let googleToken=null, googleUser=null, tokenClient=null, driveFileId=null;
+let lastSyncedHash="", syncBusy=false, applyingRemote=false;
 function toggleGuest(forceOpen){
   const card=document.getElementById("guestCard");
   const willOpen = typeof forceOpen==="boolean" ? forceOpen : !card.classList.contains("open");
   card.classList.toggle("open", willOpen);
   document.getElementById("guestToggle").setAttribute("aria-expanded", willOpen?"true":"false");
 }
-function loginGuest(){
-  const email=(document.getElementById("guestEmail").value||"").trim();
-  const pass=document.getElementById("guestPass").value||"";
-  if(!email||!email.includes("@")) return toast("Escribe un correo válido para iniciar sesión");
-  if(pass.length<4) return toast("Escribe tu contraseña para iniciar sesión");
-  guestLogged=true; guestEmail=email;
-  const card=document.getElementById("guestCard"); card.classList.add("logged");
-  document.getElementById("guestTitle").textContent=email;
-  document.getElementById("guestSubtitle").textContent="Sesión iniciada · Avances sincronizados";
-  document.getElementById("guestLogoutBtn").style.display="block";
-  toggleGuest(true);
-  toast("Sesión iniciada · Sincronización en la nube activada");
+function setSyncStatus(text){
+  const el=document.getElementById("guestSyncText"); if(el) el.textContent=text;
+  const sub=document.getElementById("guestSubtitle");
+  if(googleUser&&sub) sub.textContent=text;
 }
-function logoutGuest(){
-  guestLogged=false; guestEmail="";
+function ensureTokenClient(){
+  if(tokenClient) return true;
+  if(!(window.google&&google.accounts&&google.accounts.oauth2)) return false;
+  tokenClient=google.accounts.oauth2.initTokenClient({
+    client_id:GOOGLE_CLIENT_ID, scope:DRIVE_SCOPE,
+    callback:onGoogleToken,
+    error_callback:function(err){
+      const btn=document.getElementById("googleLoginBtn"); if(btn) btn.disabled=false;
+      if(err&&err.type==="popup_closed") toast("Inicio de sesión cancelado");
+      else toast("Google no permitió iniciar sesión aquí. Funciona en www.milliocreations.com");
+    }
+  });
+  return true;
+}
+function loginWithGoogle(){
+  if(!ensureTokenClient()) return toast("Google aún se está cargando, inténtalo en unos segundos");
+  const btn=document.getElementById("googleLoginBtn"); if(btn) btn.disabled=true;
+  tokenClient.requestAccessToken({prompt: googleToken?"":"consent"});
+}
+async function onGoogleToken(resp){
+  const btn=document.getElementById("googleLoginBtn"); if(btn) btn.disabled=false;
+  if(!resp||!resp.access_token) return toast("No se pudo iniciar sesión con Google");
+  googleToken=resp.access_token;
+  try{
+    const r=await fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+googleToken}});
+    if(!r.ok) throw new Error("userinfo");
+    googleUser=await r.json();
+  }catch(e){ googleUser={name:"Mi cuenta de Google",email:""}; }
+  const card=document.getElementById("guestCard"); card.classList.add("logged");
+  document.getElementById("guestTitle").textContent=googleUser.name||googleUser.email||"Mi cuenta de Google";
+  document.getElementById("guestLogoutBtn").style.display="block";
+  if(googleUser.picture) document.getElementById("guestAvatar").innerHTML='<img src="'+googleUser.picture+'" alt="">';
+  toggleGuest(true);
+  setSyncStatus("Conectando con tu Google Drive…");
+  await loadFromDrive();
+}
+function logoutGoogle(){
+  if(googleToken&&window.google&&google.accounts&&google.accounts.oauth2) google.accounts.oauth2.revoke(googleToken,function(){});
+  googleToken=null; googleUser=null; driveFileId=null; lastSyncedHash="";
   const card=document.getElementById("guestCard"); card.classList.remove("logged");
   document.getElementById("guestTitle").textContent="Modo invitado";
   document.getElementById("guestSubtitle").textContent="Sin sesión iniciada";
   document.getElementById("guestLogoutBtn").style.display="none";
-  document.getElementById("guestPass").value="";
-  toast("Has vuelto al Modo invitado");
+  document.getElementById("guestAvatar").innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 19.2c1.4-3.2 4.1-4.8 7.5-4.8s6.1 1.6 7.5 4.8"/></svg>';
+  toast("Sesión cerrada · Sigues en Modo invitado");
 }
+/* --- Qué se sincroniza (sin bytes originales ni portadas pesadas) --- */
+function syncSnapshot(){
+  return {
+    app:"millio-library", version:1, updatedAt:new Date().toISOString(),
+    categories:categories,
+    highlights:highlights,
+    books:books.map(function(b){ return {
+      id:b.id,title:b.title,author:b.author,cat:b.cat,sub:b.sub,format:b.format,
+      progress:b.progress,color:b.color,fav:!!b.fav,
+      cover:(b.cover&&b.cover.indexOf("data:")!==0)?b.cover:null,
+      pages:b.pages
+    };})
+  };
+}
+function snapshotHash(snap){ const c=Object.assign({},snap); delete c.updatedAt; return JSON.stringify(c); }
+function applySnapshot(snap){
+  if(!snap||snap.app!=="millio-library") return false;
+  applyingRemote=true;
+  if(Array.isArray(snap.categories)&&snap.categories.length) categories=snap.categories;
+  if(Array.isArray(snap.highlights)) highlights=snap.highlights;
+  if(Array.isArray(snap.books)){
+    snap.books.forEach(function(m){
+      const local=books.find(function(b){return b.id===m.id;});
+      if(local){ local.title=m.title;local.author=m.author;local.cat=m.cat;local.sub=m.sub;local.format=m.format;local.progress=m.progress;local.color=m.color;local.fav=m.fav; if(m.cover) local.cover=m.cover; }
+      else if(m.pages&&m.pages.length){ books.push({id:m.id,title:m.title,author:m.author,cat:m.cat,sub:m.sub,format:m.format,progress:m.progress,color:m.color||"#356FF0",cover:m.cover||null,fav:!!m.fav,pages:m.pages}); }
+    });
+    /* Libros borrados en otro dispositivo: si no están en la copia y no son
+       una subida local reciente sin sincronizar, se retiran también aquí. */
+    const remoteIds=new Set(snap.books.map(function(m){return m.id;}));
+    books=books.filter(function(b){ return remoteIds.has(b.id)||!!b.originalBuffer; });
+  }
+  renderCategories(); renderBooks(); renderHighlights(); updateCounts();
+  applyingRemote=false;
+  lastSyncedHash=snapshotHash(syncSnapshot());
+  return true;
+}
+/* --- Drive appDataFolder: buscar, descargar, crear, actualizar --- */
+async function driveFetch(url,options,retry){
+  options=options||{}; options.headers=Object.assign({},options.headers||{},{Authorization:"Bearer "+googleToken});
+  const r=await fetch(url,options);
+  if(r.status===401&&!retry&&ensureTokenClient()){
+    return new Promise(function(resolve){
+      const prev=tokenClient.callback;
+      tokenClient.callback=function(resp){ tokenClient.callback=prev; if(resp&&resp.access_token){ googleToken=resp.access_token; resolve(driveFetch(url,options,true)); } else resolve(r); };
+      tokenClient.requestAccessToken({prompt:""});
+    });
+  }
+  return r;
+}
+async function loadFromDrive(){
+  try{
+    const q=encodeURIComponent("name='"+SYNC_FILE_NAME+"'");
+    const r=await driveFetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q="+q+"&fields=files(id,modifiedTime)");
+    if(!r.ok) throw new Error("list "+r.status);
+    const data=await r.json();
+    if(data.files&&data.files.length){
+      driveFileId=data.files[0].id;
+      const d=await driveFetch("https://www.googleapis.com/drive/v3/files/"+driveFileId+"?alt=media");
+      if(!d.ok) throw new Error("download "+d.status);
+      const snap=await d.json();
+      if(applySnapshot(snap)){
+        setSyncStatus("Sincronizado con Google Drive");
+        toast("Sesión iniciada · Biblioteca recuperada de tu Drive");
+        return;
+      }
+    }
+    await saveToDrive(true);
+    toast("Sesión iniciada · Tu biblioteca se guardará en tu Drive");
+  }catch(e){
+    setSyncStatus("Sesión iniciada · Drive no respondió, se reintentará");
+    toast("Sesión iniciada, pero Drive no respondió. Se reintentará al hacer cambios");
+  }
+}
+async function saveToDrive(force){
+  if(!googleToken||syncBusy||applyingRemote) return;
+  const snap=syncSnapshot(); const hash=snapshotHash(snap);
+  if(!force&&hash===lastSyncedHash) return;
+  syncBusy=true; setSyncStatus("Guardando en Google Drive…");
+  try{
+    const body=JSON.stringify(snap);
+    let r;
+    if(driveFileId){
+      r=await driveFetch("https://www.googleapis.com/upload/drive/v3/files/"+driveFileId+"?uploadType=media",
+        {method:"PATCH",headers:{"Content-Type":"application/json"},body:body});
+    }else{
+      const boundary="millio"+Date.now();
+      const meta=JSON.stringify({name:SYNC_FILE_NAME,parents:["appDataFolder"]});
+      const multipart="--"+boundary+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+meta+
+        "\r\n--"+boundary+"\r\nContent-Type: application/json\r\n\r\n"+body+"\r\n--"+boundary+"--";
+      r=await driveFetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",
+        {method:"POST",headers:{"Content-Type":"multipart/related; boundary="+boundary},body:multipart});
+      if(r.ok){ const created=await r.json(); driveFileId=created.id; }
+    }
+    if(!r.ok) throw new Error("save "+r.status);
+    lastSyncedHash=hash;
+    const now=new Date();
+    setSyncStatus("Sincronizado · "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"));
+  }catch(e){
+    setSyncStatus("Sin guardar en Drive · se reintentará");
+  }finally{ syncBusy=false; }
+}
+/* Detecta cualquier cambio (subrayar, favorito, avance, categorías…) y lo
+   sube a Drive; al ocultar la página guarda lo pendiente. */
+setInterval(function(){ if(googleToken) saveToDrive(false); },4000);
+document.addEventListener("visibilitychange",function(){ if(document.hidden&&googleToken) saveToDrive(false); });
+
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ if(themeMode==="system") applyTheme(); });
 
 /* ============ NAVEGACIÓN ============ */
