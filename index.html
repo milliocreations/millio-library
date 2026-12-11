@@ -447,8 +447,11 @@ mark[data-hl]:active{filter:brightness(.92)}
 [data-theme="dark"] .hl-delete:hover{background:rgba(180,35,24,.34)}
 .dot{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer;padding:0;min-height:26px}
 .dot.active{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
-/* MODAL + TOAST */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:80;padding:16px}
+/* MODAL + TOAST — z-index 97: por encima del lector en pantalla completa
+   (85) y de la barra lateral superpuesta (92), para que «Nueva categoría»
+   o «Código para modificar» abiertos desde esa barra se vean; antes, con
+   80, quedaban tapados por la capa de pantalla completa. */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:97;padding:16px}
 .modal.open{display:grid}
 .modal-box{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:22px;width:100%;max-width:440px;max-height:86vh;overflow:auto}
 .modal-box h3{margin:0 0 6px;font-size:19px}
@@ -476,6 +479,23 @@ mark[data-hl]:active{filter:brightness(.92)}
 }
 .reader.expanded .sidebar-toggle-btn{width:32px;height:32px;min-height:32px;flex-shrink:0}
 .reader.expanded .sidebar-toggle-btn svg{width:18px;height:18px}
+/* BARRA LATERAL EN PANTALLA COMPLETA — el fallo de Emilio en tablet/PC:
+   el lector expandido es una capa fija con z-index 85 que cubre TODA la
+   pantalla, y la barra lateral vive debajo de ella (en escritorio, en la
+   rejilla; en móvil, fija con z-index 70). El botón de panel sí alternaba
+   el estado, pero debajo de esa capa: no se veía nada y parecía muerto.
+   Ahora, en pantalla completa, la barra sale como cajón superpuesto SOBRE
+   el lector (z-index 92) con un velo (91) que oscurece el documento: el
+   botón de panel de la barra del lector la abre, y el mismo botón dentro
+   de la barra —o un toque en el velo— la cierra y vuelves a leer sin salir
+   de pantalla completa. El velo intercepta el toque fuera de la barra, así
+   que cerrar el cajón nunca pasa página por tercios ni pulsa otro control
+   del lector (⚙️, ✕ Salir…), que siguen funcionando en cuanto se cierra. */
+body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10,11,14,.38);z-index:91;animation:fsScrimIn .2s ease both}
+.app .sidebar.fs-overlay-open{position:fixed;left:0;top:0;bottom:0;width:min(320px,88vw);height:100dvh;z-index:92;display:flex;box-shadow:24px 0 60px rgba(0,0,0,.35);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-left:max(16px,env(safe-area-inset-left));padding-bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));animation:fsDrawerIn .22s cubic-bezier(.22,.61,.36,1) both}
+@keyframes fsDrawerIn{from{transform:translateX(-102%)}to{transform:none}}
+@keyframes fsScrimIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.app .sidebar.fs-overlay-open,body.fs-sidebar-open::after{animation:none}}
 /* RESPONSIVE — VIÑETAS SEGÚN ANCHO Y ORIENTACIÓN
    Al girar el dispositivo, el ancho CSS de la ventana CAMBIA: un teléfono de
    390px en vertical pasa a unos 844px en horizontal. Por eso las reglas de
@@ -935,7 +955,7 @@ mark[data-hl]:active{filter:brightness(.92)}
     <li><strong>Categorías:</strong> busca <code>let categories = [</code>.</li>
     <li><strong>Lector PDF / ePub / Word:</strong> se usa PDF.js, Mammoth.js y JSZip desde CDN, en la función <code>handleFile()</code>. Si un PDF trae la fuente incrustada sin el mapa de caracteres correcto (se lee «ProgramaciÛn», «Õndice», «INTRODUCCI"N»), la función <code>repairPdfItemStrs()</code> corrige esos acentos al extraer el texto, y <code>groupPdfPageParas()</code> agrupa los fragmentos por líneas y párrafos para que el índice no salga fundido en un solo bloque. Si la fuente dibuja cada vocal acentuada como fragmento aparte, <code>pdfSepAfter()</code> decide por la geometría si dos fragmentos van pegados o con espacio, para que no salga «TE Ó RICO» en vez de «TEÓRICO». <strong>Vista texto / hoja A4:</strong> por defecto todo se lee en texto extraído, justificado y con tu tamaño de letra —también los PDF subidos—, porque se adapta a la pantalla completa. En ⚙️, <code>readerSettings.view</code> permite elegir «Hoja A4» para ver la página real de un PDF subido: <code>renderSheetMode()</code> dibuja cada página con PDF.js en una hoja blanca con su proporción y maquetación originales, y <code>buildSheetTextLayer()</code> coloca encima una capa de texto invisible y seleccionable para subrayar sobre la propia página (el ancla de esos subrayados la captura <code>captureSheetAnchor()</code>); en esa vista, A− / A+ son el zoom de la hoja, y en texto cambian la letra. En la hoja los colores de subrayado van translúcidos (reglas <code>.sheet-text mark.*</code>): la capa va sobre el lienzo y un fondo opaco taparía la letra impresa. Los ePub, los Word y los libros de ejemplo sin archivo original siempre se leen en texto, y los subrayados se ven en ambas vistas.</li>
     <li><strong>Viñetas y responsive:</strong> la rejilla <code>.grid</code> usa viñetas compactas con media queries por ancho y <code>orientation</code> más la función <code>fitGridColumns()</code>, que mide el ancho real de la rejilla al cargar, al redimensionar y al girar, y fija las columnas: 3 en vertical en teléfono, 5 en horizontal en teléfono (se reconoce por el alto ≤500px al girar), 4 en vertical y 6 en horizontal en tablet, fluida en laptop.</li>
-    <li><strong>Barra lateral:</strong> busca <code>toggleSidebarVisibility()</code> y la clase <code>.sidebar-collapsed</code> — el icono de panel (rectángulo con franja izquierda, tipo ChatGPT web) está en la barra superior, dentro de la propia barra y en el lector; en escritorio oculta la barra y ensancha el contenido, en móvil abre/cierra el panel superpuesto. Además, un listener de clic en <code>document</code> EN FASE DE CAPTURA la cierra cuando el clic cae fuera de la barra y no es el propio botón: en captura decide con el DOM intacto, antes de que cualquier onclick repinte el interior y desconecte el botón pulsado (en burbuja, ese clic interno podía leerse como «fuera» en algunos navegadores y el pliegue fallaba). <strong>Categorías plegables:</strong> el conjunto <code>collapsedCats</code> y la función <code>toggleCatCollapse()</code> — cada flecha ▾ lleva <code>data-cat-toggle</code> con el índice de su categoría y un listener delegado en <code>#catTree</code> la pliega o despliega sin cambiar la selección y sin depender del nombre entrecomillado. <strong>Favoritos:</strong> la estrella de cada portada (esquina superior izquierda, opuesta a la papelera) llama a <code>toggleFavorite()</code> y alterna el campo <code>fav</code> del libro; la etiqueta de formato va en la esquina inferior derecha para no chocar con ninguno de los dos botones.</li>
+    <li><strong>Barra lateral:</strong> busca <code>toggleSidebarVisibility()</code> y la clase <code>.sidebar-collapsed</code> — el icono de panel (rectángulo con franja izquierda, tipo ChatGPT web) está en la barra superior, dentro de la propia barra y en el lector; en escritorio oculta la barra y ensancha el contenido, en móvil abre/cierra el panel superpuesto. Además, un listener de clic en <code>document</code> EN FASE DE CAPTURA la cierra cuando el clic cae fuera de la barra y no es el propio botón: en captura decide con el DOM intacto, antes de que cualquier onclick repinte el interior y desconecte el botón pulsado (en burbuja, ese clic interno podía leerse como «fuera» en algunos navegadores y el pliegue fallaba). <strong>En pantalla completa</strong> la barra sale como cajón superpuesto sobre el lector (<code>.fs-overlay-open</code> con velo <code>body.fs-sidebar-open::after</code>, por encima de la capa <code>.expanded</code>): antes el botón alternaba el estado debajo de esa capa y no se veía nada. El botón de panel la abre sin salir de pantalla completa; el mismo botón dentro de la barra, un toque en el velo o Esc la cierran y vuelves a leer, sin pasar página por tercios; y navegar desde ahí (Biblioteca, subrayados, una categoría o un formato) sale de pantalla completa y del lector para mostrar el destino. <strong>Categorías plegables:</strong> el conjunto <code>collapsedCats</code> y la función <code>toggleCatCollapse()</code> — cada flecha ▾ lleva <code>data-cat-toggle</code> con el índice de su categoría y un listener delegado en <code>#catTree</code> la pliega o despliega sin cambiar la selección y sin depender del nombre entrecomillado. <strong>Favoritos:</strong> la estrella de cada portada (esquina superior izquierda, opuesta a la papelera) llama a <code>toggleFavorite()</code> y alterna el campo <code>fav</code> del libro; la etiqueta de formato va en la esquina inferior derecha para no chocar con ninguno de los dos botones.</li>
     <li><strong>Pantalla completa:</strong> busca <code>toggleFullscreen()</code>, <code>readerSettings</code> y los estilos <code>.reader.expanded</code> — es una capa propia que cubre toda la pantalla, sin la Fullscreen API del navegador (que en el visor de la app y en Safari móvil podía congelar la vista). El botón ⚙️ de arriba a la derecha del lector elige la vista —texto por defecto u hoja A4 en PDF subidos—, el modo de pantalla completa —libro página a página, desplazamiento vertical u horizontal— y si las páginas van con márgenes o juntas; la elección se recuerda en el dispositivo (<code>millioReaderSettings</code>). Sin flechas sobre el documento: un toque corto en el tercio izquierdo o derecho de la pantalla pasa página en cualquier modo, sin interferir con seleccionar texto ni con tocar un subrayado (el gesto se detecta con <code>pointerdown</code>/<code>pointerup</code> sobre todo el lector, no solo con el clic dentro de la hoja). En modo libro y horizontal la hoja A4 se ajusta entera al alto de la pantalla (<code>sheetFitWidth()</code>) y el paginador es una pastilla con el número de página. En PDF solo se dibujan la hoja visible y las vecinas (<code>queueSheetPage()</code> con IntersectionObserver; las lejanas liberan su lienzo), en texto las páginas fuera de pantalla no se maquetan (<code>content-visibility</code>), y subrayar repinta solo su página (<code>refreshHighlightPage()</code>), nunca el libro entero.</li>
     <li><strong>Cuenta de Google y Drive:</strong> busca <code>loginWithGoogle()</code> y <code>syncDocumentsToDrive()</code> — con sesión iniciada, cada documento que subes se guarda completo y ya modificado con tus subrayados (<code>buildModifiedDocument()</code>, el mismo archivo de «Descargar copia») en la carpeta VISIBLE «Millio Library» de tu Drive (permiso <code>drive.file</code>, solo archivos de la app; <code>ensureDriveFolder()</code>), para que puedas verlo y abrirlo allí; la copia del original y un JSON (<code>syncSnapshot()</code>) con categorías, subrayados, favoritos y avance van en la carpeta privada invisible (<code>drive.appdata</code>). La cuenta se recuerda en este navegador (<code>rememberedAccount()</code>) y la sesión se reconecta sola al volver; el botón «atrás» deshace niveles (pantalla completa → lector → biblioteca) gracias al historial (<code>navPush()</code>). Al iniciar sesión, la biblioteca local y la de Drive se <strong>fusionan sin perder documentos</strong> (<code>applySnapshot()</code> es una unión; no se guarda nada hasta terminar de leer Drive, <code>driveReady</code>), y si un documento completo está en Drive sin ficha en la biblioteca —en la carpeta visible o en la privada—, <code>rescueOrphanDocuments()</code> lo recupera y vuelve a aparecer.</li>
   </ul>
@@ -1854,8 +1874,9 @@ window.addEventListener("popstate",function(e){
     const reader=document.getElementById("view-reader");
     if(kind==="fullscreen"){
       if(reader.classList.contains("open")&&!isFullscreenActive()){
+        closeFsSidebarOverlay();
         reader.classList.add("expanded"); document.body.classList.add("fs-locked");
-        updateFsBtn(); renderPage(); scrollToPageSection(currentPage,false);
+        updateFsBtn(); syncSidebarToggleUI(); renderPage(); scrollToPageSection(currentPage,false);
       }
     }else if(kind==="reader"){
       if(isFullscreenActive()) exitFullscreenIfActive();
@@ -1867,6 +1888,17 @@ window.addEventListener("popstate",function(e){
   }finally{ _applyingPop=false; }
 });
 function showView(name, btn){
+  /* Navegar desde la barra superpuesta en pantalla completa (Biblioteca,
+     Textos subrayados, una categoría…): sin esto, la vista cambiaba DEBAJO
+     de la capa del lector expandido y el toque parecía no hacer nada, el
+     mismo fallo que el del botón de panel. Se cierra el cajón, se sale de
+     pantalla completa y del lector, y el destino queda a la vista. */
+  const _readerEl=document.getElementById("view-reader");
+  if(_readerEl&&_readerEl.classList.contains("expanded")){
+    closeFsSidebarOverlay();
+    closeReaderUI(true);
+    if(!_applyingPop) navReplace(name==="highlights"?"highlights":"library");
+  }
   if(!_applyingPop){
     const readerOpen=document.getElementById("view-reader").classList.contains("open");
     if(name==="highlights"&&!readerOpen&&navKind()==="library") navPush("highlights");
@@ -1886,17 +1918,44 @@ function syncSidebarToggleUI(){
   const sidebar=document.getElementById("sidebar");
   if(!app||!sidebar) return;
   const isMobile=window.innerWidth<=860;
-  const expanded=isMobile ? sidebar.classList.contains("open") : !app.classList.contains("sidebar-collapsed");
+  /* En pantalla completa el estado que se ve es el cajón superpuesto, no el
+     de la rejilla de debajo: la primera pulsación siempre lo ABRE, aunque la
+     barra estuviera visible antes de entrar en pantalla completa. */
+  const expanded=isFullscreenActive() ? sidebar.classList.contains("fs-overlay-open")
+    : isMobile ? sidebar.classList.contains("open") : !app.classList.contains("sidebar-collapsed");
   document.querySelectorAll("[data-sidebar-toggle]").forEach(function(b){
     b.setAttribute("aria-expanded", expanded?"true":"false");
     b.setAttribute("aria-label", expanded?"Ocultar barra lateral":"Mostrar barra lateral");
     b.setAttribute("title", expanded?"Ocultar barra lateral":"Mostrar barra lateral");
   });
 }
+/* Cierra el cajón superpuesto de pantalla completa (sin tocar el estado de
+   la barra en la rejilla de debajo, que se conserva tal cual al salir). */
+function closeFsSidebarOverlay(){
+  const sidebar=document.getElementById("sidebar");
+  if(sidebar) sidebar.classList.remove("fs-overlay-open");
+  document.body.classList.remove("fs-sidebar-open");
+}
 function toggleSidebarVisibility(){
   const app=document.getElementById("appShell");
   const sidebar=document.getElementById("sidebar");
   if(!app||!sidebar) return;
+  /* En pantalla completa (PDF incluido, en tablet, PC y móvil): la barra
+     sale como capa encima del lector y la siguiente pulsación —el mismo
+     botón dentro de la barra— la cierra y vuelves a leer. No se sale de
+     pantalla completa ni se toca el estado de debajo. Al abrirla se cierran
+     ⚙️ y las cápsulas de subrayado, que quedarían bajo el velo. */
+  if(isFullscreenActive()){
+    const willOpen=!sidebar.classList.contains("fs-overlay-open");
+    sidebar.classList.toggle("fs-overlay-open",willOpen);
+    document.body.classList.toggle("fs-sidebar-open",willOpen);
+    if(willOpen){
+      closeReaderSettings(); hideHlbar();
+      const sb=document.getElementById("selbar"); if(sb) sb.style.display="none";
+    }
+    syncSidebarToggleUI();
+    return;
+  }
   if(window.innerWidth<=860){
     sidebar.classList.toggle("open");
   }else{
@@ -1961,6 +2020,12 @@ document.addEventListener("click",function(e){
     /* Los diálogos (renombrar / eliminar subcategoría, crear carpeta…) viven
        fuera de la barra: interactuar con ellos no debe colapsarla. */
     if(t.closest(".modal")) return;
+  }
+  /* Con el cajón de pantalla completa abierto, un toque fuera (en el velo)
+     solo cierra el cajón: no colapsa la barra de debajo ni llega al lector,
+     así que no pasa página ni pulsa ⚙️/✕ por accidente. */
+  if(sidebar.classList.contains("fs-overlay-open")){
+    closeFsSidebarOverlay(); syncSidebarToggleUI(); return;
   }
   if(window.innerWidth<=860){
     if(sidebar.classList.contains("open")){ sidebar.classList.remove("open"); syncSidebarToggleUI(); }
@@ -2173,7 +2238,7 @@ function renderBooks(){
   document.getElementById("stProg").textContent=books.length?Math.round(books.reduce((a,b)=>a+b.progress,0)/books.length)+"%":"—";
   fitGridColumns();
 }
-function filterFormat(f){ activeFormat=f; document.querySelectorAll("#formatFilters .chip").forEach(c=>c.classList.toggle("active",c.dataset.f===f)); renderBooks(); }
+function filterFormat(f){ activeFormat=f; document.querySelectorAll("#formatFilters .chip").forEach(c=>c.classList.toggle("active",c.dataset.f===f)); renderBooks(); if(isFullscreenActive()) showView("library",document.querySelector("[data-nav=library]")); }
 function filterBooks(mode){ if(mode==="recent"){ books.sort((a,b)=>b.progress-a.progress); renderBooks(); toast("Ordenado por lectura reciente"); } }
 
 /* ============ FAVORITO (estrella en la esquina opuesta a la papelera) ============
@@ -2243,6 +2308,7 @@ function openBook(id, page, focusHlId){
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
   document.getElementById("topbar").style.display="none";
   document.getElementById("view-reader").classList.add("open");
+  closeFsSidebarOverlay(); syncSidebarToggleUI();
   document.getElementById("readerTitle").textContent=currentBook.title+" — "+currentBook.author;
   const _fmt=(currentBook.format||"PDF").toUpperCase();
   document.getElementById("saveDocBtn").textContent="⬇ Descargar copia ("+(_fmt==="DOCX"||_fmt==="DOC" ? ".docx" : _fmt==="EPUB" ? ".epub" : ".pdf")+")";
@@ -2302,16 +2368,17 @@ function updateFsBtn(){
 }
 function exitFullscreenIfActive(noRender){
   closeReaderSettings();
+  closeFsSidebarOverlay();
   const reader=document.getElementById("view-reader");
   if(reader && reader.classList.contains("expanded")){
     reader.classList.remove("expanded"); document.body.classList.remove("fs-locked");
-    updateFsBtn();
+    updateFsBtn(); syncSidebarToggleUI();
     /* Al salir se vuelve a la vista paginada normal, en la página actual */
     if(currentBook&&!noRender) renderPage();
     if(!noRender) window.scrollTo({top:0});
     return;
   }
-  updateFsBtn();
+  updateFsBtn(); syncSidebarToggleUI();
 }
 function toggleFullscreen(){
   const reader=document.getElementById("view-reader"); if(!reader) return;
@@ -2323,8 +2390,10 @@ function toggleFullscreen(){
   /* Cerrar las cápsulas abiertas: al cambiar de modo quedarían descolocadas */
   hideHlbar(); const _sb=document.getElementById("selbar"); if(_sb) _sb.style.display="none";
   if(window.getSelection) window.getSelection().removeAllRanges();
+  closeFsSidebarOverlay();
+  const _side=document.getElementById("sidebar"); if(_side) _side.classList.remove("open");
   reader.classList.add("expanded"); document.body.classList.add("fs-locked");
-  updateFsBtn();
+  updateFsBtn(); syncSidebarToggleUI();
   /* En pantalla completa se pinta según el modo de ⚙️: libro (una
      página ajustada al alto), vertical u horizontal. */
   applyReaderSettings();
@@ -2463,7 +2532,7 @@ function toggleReaderSettings(){
 })();
 /* En laptop también se sale con la tecla Esc */
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){ const panel=document.getElementById("readerSettingsPanel"); if(panel&&!panel.hidden){ closeReaderSettings(); return; } if(isFullscreenActive()) toggleFullscreen(); return; }
+  if(e.key==="Escape"){ const panel=document.getElementById("readerSettingsPanel"); if(panel&&!panel.hidden){ closeReaderSettings(); return; } const _sb=document.getElementById("sidebar"); if(_sb&&_sb.classList.contains("fs-overlay-open")){ closeFsSidebarOverlay(); syncSidebarToggleUI(); return; } if(isFullscreenActive()) toggleFullscreen(); return; }
   if(!currentBook||!document.getElementById("view-reader").classList.contains("open")) return;
   if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||"")) return;
   if(e.key==="ArrowRight") turnPage(1);
