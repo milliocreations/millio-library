@@ -111,6 +111,17 @@ a{color:var(--accent)}
 .nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--text);padding:10px 12px;border-radius:11px;cursor:pointer;font-weight:600;font-size:14px}
 .nav button.active{background:var(--bg);border-color:var(--border);box-shadow:var(--shadow)}
 .nav button span.count{margin-left:auto;background:var(--accent);color:#fff;font-size:11px;padding:2px 7px;border-radius:20px}
+/* ICONOS DE UN SOLO COLOR (como ReadEra Premium): todos los iconos de la
+   interfaz son SVG de línea en currentColor — un único color que sigue al
+   tema —, sin emojis de colores. Solo conservan su color el logo/icono ML
+   original de Emilio, el botón de Google y los colores de subrayado, que
+   son funcionales. */
+.nav button svg,.theme-switch button svg,.search>svg,.btn svg,.tool-btn svg,.cat-head svg{width:18px;height:18px;flex-shrink:0;display:block}
+.theme-switch button{display:inline-flex;align-items:center;gap:6px}
+.theme-switch button svg{width:15px;height:15px}
+.search>svg{width:17px;height:17px;color:var(--muted)}
+.btn svg{width:16px;height:16px}
+.cat-head svg{width:16px;height:16px;color:var(--muted)}
 .section-label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:6px 4px 8px}
 /* El rótulo va en su PROPIA línea, a todo el ancho, y la píldora debajo:
    antes compartían fila y el rótulo, apretado por el botón, se partía en
@@ -148,8 +159,7 @@ a{color:var(--accent)}
 .row-act{width:26px;height:26px;min-height:26px;border:0;background:transparent;color:var(--muted);border-radius:7px;cursor:pointer;display:grid;place-items:center;padding:0;flex-shrink:0}
 .row-act:hover{background:var(--bg);color:var(--text)}
 .row-act:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.row-act.danger:hover{background:#FDECEC;color:#B42318}
-[data-theme="dark"] .row-act.danger:hover{background:rgba(180,35,24,.3);color:#FFB4A8}
+.row-act.danger:hover{background:var(--panel);color:var(--text)}
 .row-act svg{width:13px;height:13px;display:block}
 .add-cat{width:100%;border:1.5px dashed var(--border);background:transparent;color:var(--muted);border-radius:11px;padding:10px;cursor:pointer;font-weight:600;font-size:13px}
 .sidebar-foot{margin-top:auto;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:13px}
@@ -243,24 +253,24 @@ label.drop{display:block}
 .book{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;width:100%;color:var(--text);position:relative;font-family:inherit}
 .book:hover{box-shadow:var(--shadow)}
 .book:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.book-delete{position:absolute;top:6px;right:6px;z-index:4;width:32px;height:32px;min-height:32px;border-radius:50%;border:1px solid var(--border);background:color-mix(in srgb, var(--bg) 92%, transparent);color:#B42318;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);padding:0;backdrop-filter:blur(4px)}
-.book-delete:hover,.book-delete:focus-visible{background:#FDECEC;outline:none}
+.book-delete{position:absolute;top:6px;right:6px;z-index:4;width:32px;height:32px;min-height:32px;border-radius:50%;border:1px solid var(--border);background:color-mix(in srgb, var(--bg) 92%, transparent);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);padding:0;backdrop-filter:blur(4px)}
+.book-delete:hover,.book-delete:focus-visible{background:var(--panel);outline:none}
 .book-delete:active{transform:scale(.94)}
 .book-delete svg{width:16px;height:16px}
-[data-theme="dark"] .book-delete{background:rgba(36,38,43,.92);color:#FFB4A8;border-color:#3A3D44}
-[data-theme="dark"] .book-delete:hover{background:rgba(180,35,24,.32)}
+[data-theme="dark"] .book-delete{background:rgba(36,38,43,.92);color:#F4F5F7;border-color:#3A3D44}
+[data-theme="dark"] .book-delete:hover{background:rgba(58,61,68,.95)}
 /* FAVORITO: esquina opuesta a la papelera (superior izquierda de la portada).
-   Estrella rellena dorada si es favorito; contorno si todavía no lo es. */
+   Estrella de un solo color: rellena si es favorito, contorno si no. */
 .book-fav{position:absolute;top:6px;left:6px;z-index:4;width:32px;height:32px;min-height:32px;border-radius:50%;border:1px solid var(--border);background:color-mix(in srgb, var(--bg) 92%, transparent);color:var(--muted);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);padding:0;backdrop-filter:blur(4px)}
 .book-fav:hover,.book-fav:focus-visible{background:var(--panel);outline:none}
 .book-fav:active{transform:scale(.94)}
 .book-fav svg{width:17px;height:17px;display:block}
-.book-fav.is-fav{color:#D97706;background:#FFF6DB;border-color:#F2C14E}
-.book-fav.is-fav svg path{fill:#FFB800}
+.book-fav.is-fav{color:var(--text);background:var(--panel);border-color:var(--muted)}
+.book-fav.is-fav svg path{fill:currentColor}
 [data-theme="dark"] .book-fav{background:rgba(36,38,43,.92);color:#B9BDC6;border-color:#3A3D44}
 [data-theme="dark"] .book-fav:hover{background:rgba(58,61,68,.95)}
-[data-theme="dark"] .book-fav.is-fav{background:rgba(122,84,0,.4);color:#FFD35C;border-color:#8A6D1F}
-[data-theme="dark"] .book-fav.is-fav svg path{fill:#FFC93D}
+[data-theme="dark"] .book-fav.is-fav{background:rgba(58,61,68,.95);color:#F4F5F7;border-color:#B9BDC6}
+[data-theme="dark"] .book-fav.is-fav svg path{fill:currentColor}
 .btn.danger{background:#B42318;color:#fff;border-color:#B42318}
 .btn.danger:hover{background:#912018}
 .cover{aspect-ratio:2/3;position:relative;overflow:hidden;color:#fff;background:var(--panel)}
@@ -278,6 +288,82 @@ label.drop{display:block}
 .progress{height:5px;background:var(--panel);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-top:8px}
 .progress i{display:block;height:100%;background:var(--accent)}
 .book-body .foot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;font-weight:600}
+/* ICONO DE LIBRO SOBRE CADA PORTADA (como ReadEra): esquina inferior
+   izquierda, un solo color blanco sobre pastilla oscura translúcida;
+   las otras esquinas ya las ocupan favorito, papelera y formato. */
+.cover-book-icon{position:absolute;bottom:7px;left:7px;z-index:3;width:26px;height:26px;border-radius:50%;background:rgba(20,20,25,.5);color:#fff;display:grid;place-items:center;backdrop-filter:blur(4px);box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
+.cover-book-icon svg{width:15px;height:15px;display:block}
+.book-title{font-size:12.5px;font-weight:800;line-height:1.25;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+.book-author{font-size:11px;color:var(--muted);font-weight:600;line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Fila de iconos tipo ReadEra (estrella, reloj, doble check, libros, ⋮):
+   solo se ve en vista Lista; en rejilla mandan las esquinas de la portada. */
+.book-actions{display:none}
+.book-menu-panel{display:none}
+/* MENÚ DE LA BIBLIOTECA (recuadro rojo de ReadEra): Limpiar la lista,
+   Ordenados por, Vista y Filtrar, claros y siempre visibles sobre la
+   rejilla, con iconos de un solo color. */
+.library-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px;position:relative;z-index:15}
+.tool-wrap{position:relative}
+.tool-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:11px;padding:9px 13px;font-weight:700;font-size:13px;cursor:pointer;min-height:38px}
+.tool-btn svg{width:16px;height:16px}
+.tool-btn:hover{border-color:var(--muted)}
+.tool-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tool-btn[aria-expanded="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.tool-btn .tool-caret{font-size:11px;line-height:1;opacity:.75}
+.tool-btn .tool-value{color:var(--accent);font-weight:800}
+.tool-btn[aria-expanded="true"] .tool-value{color:inherit}
+.tool-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:230px;max-width:min(320px,calc(100vw - 28px));max-height:min(62dvh,480px);overflow-y:auto;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.26);padding:8px}
+.tool-menu[hidden]{display:none}
+.tool-menu-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:10px 8px 5px}
+.tool-menu-label:first-child{margin-top:4px}
+.tool-item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:transparent;border:0;color:var(--text);border-radius:9px;padding:9px 10px;font-weight:600;font-size:13.5px;cursor:pointer;min-height:38px}
+.tool-item:hover,.tool-item:focus-visible{background:var(--panel);outline:none}
+.tool-item svg{width:16px;height:16px;flex-shrink:0;color:var(--muted)}
+.tool-item .tool-check{margin-left:auto;font-weight:800;color:var(--accent);visibility:hidden}
+.tool-item[aria-checked="true"]{font-weight:800}
+.tool-item[aria-checked="true"] .tool-check{visibility:visible}
+/* VISTA LISTA (como la segunda captura de ReadEra): portada a la izquierda,
+   título, autor/formato, barra de avance y fila de iconos de un solo color. */
+.grid.list-view{display:flex;flex-direction:column;gap:10px}
+.grid.list-view .book{display:flex;align-items:stretch}
+.grid.list-view .cover{width:clamp(78px,16vw,104px);flex-shrink:0;align-self:flex-start}
+.grid.list-view .book-body{flex:1;min-width:0;padding:12px 14px;display:flex;flex-direction:column}
+.grid.list-view .book-title{font-size:16px;-webkit-line-clamp:2}
+.grid.list-view .book-author{font-size:12.5px;margin-top:3px}
+.grid.list-view .book-body .meta{min-height:0;margin-top:5px;font-size:12px}
+.grid.list-view .progress{margin-top:12px}
+.grid.list-view .book-body .foot{font-size:12px}
+.grid.list-view .book-actions{display:flex;align-items:center;gap:4px;margin-top:10px;border-top:1px solid var(--border);padding-top:8px}
+.book-act{width:38px;height:38px;min-height:38px;border:0;background:transparent;color:var(--muted);border-radius:10px;cursor:pointer;display:grid;place-items:center;padding:0;flex-shrink:0}
+.book-act:hover,.book-act:focus-visible{background:var(--panel);color:var(--text);outline:none}
+.book-act:active{transform:scale(.94)}
+.book-act svg{width:20px;height:20px;display:block}
+.book-act.is-on{color:var(--text)}
+.book-act.is-on svg .fill-when-on{fill:currentColor}
+.book-actions .book-act:last-child{margin-left:auto}
+.grid.list-view .book-menu-panel{display:none;gap:8px;flex-wrap:wrap;margin-top:8px}
+.grid.list-view .book-menu-panel.open{display:flex}
+.book-menu-panel .btn{padding:8px 12px;font-size:12.5px}
+/* PAPELERA: documentos eliminados que se pueden restaurar o borrar del todo */
+.trash-list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.trash-card{display:flex;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;align-items:flex-start}
+.trash-cover{width:64px;flex-shrink:0;position:relative;border-radius:8px;overflow:hidden}
+.trash-cover .cover{aspect-ratio:2/3}
+.trash-info{flex:1;min-width:0}
+.trash-info .book-title{font-size:15px}
+.trash-meta{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:4px}
+.trash-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.trash-actions .btn{padding:9px 13px;font-size:13px}
+.trash-actions .btn svg{width:15px;height:15px}
+@media(max-width:640px){
+  .library-tools{gap:6px}
+  .tool-btn{padding:8px 10px;font-size:12.5px}
+  .grid.list-view .cover{width:76px}
+  .grid.list-view .book-body{padding:10px 12px}
+  .grid.list-view .book-title{font-size:14.5px}
+  .trash-card{gap:11px;padding:10px}
+  .trash-cover{width:54px}
+}
 /* HIGHLIGHTS */
 .hl-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
 .hl-card blockquote{margin:0 0 10px;font-size:15.5px;line-height:1.6;border-left:4px solid #FFD93D;padding-left:12px;text-align:justify;text-justify:inter-word;text-align-last:left;hyphens:none;-webkit-hyphens:none;overflow-wrap:break-word;text-wrap:pretty}
@@ -309,7 +395,7 @@ label.drop{display:block}
    cabía más texto. Ahora: barra de UNA sola fila solo con lo esencial
    (volver, A−/A+, salir), sin fila de colores ni título duplicado, hoja
    sin marco pero CENTRADA como página de libro (columna de 880px máx.),
-   y el modo que elijas en ⚙️ (libro página a página, vertical u
+   y el modo que elijas en ajustes (libro página a página, vertical u
    dos páginas; con márgenes o páginas juntas), respetando siempre el
    tamaño de letra elegido con A− / A+. */
 .reader.expanded .reader-bar{flex-wrap:nowrap;overflow:visible;gap:5px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
@@ -363,13 +449,16 @@ mark.hl-flash{outline:2.5px solid var(--accent);outline-offset:1px}
 .reader.expanded{touch-action:manipulation}
 .page-stage{position:relative}
 .edge-hint{text-align:center;color:var(--muted);font-size:12px;margin:10px 0 0}
-/* AJUSTES ⚙️ DEL LECTOR (arriba a la derecha): vista del documento
+/* AJUSTES DEL LECTOR (arriba a la derecha): vista del documento
    —texto extraído (por defecto) u hoja A4 original en los PDF subidos—,
    modo de pantalla completa —libro página a página, desplazamiento
    vertical o dos páginas— y separación entre páginas —con márgenes o
    juntas, como ReadEra—. Todo se recuerda en el dispositivo
    (readerSettings). */
-.reader-settings-btn{font-size:17px;line-height:1;padding:8px 11px;flex-shrink:0}
+.reader-settings-btn{line-height:1;padding:8px 11px;flex-shrink:0}
+.reader-settings-btn svg{width:19px;height:19px;display:block}
+.reader-settings-opts button svg{width:17px;height:17px;flex-shrink:0;color:var(--muted)}
+.reader-settings-opts button[aria-pressed="true"] svg{color:var(--accent)}
 .reader.expanded .reader-bar .reader-search-btn{margin-left:auto}
 .reader.expanded .reader-bar .reader-settings-btn:not(.reader-search-btn){margin-left:0}
 .reader-settings,.reader-search{position:absolute;top:calc(100% + 8px);right:10px;z-index:90;width:min(320px,calc(100vw - 20px));max-height:calc(100dvh - 96px);overflow-y:auto;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.28);padding:14px}
@@ -381,8 +470,7 @@ mark.hl-flash{outline:2.5px solid var(--accent);outline-offset:1px}
 .reader-settings-opts button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:11px;padding:10px 12px;font-weight:700;font-size:13.5px;cursor:pointer}
 .reader-settings-opts button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .reader-settings-opts button[aria-pressed="true"]::after{content:"✓";margin-left:auto;font-weight:800}
-.reader-settings-note{font-size:12px;line-height:1.5;color:var(--muted);margin:12px 0 0}
-/* BUSCADOR 🔍 DEL LECTOR (al costado del ⚙️, mismo tipo y tamaño):
+/* BUSCADOR DEL LECTOR (al costado de ajustes, mismo tipo y tamaño):
    panel gemelo del de ajustes para buscar una palabra dentro del
    documento —resultados con su página; tocar uno salta a esa página
    y resalta la palabra— o escribir un número de página e ir directo.
@@ -478,12 +566,10 @@ mark[data-hl]:active{filter:brightness(.92)}
 .hlbar{position:fixed;z-index:96;display:none;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 8px 6px 14px;gap:8px;align-items:center;box-shadow:0 12px 32px rgba(0,0,0,.22);max-width:calc(100vw - 16px);flex-wrap:nowrap}
 .hlbar .sel-dot.active{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent);transform:scale(1.08)}
 .hl-sep{width:1px;height:22px;background:var(--border);flex-shrink:0;margin:0 1px}
-.hl-delete{display:inline-flex;align-items:center;gap:5px;border:0;background:#FDECEC;color:#B42318;border-radius:999px;padding:6px 11px;min-height:28px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.hl-delete:hover,.hl-delete:focus-visible{background:#FBDADA;outline:none}
+.hl-delete{display:inline-flex;align-items:center;gap:5px;border:0;background:var(--panel);color:var(--text);border-radius:999px;padding:6px 11px;min-height:28px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.hl-delete:hover,.hl-delete:focus-visible{background:var(--border);outline:none}
 .hl-delete:active{transform:scale(.97)}
 .hl-delete svg{width:14px;height:14px;flex-shrink:0}
-[data-theme="dark"] .hl-delete{background:rgba(180,35,24,.22);color:#FFB4A8}
-[data-theme="dark"] .hl-delete:hover{background:rgba(180,35,24,.34)}
 .dot{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer;padding:0;min-height:26px}
 .dot.active{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
 /* MODAL + TOAST — z-index 97: por encima del lector en pantalla completa
@@ -529,7 +615,7 @@ mark[data-hl]:active{filter:brightness(.92)}
    de la barra —o un toque en el velo— la cierra y vuelves a leer sin salir
    de pantalla completa. El velo intercepta el toque fuera de la barra, así
    que cerrar el cajón nunca pasa página por tercios ni pulsa otro control
-   del lector (⚙️, ✕ Salir…), que siguen funcionando en cuanto se cierra. */
+   del lector (ajustes, ✕ Salir…), que siguen funcionando en cuanto se cierra. */
 body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10,11,14,.38);z-index:91;animation:fsScrimIn .2s ease both}
 .app .sidebar.fs-overlay-open{position:fixed;left:0;top:0;bottom:0;width:min(320px,88vw);height:100dvh;z-index:92;display:flex;box-shadow:24px 0 60px rgba(0,0,0,.35);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-left:max(16px,env(safe-area-inset-left));padding-bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));animation:fsDrawerIn .22s cubic-bezier(.22,.61,.36,1) both}
 @keyframes fsDrawerIn{from{transform:translateX(-102%)}to{transform:none}}
@@ -601,9 +687,9 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
   .content{padding:22px 18px 40px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* ============ HOJAS A4 (OPCIÓN EN ⚙️): LA PÁGINA REAL DEL PDF ============
+/* ============ HOJAS A4 (OPCIÓN EN AJUSTES): LA PÁGINA REAL DEL PDF ============
    La vista por defecto es el texto extraído, que se adapta a la
-   pantalla y al tamaño de letra. Como opción en ⚙️, un PDF subido
+   pantalla y al tamaño de letra. Como opción en ajustes, un PDF subido
    también puede verse como hoja A4 blanca completa, con su tipografía,
    sus márgenes y su pie de página originales. Para los PDF subidos
    (que conservan sus bytes originales), el lector dibuja cada página
@@ -797,7 +883,7 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
   .reader.expanded.fs-mode-spread.fs-gap .paper{padding:14px}
 }
 /* Barra de pantalla completa en teléfono estrecho: con panel, volver,
-   A−/A+, salir, lupa y ⚙️ en una sola fila, el ⚙️ quedaba recortado
+   A−/A+, salir, lupa y ajustes en una sola fila, el ajustes quedaba recortado
    por el borde derecho; botones y huecos un poco más compactos y
    cabe todo sin perder ningún control. */
 @media(max-width:480px){
@@ -866,7 +952,7 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
           <button class="google-btn" id="googleLoginBtn" onclick="loginWithGoogle()" aria-busy="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg> <span id="googleLoginLabel">Cargando Google…</span></button>
           <p class="guest-note google-load-note" id="googleLoadNote" role="alert">No se pudo cargar Google. Revisa tu conexión o desactiva el bloqueador de anuncios/rastreadores de tu navegador para esta página, y pulsa «Reintentar cargar Google».</p>
         </div>
-        <div class="guest-sync" id="guestSync"><span aria-hidden="true">☁</span> <span id="guestSyncText">Sincronización con Google Drive activada</span></div>
+        <div class="guest-sync" id="guestSync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 6.2 11.6 4 4 0 0 0 7 19z"/></svg> <span id="guestSyncText">Sincronización con Google Drive activada</span></div>
         <div class="guest-drive" id="guestDrive">
           <p>Tus documentos están en la carpeta <strong>«Millio Library»</strong> de tu Drive y se actualizan solos. «Descargar copia» solo baja una copia a este dispositivo.</p>
           <a id="driveFolderLink" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">Abrir mi carpeta «Millio Library» en Drive ↗</a>
@@ -876,10 +962,11 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
     </div>
 
     <nav class="nav">
-      <button class="active" data-nav="library" onclick="showView('library',this)">📚 &nbsp;Biblioteca <span class="count" id="countBooks">6</span></button>
-      <button data-nav="highlights" onclick="showView('highlights',this)">🖍️ &nbsp;Textos subrayados <span class="count" id="countHl">3</span></button>
-      <button onclick="showView('library',document.querySelector('[data-nav=library]'));filterBooks('recent')">🕘 &nbsp;Leídos recientemente</button>
-      <button onclick="openCodeModal()">🧩 &nbsp;Código para modificar</button>
+      <button class="active" data-nav="library" onclick="showView('library',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16"/><path d="M8 8v12"/><path d="M12 6v14"/><path d="m16 6 4 14"/></svg>Biblioteca <span class="count" id="countBooks">6</span></button>
+      <button data-nav="highlights" onclick="showView('highlights',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>Textos subrayados <span class="count" id="countHl">3</span></button>
+      <button onclick="showView('library',document.querySelector('[data-nav=library]'));filterBooks('recent')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Leídos recientemente</button>
+      <button data-nav="trash" onclick="showView('trash',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>Papelera <span class="count" id="countTrash">0</span></button>
+      <button onclick="openCodeModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>Código para modificar</button>
     </nav>
 
     <div>
@@ -909,11 +996,11 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
   <main class="main">
     <div class="topbar" id="topbar">
       <button type="button" class="sidebar-toggle-btn" data-sidebar-toggle aria-label="Ocultar barra lateral" aria-expanded="true" aria-controls="sidebar" title="Ocultar barra lateral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></button>
-      <label class="search">⌕ <input id="searchInput" placeholder="Busca por título, autor o categoría…" oninput="renderBooks()"></label>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="searchInput" placeholder="Busca por título, autor o categoría…" oninput="renderBooks()"></label>
       <div class="theme-switch" role="group" aria-label="Tema">
-        <button data-theme-btn="light" onclick="setThemeMode('light')">☀️ Claro</button>
-        <button data-theme-btn="dark" onclick="setThemeMode('dark')">🌙 Oscuro</button>
-        <button data-theme-btn="system" class="active" onclick="setThemeMode('system')">◐ Sistema</button>
+        <button data-theme-btn="light" onclick="setThemeMode('light')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button>
+        <button data-theme-btn="dark" onclick="setThemeMode('dark')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Oscuro</button>
+        <button data-theme-btn="system" class="active" onclick="setThemeMode('system')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>Sistema</button>
       </div>
       <button class="btn" onclick="exportHighlights()">↓ Exportar subrayados</button>
       <label class="btn primary" for="fileInput">＋ Subir PDF / ePub / Word</label>
@@ -944,14 +1031,54 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
 
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
           <h3 style="margin:0;font-size:18px;letter-spacing:-.01em" id="gridTitle">Todos los libros</h3>
-          <span style="font-size:12.5px;color:var(--muted)" id="gridHint">Viñetas compactas · Toca una para leer · ★ en la esquina izquierda para favorito · Papelera en la derecha para eliminarla</span>
+          <span style="font-size:12.5px;color:var(--muted)" id="gridHint">Toca un libro para leerlo · Estrella para favorito · Papelera para quitarlo de la lista (podrás restaurarlo)</span>
         </div>
-        <div class="filters" id="formatFilters">
-          <button class="chip active" data-f="ALL" onclick="filterFormat('ALL')">Todos</button>
-          <button class="chip" data-f="PDF" onclick="filterFormat('PDF')">PDF</button>
-          <button class="chip" data-f="EPUB" onclick="filterFormat('EPUB')">ePub</button>
-          <button class="chip" data-f="DOCX" onclick="filterFormat('DOCX')">Word</button>
-          <button class="chip" data-f="fav" onclick="filterFormat('fav')">★ Favoritos</button>
+        <!-- Menú de la biblioteca, como el de ReadEra Premium: Limpiar la
+             lista, Ordenados por, Vista y Filtrar. Iconos de un solo color. -->
+        <div class="library-tools" id="libraryTools">
+          <div class="tool-wrap">
+            <button type="button" class="tool-btn" id="clearListBtn" onclick="requestClearList(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h8M4 18h6"/><path d="m16 15 5 5M21 15l-5 5"/></svg>Limpiar la lista</button>
+          </div>
+          <div class="tool-wrap">
+            <button type="button" class="tool-btn" data-tool-btn="sort" aria-haspopup="menu" aria-expanded="false" onclick="toggleToolMenu('sort',event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13"/><path d="m3.5 13.5 3.5 3.5 3.5-3.5"/><path d="M17 20V7"/><path d="m13.5 10.5 3.5-3.5 3.5 3.5"/></svg>Ordenados por <span class="tool-value" id="sortValue">Recientes</span><span class="tool-caret" aria-hidden="true">▾</span></button>
+            <div class="tool-menu" id="toolMenu-sort" role="menu" aria-label="Ordenados por" hidden>
+              <button type="button" class="tool-item" role="menuitemradio" data-sort="recent" onclick="setLibrarySort('recent')">Última lectura<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-sort="added-desc" onclick="setLibrarySort('added-desc')">Fecha de añadido · recientes primero<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-sort="added-asc" onclick="setLibrarySort('added-asc')">Fecha de añadido · antiguos primero<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-sort="title-asc" onclick="setLibrarySort('title-asc')">Título · A–Z<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-sort="title-desc" onclick="setLibrarySort('title-desc')">Título · Z–A<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-sort="author-asc" onclick="setLibrarySort('author-asc')">Autor · A–Z<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-sort="format" onclick="setLibrarySort('format')">Formato<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-sort="progress-desc" onclick="setLibrarySort('progress-desc')">Progreso de lectura<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-sort="pages-desc" onclick="setLibrarySort('pages-desc')">Número de páginas<span class="tool-check">✓</span></button>
+            </div>
+          </div>
+          <div class="tool-wrap">
+            <button type="button" class="tool-btn" data-tool-btn="view" aria-haspopup="menu" aria-expanded="false" onclick="toggleToolMenu('view',event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Vista <span class="tool-value" id="viewValue">Rejilla</span><span class="tool-caret" aria-hidden="true">▾</span></button>
+            <div class="tool-menu" id="toolMenu-view" role="menu" aria-label="Vista" hidden>
+              <button type="button" class="tool-item" role="menuitemradio" data-view="grid" onclick="setLibraryView('grid')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Rejilla<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-view="list" onclick="setLibraryView('list')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Lista<span class="tool-check">✓</span></button>
+            </div>
+          </div>
+          <div class="tool-wrap">
+            <button type="button" class="tool-btn" data-tool-btn="filter" aria-haspopup="menu" aria-expanded="false" onclick="toggleToolMenu('filter',event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6.2 7.2V19l-3.6 2v-8.8z"/></svg>Filtrar <span class="tool-value" id="filterValue">Todos</span><span class="tool-caret" aria-hidden="true">▾</span></button>
+            <div class="tool-menu" id="toolMenu-filter" role="menu" aria-label="Filtrar" hidden>
+              <p class="tool-menu-label">Formato</p>
+              <button type="button" class="tool-item" role="menuitemradio" data-filter-format="ALL" onclick="setFilterFormat('ALL')">Todos los formatos<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-filter-format="PDF" onclick="setFilterFormat('PDF')">PDF<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-filter-format="EPUB" onclick="setFilterFormat('EPUB')">ePub<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-filter-format="DOCX" onclick="setFilterFormat('DOCX')">Word<span class="tool-check">✓</span></button>
+              <p class="tool-menu-label">Estado</p>
+              <button type="button" class="tool-item" role="menuitemradio" data-filter-state="ALL" onclick="setFilterState('ALL')">Todos<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-filter-state="fav" onclick="setFilterState('fav')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.35l-5.7 2.99 1.09-6.35L2.78 9.5l6.37-.93z"/></svg>Favoritos<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-filter-state="later" onclick="setFilterState('later')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Leer más tarde<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-filter-state="read" onclick="setFilterState('read')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 13 4 4L17 7"/><path d="m11 17 2 2L23 9" transform="translate(-2 0)"/></svg>Leídos<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-filter-state="reading" onclick="setFilterState('reading')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>En curso<span class="tool-check">✓</span></button>
+              <button type="button" class="tool-item" role="menuitemradio" data-filter-state="unstarted" onclick="setFilterState('unstarted')">Sin empezar<span class="tool-check">✓</span></button>
+              <p class="tool-menu-label">Categoría</p>
+              <div id="filterCatItems"></div>
+            </div>
+          </div>
         </div>
         <div class="grid" id="bookGrid"></div>
         <div class="empty" id="emptyGrid" style="display:none">No hay libros con ese filtro.<br>Prueba con otra búsqueda o sube un archivo nuevo.</div>
@@ -974,6 +1101,16 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
       </div>
     </section>
 
+    <!-- TRASH VIEW: documentos quitados de la biblioteca, restaurables -->
+    <section class="view" id="view-trash">
+      <div class="content">
+        <div class="hero"><div><h2><em>Papelera</em></h2><p>Los documentos que quitas de tu biblioteca quedan aquí, con sus subrayados, por si fue un error. Restáuralos cuando quieras o elimínalos definitivamente.</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="emptyTrashBtn" onclick="requestEmptyTrash(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>Vaciar papelera</button><button class="btn primary" onclick="showView('library',document.querySelector('[data-nav=library]'))">Volver a la biblioteca</button></div></div>
+        <div class="trash-list" id="trashList"></div>
+        <div class="empty" id="emptyTrash" style="display:none;margin-top:18px">La papelera está vacía.<br>Cuando quites un documento de la biblioteca, aparecerá aquí para poder restaurarlo.</div>
+      </div>
+    </section>
+
     <!-- READER VIEW -->
     <section class="reader" id="view-reader">
       <div class="reader-bar">
@@ -985,8 +1122,8 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
         <button class="btn" onclick="changeFont(1)" aria-label="Aumentar tamaño de letra">A+</button>
         <button class="btn fs-btn" id="fsBtn" onclick="toggleFullscreen()" aria-pressed="false" title="Leer en pantalla completa para ver más texto">⛶ Pantalla completa</button>
         <button class="btn" id="saveDocBtn" onclick="saveDocument()" title="Descarga una copia a este dispositivo. Para sincronizar con Drive no hace falta: con tu sesión iniciada se actualiza solo en la carpeta «Millio Library» de tu Drive">⬇ Descargar copia</button>
-        <button class="btn primary" id="hlNavBtn" onclick="showView('highlights',document.querySelector('[data-nav=highlights]'));closeReader(true)">🖍️ Mis subrayados</button>
-        <button type="button" class="btn reader-settings-btn reader-search-btn" id="readerSearchBtn" aria-haspopup="true" aria-expanded="false" aria-controls="readerSearchPanel" aria-label="Buscar en el documento" title="Buscar en el documento">🔍</button>
+        <button class="btn primary" id="hlNavBtn" onclick="showView('highlights',document.querySelector('[data-nav=highlights]'));closeReader(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>Mis subrayados</button>
+        <button type="button" class="btn reader-settings-btn reader-search-btn" id="readerSearchBtn" aria-haspopup="true" aria-expanded="false" aria-controls="readerSearchPanel" aria-label="Buscar en el documento" title="Buscar en el documento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
         <div class="reader-search" id="readerSearchPanel" role="dialog" aria-label="Buscar en el documento" hidden>
           <p class="reader-settings-title">Buscar en el documento</p>
           <form class="reader-search-form" id="readerSearchForm">
@@ -996,26 +1133,25 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
           <p class="reader-search-hint" id="readerSearchHint">Escribe una palabra para ver dónde aparece, o un número para ir a esa página.</p>
           <div class="reader-search-results" id="readerSearchResults" aria-label="Resultados de búsqueda"></div>
         </div>
-        <button type="button" class="btn reader-settings-btn" id="readerSettingsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="readerSettingsPanel" aria-label="Ajustes del lector" title="Ajustes del lector">⚙️</button>
+        <button type="button" class="btn reader-settings-btn" id="readerSettingsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="readerSettingsPanel" aria-label="Ajustes del lector" title="Ajustes del lector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></svg></button>
         <div class="reader-settings" id="readerSettingsPanel" role="dialog" aria-label="Ajustes del lector" hidden>
           <p class="reader-settings-title">Ajustes del lector</p>
           <p class="reader-settings-label">Vista del documento</p>
           <div class="reader-settings-opts" role="group" aria-label="Vista del documento">
-            <button type="button" data-view-mode="text" aria-pressed="true">📄 Texto · se adapta a tu pantalla</button>
-            <button type="button" data-view-mode="sheet" aria-pressed="false">🖼️ Hoja A4 · página original del PDF</button>
+            <button type="button" data-view-mode="text" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>Texto · se adapta a tu pantalla</button>
+            <button type="button" data-view-mode="sheet" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Hoja A4 · página original del PDF</button>
           </div>
           <p class="reader-settings-label">Pantalla completa · Modo de lectura</p>
           <div class="reader-settings-opts" role="group" aria-label="Modo de lectura en pantalla completa">
-            <button type="button" data-fs-mode="book" aria-pressed="true">📖 Libro · página a página</button>
-            <button type="button" data-fs-mode="vertical" aria-pressed="false">↕️ Desplazamiento vertical</button>
-            <button type="button" data-fs-mode="spread" aria-pressed="false">📚 Dos páginas · libro abierto</button>
+            <button type="button" data-fs-mode="book" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Libro · página a página</button>
+            <button type="button" data-fs-mode="vertical" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="m7 8 5-5 5 5"/><path d="m7 16 5 5 5-5"/></svg>Desplazamiento vertical</button>
+            <button type="button" data-fs-mode="spread" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16"/><path d="M8 8v12"/><path d="M12 6v14"/><path d="m16 6 4 14"/></svg>Dos páginas · libro abierto</button>
           </div>
           <p class="reader-settings-label">Separación entre páginas</p>
           <div class="reader-settings-opts" role="group" aria-label="Separación entre páginas">
             <button type="button" data-fs-gap="gap" aria-pressed="true">Con márgenes</button>
             <button type="button" data-fs-gap="joined" aria-pressed="false">Páginas juntas</button>
           </div>
-          <p class="reader-settings-note">El texto es la vista por defecto: se adapta a tu pantalla y a tu tamaño de letra. La hoja A4 muestra la página original y solo está disponible en PDF subidos. En pantalla completa, toca el tercio izquierdo o derecho para pasar página, en cualquier modo. El desplazamiento vertical baja en continuo por las páginas; «Dos páginas» muestra dos páginas lado a lado, como un libro abierto, ajustadas a todo el ancho y al alto de la pantalla (en pantallas muy estrechas, una sola), y tocar un lado pasa el pliego entero. «Con márgenes» separa cada página con una banda visible y «Páginas juntas» las pega sin hueco ni separador.</p>
         </div>
       </div>
       <div class="reader-wrap">
@@ -1030,7 +1166,7 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
         <div class="page-stage" id="pageStage">
           <article class="paper" id="paper"></article>
         </div>
-        <p class="edge-hint">Toca el tercio izquierdo de la pantalla para retroceder y el derecho para avanzar · Con 🔍 buscas una palabra o vas a una página · En ⚙️ eliges vista en texto u hoja A4 y cómo se lee en pantalla completa</p>
+        <p class="edge-hint">Toca el tercio izquierdo de la pantalla para retroceder y el derecho para avanzar · Con la lupa buscas una palabra o vas a una página · En ajustes eliges vista en texto u hoja A4 y cómo se lee en pantalla completa</p>
         <div class="pager">
           <button class="btn" onclick="turnPage(-1)">← Anterior</button>
           <span class="page-ind" id="pageInd">Página 1 de 1</span>
@@ -1066,10 +1202,10 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
 
 <!-- Delete book modal -->
 <div class="modal" id="deleteBookModal"><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="deleteBookHeading">
-  <h3 id="deleteBookHeading">¿Eliminar este documento?</h3>
-  <p>Se eliminará <strong style="color:var(--text)" id="deleteBookTitle">este documento</strong> de tu biblioteca.</p>
-  <p id="deleteBookInfo">También se borrarán sus subrayados. Esta acción no se puede deshacer.</p>
-  <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="btn danger" style="flex:1" onclick="confirmDeleteBook()">Sí, eliminar</button><button class="btn" onclick="closeDeleteModal()">Cancelar</button></div>
+  <h3 id="deleteBookHeading">¿Quitar este documento de tu biblioteca?</h3>
+  <p id="deleteBookLead">Pasará a la Papelera <strong style="color:var(--text)" id="deleteBookTitle">este documento</strong>.</p>
+  <p id="deleteBookInfo">Podrás restaurarlo desde la Papelera cuando quieras, con sus subrayados.</p>
+  <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="btn danger" id="confirmDeleteBtn" style="flex:1" onclick="confirmDeleteBook()">Sí, a la Papelera</button><button class="btn" onclick="closeDeleteModal()">Cancelar</button></div>
 </div></div>
 
 <!-- Category modal -->
@@ -1107,11 +1243,12 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
     <li><strong>Logo, icono y arranque:</strong> el logo es el archivo original <code>assets/millio-library-logo.svg</code> (1024×1024, logo centrado con aire), usado tal cual, sin redibujar ni recolorear; la clase <code>.logo-crop</code> solo escala y recorta el aire con CSS. Aparece en la pantalla de arranque —busca <code>#splash</code>: logo entero centrado sobre fondo claro, con «Tu biblioteca, a tu manera.» en negrita y la explicación debajo en regular, gris oscuro y más pequeña; se luce 10 s con una barra fina de «cargando» azul MiCs avanzando suave durante esos 10 s y se desvanece solo, un toque lo salta y no bloquea la carga, la sesión ni la sincronización—, y solo ahí: en la barra lateral no va el logo. El icono ML es también archivo original de Emilio, en dos versiones —<code>assets/millio-library-icon-light.svg</code> (M negra) y <code>assets/millio-library-icon-dark.svg</code> (M blanca)—, usadas tal cual, sin redibujar ni recolorear: va en la barra lateral junto al texto «Millio Library» (CSS con <code>data-theme</code> elige la versión) y como favicon y apple-touch-icon de la pestaña (<code>applyTheme()</code> actualiza su <code>href</code> según el tema activo: claro, oscuro o sistema).</li>
     <li><strong>Libros de ejemplo:</strong> busca <code>let books = [</code> en el <code>&lt;script&gt;</code> y edita título, autor, categoría y páginas. La portada original de cada libro es el campo <code>cover</code> (imagen en <code>assets/</code>); al subir un PDF se usa su primera página como portada y al subir un ePub, la imagen de portada de su manifiesto.</li>
     <li><strong>Categorías:</strong> busca <code>let categories = [</code>.</li>
-    <li><strong>Lector PDF / ePub / Word:</strong> se usa PDF.js, Mammoth.js y JSZip desde CDN, en la función <code>handleFile()</code>. Si un PDF trae la fuente incrustada sin el mapa de caracteres correcto (se lee «ProgramaciÛn», «Õndice», «INTRODUCCI"N»), la función <code>repairPdfItemStrs()</code> corrige esos acentos al extraer el texto, y <code>groupPdfPageParas()</code> agrupa los fragmentos por líneas y párrafos para que el índice no salga fundido en un solo bloque. Si la fuente dibuja cada vocal acentuada como fragmento aparte, <code>pdfSepAfter()</code> decide por la geometría si dos fragmentos van pegados o con espacio, para que no salga «TE Ó RICO» en vez de «TEÓRICO». <strong>Vista texto / hoja A4:</strong> por defecto todo se lee en texto extraído, justificado y con tu tamaño de letra —también los PDF subidos—, porque se adapta a la pantalla completa. En ⚙️, <code>readerSettings.view</code> permite elegir «Hoja A4» para ver la página real de un PDF subido: <code>renderSheetMode()</code> dibuja cada página con PDF.js en una hoja blanca con su proporción y maquetación originales, y <code>buildSheetTextLayer()</code> coloca encima una capa de texto invisible y seleccionable para subrayar sobre la propia página (el ancla de esos subrayados la captura <code>captureSheetAnchor()</code>); en esa vista, A− / A+ son el zoom de la hoja, y en texto cambian la letra. En la hoja los colores de subrayado van translúcidos (reglas <code>.sheet-text mark.*</code>): la capa va sobre el lienzo y un fondo opaco taparía la letra impresa. Los ePub, los Word y los libros de ejemplo sin archivo original siempre se leen en texto, y los subrayados se ven en ambas vistas.</li>
+    <li><strong>Lector PDF / ePub / Word:</strong> se usa PDF.js, Mammoth.js y JSZip desde CDN, en la función <code>handleFile()</code>. Si un PDF trae la fuente incrustada sin el mapa de caracteres correcto (se lee «ProgramaciÛn», «Õndice», «INTRODUCCI"N»), la función <code>repairPdfItemStrs()</code> corrige esos acentos al extraer el texto, y <code>groupPdfPageParas()</code> agrupa los fragmentos por líneas y párrafos para que el índice no salga fundido en un solo bloque. Si la fuente dibuja cada vocal acentuada como fragmento aparte, <code>pdfSepAfter()</code> decide por la geometría si dos fragmentos van pegados o con espacio, para que no salga «TE Ó RICO» en vez de «TEÓRICO». <strong>Vista texto / hoja A4:</strong> por defecto todo se lee en texto extraído, justificado y con tu tamaño de letra —también los PDF subidos—, porque se adapta a la pantalla completa. En ajustes, <code>readerSettings.view</code> permite elegir «Hoja A4» para ver la página real de un PDF subido: <code>renderSheetMode()</code> dibuja cada página con PDF.js en una hoja blanca con su proporción y maquetación originales, y <code>buildSheetTextLayer()</code> coloca encima una capa de texto invisible y seleccionable para subrayar sobre la propia página (el ancla de esos subrayados la captura <code>captureSheetAnchor()</code>); en esa vista, A− / A+ son el zoom de la hoja, y en texto cambian la letra. En la hoja los colores de subrayado van translúcidos (reglas <code>.sheet-text mark.*</code>): la capa va sobre el lienzo y un fondo opaco taparía la letra impresa. Los ePub, los Word y los libros de ejemplo sin archivo original siempre se leen en texto, y los subrayados se ven en ambas vistas.</li>
     <li><strong>Viñetas y responsive:</strong> la rejilla <code>.grid</code> usa viñetas compactas con media queries por ancho y <code>orientation</code> más la función <code>fitGridColumns()</code>, que mide el ancho real de la rejilla al cargar, al redimensionar y al girar, y fija las columnas: 3 en vertical en teléfono, 5 en horizontal en teléfono (se reconoce por el alto ≤500px al girar), 4 en vertical y 6 en horizontal en tablet, fluida en laptop.</li>
     <li><strong>Barra lateral:</strong> busca <code>toggleSidebarVisibility()</code> y la clase <code>.sidebar-collapsed</code> — el icono de panel (rectángulo con franja izquierda, tipo ChatGPT web) está en la barra superior, dentro de la propia barra y en el lector; en escritorio oculta la barra y ensancha el contenido, en móvil abre/cierra el panel superpuesto. Además, un listener de clic en <code>document</code> EN FASE DE CAPTURA la cierra cuando el clic cae fuera de la barra y no es el propio botón: en captura decide con el DOM intacto, antes de que cualquier onclick repinte el interior y desconecte el botón pulsado (en burbuja, ese clic interno podía leerse como «fuera» en algunos navegadores y el pliegue fallaba). <strong>En pantalla completa</strong> la barra sale como cajón superpuesto sobre el lector (<code>.fs-overlay-open</code> con velo <code>body.fs-sidebar-open::after</code>, por encima de la capa <code>.expanded</code>): antes el botón alternaba el estado debajo de esa capa y no se veía nada. El botón de panel la abre sin salir de pantalla completa; el mismo botón dentro de la barra, un toque en el velo o Esc la cierran y vuelves a leer, sin pasar página por tercios; y navegar desde ahí (Biblioteca, subrayados, una categoría o un formato) sale de pantalla completa y del lector para mostrar el destino. <strong>Categorías plegables:</strong> el conjunto <code>collapsedCats</code> y la función <code>toggleCatCollapse()</code> — cada flecha ▾ lleva <code>data-cat-toggle</code> con el índice de su categoría y un listener delegado en <code>#catTree</code> la pliega o despliega sin cambiar la selección y sin depender del nombre entrecomillado. <strong>Favoritos:</strong> la estrella de cada portada (esquina superior izquierda, opuesta a la papelera) llama a <code>toggleFavorite()</code> y alterna el campo <code>fav</code> del libro; la etiqueta de formato va en la esquina inferior derecha para no chocar con ninguno de los dos botones.</li>
-    <li><strong>Pantalla completa:</strong> busca <code>toggleFullscreen()</code>, <code>readerSettings</code> y los estilos <code>.reader.expanded</code> — es una capa propia que cubre toda la pantalla, sin la Fullscreen API del navegador (que en el visor de la app y en Safari móvil podía congelar la vista). El botón ⚙️ de arriba a la derecha del lector elige la vista —texto por defecto u hoja A4 en PDF subidos—, el modo de pantalla completa —libro página a página, desplazamiento vertical o dos páginas como libro abierto— y si las páginas van con márgenes —cada página separada por una banda visible sobre fondo de contraste, con su marcador— o juntas —pegadas, sin hueco, borde ni separador—; el vertical desplaza en continuo hacia abajo en su propio contenedor bajo la barra fija, y cambiar márgenes/juntas es solo CSS, sin repintar ni saltar de sitio (salvo la hoja A4 en libro/dos páginas y el texto en dos páginas, que reajustan su tamaño). La elección se recuerda en el dispositivo (<code>millioReaderSettings</code>). Sin flechas sobre el documento: un toque corto en el tercio izquierdo o derecho de la pantalla pasa página en cualquier modo, sin interferir con seleccionar texto ni con tocar un subrayado (el gesto se detecta con <code>pointerdown</code>/<code>pointerup</code> sobre todo el lector, no solo con el clic dentro de la hoja). En modo libro la hoja A4 se ajusta entera al alto de la pantalla y en dos páginas cada hoja se ajusta a su mitad de ancho y al alto (<code>sheetFitWidth()</code>); en texto, dos páginas encoge la letra lo justo para que cada página quepa entera sin deslizar (<code>fitSpreadText()</code>), tocar un lado pasa el pliego de dos páginas y el paginador es una pastilla con el número (o el rango) de página. Si tu elección guardada era el antiguo desplazamiento horizontal, se convierte sola a dos páginas. En PDF solo se dibujan la hoja visible y las vecinas (<code>queueSheetPage()</code> con IntersectionObserver; las lejanas liberan su lienzo), en texto las páginas fuera de pantalla no se maquetan (<code>content-visibility</code>), y subrayar repinta solo su página (<code>refreshHighlightPage()</code>), nunca el libro entero.</li>
-    <li><strong>Buscador en el documento:</strong> la lupa 🔍 al costado del ⚙️ (<code>toggleReaderSearch()</code>) abre un panel gemelo del de ajustes: <code>runReaderSearch()</code> busca la palabra sobre el texto extraído sin distinguir mayúsculas ni acentos y lista los resultados con su página; tocar uno (<code>goToSearchResult()</code>) salta a esa página y resalta la palabra con <code>applySearchHit()</code> —también sobre la hoja A4, en su capa de texto—, y si escribes solo un número, <code>goToReaderPage()</code> va directo a esa página. Vale en lector normal y en pantalla completa, sin interferir con subrayar ni con pasar página por tercios.</li>
+    <li><strong>Pantalla completa:</strong> busca <code>toggleFullscreen()</code>, <code>readerSettings</code> y los estilos <code>.reader.expanded</code> — es una capa propia que cubre toda la pantalla, sin la Fullscreen API del navegador (que en el visor de la app y en Safari móvil podía congelar la vista). El botón de ajustes de arriba a la derecha del lector elige la vista —texto por defecto u hoja A4 en PDF subidos—, el modo de pantalla completa —libro página a página, desplazamiento vertical o dos páginas como libro abierto— y si las páginas van con márgenes —cada página separada por una banda visible sobre fondo de contraste, con su marcador— o juntas —pegadas, sin hueco, borde ni separador—; el vertical desplaza en continuo hacia abajo en su propio contenedor bajo la barra fija, y cambiar márgenes/juntas es solo CSS, sin repintar ni saltar de sitio (salvo la hoja A4 en libro/dos páginas y el texto en dos páginas, que reajustan su tamaño). La elección se recuerda en el dispositivo (<code>millioReaderSettings</code>). Sin flechas sobre el documento: un toque corto en el tercio izquierdo o derecho de la pantalla pasa página en cualquier modo, sin interferir con seleccionar texto ni con tocar un subrayado (el gesto se detecta con <code>pointerdown</code>/<code>pointerup</code> sobre todo el lector, no solo con el clic dentro de la hoja). En modo libro la hoja A4 se ajusta entera al alto de la pantalla y en dos páginas cada hoja se ajusta a su mitad de ancho y al alto (<code>sheetFitWidth()</code>); en texto, dos páginas encoge la letra lo justo para que cada página quepa entera sin deslizar (<code>fitSpreadText()</code>), tocar un lado pasa el pliego de dos páginas y el paginador es una pastilla con el número (o el rango) de página. Si tu elección guardada era el antiguo desplazamiento horizontal, se convierte sola a dos páginas. En PDF solo se dibujan la hoja visible y las vecinas (<code>queueSheetPage()</code> con IntersectionObserver; las lejanas liberan su lienzo), en texto las páginas fuera de pantalla no se maquetan (<code>content-visibility</code>), y subrayar repinta solo su página (<code>refreshHighlightPage()</code>), nunca el libro entero.</li>
+    <li><strong>Buscador en el documento:</strong> la lupa al costado de ajustes (<code>toggleReaderSearch()</code>) abre un panel gemelo del de ajustes: <code>runReaderSearch()</code> busca la palabra sobre el texto extraído sin distinguir mayúsculas ni acentos y lista los resultados con su página; tocar uno (<code>goToSearchResult()</code>) salta a esa página y resalta la palabra con <code>applySearchHit()</code> —también sobre la hoja A4, en su capa de texto—, y si escribes solo un número, <code>goToReaderPage()</code> va directo a esa página. Vale en lector normal y en pantalla completa, sin interferir con subrayar ni con pasar página por tercios.</li>
+    <li><strong>Papelera, menú de biblioteca e iconos:</strong> busca <code>renderTrash()</code>, <code>syncLibraryTools()</code> y <code>ICON_BOOK</code> — quitar un documento lo manda a la <strong>Papelera</strong> (campo <code>trashedAt</code>, con <code>trashChangedAt</code> para que al sincronizar gane el cambio más reciente): sale de la biblioteca, las categorías y los subrayados, pero su documento completo sigue en Drive y restaurarlo lo devuelve con sus subrayados; solo «Eliminar definitivamente» desde la Papelera borra libro, subrayados y archivos de Drive (<code>deletedBookIds</code>). Sobre la rejilla está el menú tipo ReadEra —<strong>Limpiar la lista</strong> (manda toda la biblioteca a la Papelera, con confirmación), <strong>Ordenados por</strong> (última lectura, fecha de añadido, título, autor, formato, progreso, páginas), <strong>Vista</strong> (rejilla o lista, con la fila de iconos estrella/reloj/doble check/libros/⋮) y <strong>Filtrar</strong> (formato, estado —favoritos, leer más tarde, leídos, en curso, sin empezar— y categoría)—; orden y vista se recuerdan en el dispositivo (<code>millioLibraryPrefs</code>) y los estados <code>readLater</code>/<code>finished</code>/<code>lastReadAt</code> viajan en el JSON de Drive. Cada portada lleva un <strong>icono de libro</strong> en la esquina inferior izquierda y <strong>todos los iconos de la interfaz son de un solo color</strong> (SVG en <code>currentColor</code>, sin emojis; solo conservan su color el logo/icono ML original, el botón de Google y los colores de subrayado). El panel de ajustes del lector ya no lleva el texto explicativo largo.</li>
     <li><strong>Cuenta de Google y Drive:</strong> busca <code>loginWithGoogle()</code> y <code>syncDocumentsToDrive()</code> — con sesión iniciada, cada documento que subes se guarda completo y ya modificado con tus subrayados (<code>buildModifiedDocument()</code>, el mismo archivo de «Descargar copia») en la carpeta VISIBLE «Millio Library» de tu Drive (permiso <code>drive.file</code>, solo archivos de la app; <code>ensureDriveFolder()</code>), para que puedas verlo y abrirlo allí; la copia del original y un JSON (<code>syncSnapshot()</code>) con categorías, subrayados, favoritos y avance van en la carpeta privada invisible (<code>drive.appdata</code>). La cuenta se recuerda en este navegador (<code>rememberedAccount()</code>) y la sesión se reconecta sola al volver; el botón «atrás» deshace niveles (pantalla completa → lector → biblioteca) gracias al historial (<code>navPush()</code>). Al iniciar sesión, la biblioteca local y la de Drive se <strong>fusionan sin perder documentos</strong> (<code>applySnapshot()</code> es una unión; no se guarda nada hasta terminar de leer Drive, <code>driveReady</code>), y si un documento completo está en Drive sin ficha en la biblioteca —en la carpeta visible o en la privada—, <code>rescueOrphanDocuments()</code> lo recupera y vuelve a aparecer.</li>
   </ul>
   <p>Descarga una copia del código de esta página para guardarla y editarla donde quieras:</p>
@@ -1154,10 +1291,40 @@ let highlights=[
  {id:103,bookId:2,bookTitle:"Cien años de soledad",text:"El mundo era tan reciente, que muchas cosas carecían de nombre, y para mencionarlas había que señalarlas con el dedo.",page:2,color:"b",date:"Esta semana"}
 ];
 /* ============ ESTADO ============ */
-let activeCat="ALL", activeSub=null, activeFormat="ALL", hlFilter="ALL";
+let activeCat="ALL", activeSub=null, activeFormat="ALL", activeState="ALL", hlFilter="ALL";
+/* Menú de la biblioteca (Limpiar la lista / Ordenados por / Vista /
+   Filtrar, como ReadEra): el orden y la vista se recuerdan en este
+   dispositivo. La papelera NO es un borrado: un libro con trashedAt
+   sale de la biblioteca, las categorías y los subrayados, pero sigue
+   existiendo —con su documento y sus subrayados— hasta que lo
+   restauras o lo eliminas definitivamente desde la Papelera. */
+let librarySort="added-desc", libraryView="grid", openBookMenuId=null;
+try{
+  const _lp=JSON.parse(localStorage.getItem("millioLibraryPrefs")||"null");
+  if(_lp&&["recent","added-desc","added-asc","title-asc","title-desc","author-asc","format","progress-desc","pages-desc"].includes(_lp.sort)) librarySort=_lp.sort;
+  if(_lp&&["grid","list"].includes(_lp.view)) libraryView=_lp.view;
+}catch(e){}
+function saveLibraryPrefs(){ try{ localStorage.setItem("millioLibraryPrefs",JSON.stringify({sort:librarySort,view:libraryView})); }catch(e){} }
+function activeBooks(){ return books.filter(function(b){ return !b.trashedAt; }); }
+function trashedBooks(){ return books.filter(function(b){ return !!b.trashedAt; }); }
+function visibleHighlights(){ const ids=new Set(activeBooks().map(function(b){return b.id;})); return highlights.filter(function(h){ return ids.has(h.bookId); }); }
+function bookAddedAt(b){ return b.addedAt||(b.id>1000000000000?b.id:0); }
+function formatTrashDate(iso){
+  try{ return new Date(iso).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}); }catch(e){ return ""; }
+}
+/* Iconos de un solo color reutilizados en las tarjetas (SVG currentColor). */
+const ICON_BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>';
+const ICON_STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path class="fill-when-on" d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.35l-5.7 2.99 1.09-6.35L2.78 9.5l6.37-.93z"/></svg>';
+const ICON_CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const ICON_CHECK2='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 13 4 4L16.5 7"/><path d="m10.5 17.5 1.5 1.5L21.5 9.5"/></svg>';
+const ICON_BOOKS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16"/><path d="M8 8v12"/><path d="M12 6v14"/><path d="m16 6 4 14"/></svg>';
+const ICON_DOTS='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>';
+const ICON_TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+const ICON_FOLDER='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+const ICON_RESTORE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
 let collapsedCats=new Set();
 let currentBook=null, currentPage=0, readerSize=17, hlColor="y", themeMode="system", pendingFocusHl=null, pendingFocusScroll=false, pendingSearchHit=null;
-/* Ajustes del lector (⚙️): vista del documento —texto extraído por
+/* Ajustes del lector: vista del documento —texto extraído por
    defecto, hoja A4 como opción en los PDF subidos—, modo de pantalla
    completa libro / vertical / dos páginas y páginas con márgenes o
    juntas. Se recuerdan en este dispositivo. El antiguo modo
@@ -1222,7 +1389,7 @@ function setThemeMode(m){ themeMode=m; applyTheme(); toast(m==="light"?"Tema cla
    archivo que descarga «Descargar copia» — y se vuelven a subir cada vez
    que cambian los subrayados de ese libro. Además se guarda una copia del
    archivo original sin tocar, para que en otro dispositivo el libro se
-   abra igual (texto por defecto, hoja A4 si la eliges en ⚙️) y puedas seguir subrayando o borrar un
+   abra igual (texto por defecto, hoja A4 si la eliges en ajustes) y puedas seguir subrayando o borrar un
    subrayado sin que quede pintado dentro del archivo. Un JSON pequeño
    guarda categorías, subrayados, favoritos, avance y qué archivo de Drive
    corresponde a cada libro. Sin sesión, el Modo invitado funciona igual. */
@@ -1479,6 +1646,15 @@ function syncSnapshot(){
     books:books.map(function(b){ return {
       id:b.id,title:b.title,author:b.author,cat:b.cat,sub:b.sub,format:b.format,
       progress:b.progress,color:b.color,fav:!!b.fav,rescued:!!b.rescuedFromDrive,
+      /* Papelera y estados: trashedAt manda si el libro está en la
+         Papelera y trashChangedAt dice cuándo cambió ese estado, para
+         que al fusionar copias gane el cambio más reciente y un libro
+         restaurado no vuelva solo a la Papelera (ni al revés). El
+         documento completo sigue en Drive mientras está en la
+         Papelera, así al restaurarlo no se pierde nada. */
+      trashedAt:b.trashedAt||null,trashChangedAt:b.trashChangedAt||0,
+      addedAt:bookAddedAt(b)||null,lastReadAt:b.lastReadAt||null,
+      readLater:!!b.readLater,finished:!!b.finished,
       cover:(b.cover&&b.cover.indexOf("data:")!==0)?b.cover:null,
       originalName:b.originalName||null,
       driveDoc:b.driveDoc||null,
@@ -1537,6 +1713,17 @@ function applySnapshot(snap){
         /* El azul MiCs antiguo guardado en Drive pasa al nuevo #0051FF. */
         if(m.color) local.color=(m.color.toUpperCase()==="#356FF0"?"#0051FF":m.color);
         local.fav=!!m.fav;
+        if(typeof m.readLater==="boolean") local.readLater=m.readLater;
+        if(typeof m.finished==="boolean") local.finished=m.finished;
+        if(m.addedAt&&!local.addedAt) local.addedAt=m.addedAt;
+        if(m.lastReadAt&&(!local.lastReadAt||m.lastReadAt>local.lastReadAt)) local.lastReadAt=m.lastReadAt;
+        /* Papelera: solo manda la copia si su cambio es más reciente
+           que el de aquí; una copia antigua sin estos campos nunca
+           resucita un libro que acabas de mandar a la Papelera. */
+        if((m.trashChangedAt||0)>(local.trashChangedAt||0)){
+          local.trashedAt=m.trashedAt||null;
+          local.trashChangedAt=m.trashChangedAt||0;
+        }
         if(m.cover) local.cover=m.cover;
         if(m.originalName) local.originalName=m.originalName;
         if(m.rescued) local.rescuedFromDrive=true;
@@ -1562,6 +1749,9 @@ function applySnapshot(snap){
           originalBuffer:null,originalName:m.originalName||null,pdfItems:null,pdfDoc:null,pdfPageSizes:null,
           driveDoc:(m.driveDoc&&m.driveDoc.fileId)?m.driveDoc:null,
           driveOriginal:(m.driveOriginal&&m.driveOriginal.fileId)?m.driveOriginal:null,
+          trashedAt:m.trashedAt||null,trashChangedAt:m.trashChangedAt||0,
+          addedAt:m.addedAt||null,lastReadAt:m.lastReadAt||null,
+          readLater:!!m.readLater,finished:!!m.finished,
           rescuedFromDrive:!!m.rescued});
       }
     });
@@ -1571,7 +1761,7 @@ function applySnapshot(snap){
     books=books.filter(function(b){ return deletedBookIds.indexOf(b.id)===-1; });
     highlights=highlights.filter(function(h){ return deletedBookIds.indexOf(h.bookId)===-1; });
   }
-  renderCategories(); renderBooks(); renderHighlights(); updateCounts();
+  renderCategories(); renderBooks(); renderHighlights(); renderTrash(); updateCounts();
   applyingRemote=false;
   /* La huella es la de la copia tal como estaba en Drive, no la de la
      unión: si la unión tiene algo más (un libro local, uno recuperado),
@@ -1748,6 +1938,7 @@ async function rescueOrphanDocuments(){
       pdfItems:null,pdfDoc:null,pdfPageSizes:null,
       driveDoc:docId?{fileId:docId,name:g.doc.name,ext:ext,sig:"",visible:!!g.doc.visible,updatedAt:g.doc.file.modifiedTime||new Date().toISOString()}:null,
       driveOriginal:origId?{fileId:origId,name:g.original.file.name,size:Number(g.original.file.size)||0}:null,
+      trashedAt:null,trashChangedAt:0,addedAt:Date.now(),lastReadAt:null,readLater:false,finished:false,
       rescuedFromDrive:true};
     books.unshift(nb);
     if(nb.driveDoc) nb.driveDoc.sig=docSignature(nb);
@@ -1755,7 +1946,7 @@ async function rescueOrphanDocuments(){
   });
   if(rescued){
     activeCat="ALL"; activeSub=null; activeFormat="ALL";
-    renderCategories(); renderBooks(); renderHighlights(); updateCounts();
+    renderCategories(); renderBooks(); renderHighlights(); renderTrash(); updateCounts();
   }
   return rescued;
 }
@@ -2072,7 +2263,7 @@ window.addEventListener("popstate",function(e){
       else if(!reader.classList.contains("open")&&currentBook) openBook(currentBook.id,currentPage);
     }else{
       if(reader.classList.contains("open")) closeReaderUI(true);
-      showView(kind==="highlights"?"highlights":"library",document.querySelector("[data-nav="+(kind==="highlights"?"highlights":"library")+"]"));
+      showView((kind==="highlights"||kind==="trash")?kind:"library",document.querySelector("[data-nav="+((kind==="highlights"||kind==="trash")?kind:"library")+"]"));
     }
   }finally{ _applyingPop=false; }
 });
@@ -2086,12 +2277,13 @@ function showView(name, btn){
   if(_readerEl&&_readerEl.classList.contains("expanded")){
     closeFsSidebarOverlay();
     closeReaderUI(true);
-    if(!_applyingPop) navReplace(name==="highlights"?"highlights":"library");
+    if(!_applyingPop) navReplace((name==="highlights"||name==="trash")?name:"library");
   }
   if(!_applyingPop){
     const readerOpen=document.getElementById("view-reader").classList.contains("open");
-    if(name==="highlights"&&!readerOpen&&navKind()==="library") navPush("highlights");
-    else if(name==="library"&&navKind()==="highlights"){ history.back(); return; }
+    if((name==="highlights"||name==="trash")&&!readerOpen&&navKind()==="library") navPush(name);
+    else if((name==="highlights"||name==="trash")&&(navKind()==="highlights"||navKind()==="trash")&&navKind()!==name) navReplace(name);
+    else if(name==="library"&&(navKind()==="highlights"||navKind()==="trash")){ history.back(); return; }
   }
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
   document.getElementById("view-"+name).classList.add("active");
@@ -2100,6 +2292,7 @@ function showView(name, btn){
   document.getElementById("sidebar").classList.remove("open");
   if(typeof syncSidebarToggleUI==="function") syncSidebarToggleUI();
   if(name==="highlights") renderHighlights();
+  if(name==="trash") renderTrash();
   window.scrollTo({top:0});
 }
 function syncSidebarToggleUI(){
@@ -2133,7 +2326,7 @@ function toggleSidebarVisibility(){
      sale como capa encima del lector y la siguiente pulsación —el mismo
      botón dentro de la barra— la cierra y vuelves a leer. No se sale de
      pantalla completa ni se toca el estado de debajo. Al abrirla se cierran
-     ⚙️ y las cápsulas de subrayado, que quedarían bajo el velo. */
+     ajustes y las cápsulas de subrayado, que quedarían bajo el velo. */
   if(isFullscreenActive()){
     const willOpen=!sidebar.classList.contains("fs-overlay-open");
     sidebar.classList.toggle("fs-overlay-open",willOpen);
@@ -2212,7 +2405,7 @@ document.addEventListener("click",function(e){
   }
   /* Con el cajón de pantalla completa abierto, un toque fuera (en el velo)
      solo cierra el cajón: no colapsa la barra de debajo ni llega al lector,
-     así que no pasa página ni pulsa ⚙️/✕ por accidente. */
+     así que no pasa página ni pulsa ajustes/✕ por accidente. */
   if(sidebar.classList.contains("fs-overlay-open")){
     closeFsSidebarOverlay(); syncSidebarToggleUI(); return;
   }
@@ -2301,22 +2494,26 @@ document.addEventListener("DOMContentLoaded",function(){ syncSidebarToggleUI(); 
 /* ============ CATEGORÍAS ============ */
 function renderCategories(){
   const el=document.getElementById("catTree");
-  let h=`<button class="cat-head" onclick="selectCat('ALL',null)">📁 Todos los libros <span style="margin-left:auto;font-size:12px;color:var(--muted)">${books.length}</span></button>`;
+  let h=`<button class="cat-head" onclick="selectCat('ALL',null)">${ICON_FOLDER}Todos los libros <span style="margin-left:auto;font-size:12px;color:var(--muted)">${activeBooks().length}</span></button>`;
   categories.forEach((c,i)=>{
-    const n=books.filter(b=>b.cat===c.name).length;
+    const n=activeBooks().filter(b=>b.cat===c.name).length;
     const collapsed=collapsedCats.has(c.name);
     h+=`<div class="cat"><div class="cat-head-row"><button class="cat-head" onclick="selectCat('${esc(c.name)}',null)">${esc(c.name)} <span style="margin-left:auto;font-size:12px;color:var(--muted)">${n}</span></button><button type="button" class="row-act" onclick="openCatRename('${esc(c.name)}',event)" aria-label="Editar el nombre de la categoría ${esc(c.name)}" title="Editar nombre de la categoría"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button><button type="button" class="cat-arrow ${collapsed?'collapsed':''}" data-cat-toggle="${i}" aria-expanded="${collapsed?'false':'true'}" aria-label="${collapsed?'Desplegar':'Plegar'} la categoría ${esc(c.name)}" title="${collapsed?'Desplegar':'Plegar'} categoría">▾</button></div>`;
     /* Las subcategorías se muestran SOLO si la categoría no está plegada:
        antes se forzaban visibles cuando la selección era «Todos», así que
        siempre quedaba alguna desplegada aunque la hubieras colapsado. */
     if(!collapsed){
-      c.subs.forEach(s=>{ const ns=books.filter(b=>b.cat===c.name&&b.sub===s).length;
+      c.subs.forEach(s=>{ const ns=activeBooks().filter(b=>b.cat===c.name&&b.sub===s).length;
         h+=`<div class="sub-row"><button class="sub ${activeSub===s&&activeCat===c.name?'active':''}" onclick="selectCat('${esc(c.name)}','${esc(s)}')">${esc(s)} <small>${ns}</small></button><button type="button" class="row-act" onclick="openSubRename('${esc(c.name)}','${esc(s)}',event)" aria-label="Editar el nombre de la subcategoría ${esc(s)}" title="Editar nombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button><button type="button" class="row-act danger" onclick="requestDeleteSub('${esc(c.name)}','${esc(s)}',event)" aria-label="Eliminar la subcategoría ${esc(s)}" title="Eliminar subcategoría"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></div>`;});
     }
     h+=`</div>`;
   });
   el.innerHTML=h;
+  const fc=document.getElementById("filterCatItems");
+  if(fc) fc.innerHTML='<button type="button" class="tool-item" role="menuitemradio" data-filter-cat="ALL" onclick="setFilterCategory(\'ALL\')">Todas las categorías<span class="tool-check">✓</span></button>'
+    +categories.map(function(c){ return '<button type="button" class="tool-item" role="menuitemradio" data-filter-cat="'+esc(c.name)+'" onclick="setFilterCategory(\''+esc(c.name)+'\')">'+esc(c.name)+'<span class="tool-check">✓</span></button>'; }).join("");
   syncCollapseAllBtn();
+  if(typeof syncLibraryTools==="function") syncLibraryTools();
   document.getElementById("catParent").innerHTML=categories.map(c=>`<option>${esc(c.name)}</option>`).join("");
   document.getElementById("stCats").textContent=categories.length+" / "+categories.reduce((a,c)=>a+c.subs.length,0)+" sub";
 }
@@ -2374,7 +2571,7 @@ function requestDeleteSub(cat, sub, ev){
   if(ev){ ev.stopPropagation(); ev.preventDefault(); }
   pendingDeleteSub={cat:cat, sub:sub};
   document.getElementById("deleteSubTitle").textContent="«"+sub+"»";
-  const n=books.filter(b=>b.cat===cat && b.sub===sub).length;
+  const n=activeBooks().filter(b=>b.cat===cat && b.sub===sub).length;
   document.getElementById("deleteSubInfo").textContent = n
     ? "Tiene "+n+" libro"+(n===1?"":"s")+": no se borrarán, pasarán a estar solo en la categoría «"+cat+"» (sin subcategoría). Esta acción no se puede deshacer."
     : "No tiene libros. Esta acción no se puede deshacer.";
@@ -2393,42 +2590,156 @@ function confirmDeleteSub(){
 }
 
 /* ============ LIBROS ============ */
+const SORT_LABELS={recent:"Última lectura","added-desc":"Recientes","added-asc":"Antiguos","title-asc":"Título A–Z","title-desc":"Título Z–A","author-asc":"Autor","format":"Formato","progress-desc":"Progreso","pages-desc":"Páginas"};
+function sortBooks(list){
+  const byTitle=function(a,b){ return String(a.title).localeCompare(String(b.title),"es",{sensitivity:"base"}); };
+  const cmp={
+    "recent":function(a,b){ return ((b.lastReadAt||0)-(a.lastReadAt||0))||((b.progress||0)-(a.progress||0))||byTitle(a,b); },
+    "added-desc":function(a,b){ return (bookAddedAt(b)-bookAddedAt(a))||(a.id-b.id); },
+    "added-asc":function(a,b){ return (bookAddedAt(a)-bookAddedAt(b))||(a.id-b.id); },
+    "title-asc":byTitle,
+    "title-desc":function(a,b){ return byTitle(b,a); },
+    "author-asc":function(a,b){ return String(a.author).localeCompare(String(b.author),"es",{sensitivity:"base"})||byTitle(a,b); },
+    "format":function(a,b){ return String(a.format).localeCompare(String(b.format))||byTitle(a,b); },
+    "progress-desc":function(a,b){ return ((b.progress||0)-(a.progress||0))||byTitle(a,b); },
+    "pages-desc":function(a,b){ return ((b.pages?b.pages.length:0)-(a.pages?a.pages.length:0))||byTitle(a,b); }
+  }[librarySort]||byTitle;
+  return list.slice().sort(cmp);
+}
+function bookMatchesState(b){
+  if(activeState==="fav") return !!b.fav;
+  if(activeState==="later") return !!b.readLater;
+  if(activeState==="read") return !!b.finished;
+  if(activeState==="reading") return !b.finished&&(b.progress||0)>0;
+  if(activeState==="unstarted") return !b.finished&&!(b.progress>0);
+  return true;
+}
 function renderBooks(){
   const q=(document.getElementById("searchInput").value||"").toLowerCase();
-  const list=books.filter(b=>{
+  const list=sortBooks(activeBooks().filter(b=>{
     if(activeCat!=="ALL"&&b.cat!==activeCat) return false;
     if(activeSub&&b.sub!==activeSub) return false;
-    if(activeFormat==="fav"&&!b.fav) return false;
     if(["PDF","EPUB","DOCX"].includes(activeFormat)&&b.format!==activeFormat) return false;
+    if(!bookMatchesState(b)) return false;
     if(q&&!(b.title+" "+b.author+" "+b.cat+" "+b.sub).toLowerCase().includes(q)) return false;
     return true;
-  });
+  }));
   const grid=document.getElementById("bookGrid");
+  grid.classList.toggle("list-view",libraryView==="list");
   grid.innerHTML=list.map(b=>`
     <div class="book" role="button" tabindex="0" onclick="openBook(${b.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBook(${b.id})}" aria-label="Leer ${esc(b.title)}">
       <div class="cover">
         <div class="cover-fallback" style="background:linear-gradient(150deg, ${b.color}, ${b.color}CC 55%, #17181B22), ${b.color}"><div><h3>${esc(b.title)}</h3><p>${esc(b.author)}</p></div></div>
         ${b.cover?`<img class="cover-bg" src="${b.cover}" alt="" aria-hidden="true"><img class="cover-img" src="${b.cover}" alt="Portada original de ${esc(b.title)}" onerror="this.parentNode.querySelectorAll('img').forEach(i=>i.remove())">`:""}
+        <span class="cover-book-icon" aria-hidden="true">${ICON_BOOK}</span>
         <span class="fmt">${b.format}</span>
-        <button type="button" class="book-fav ${b.fav?'is-fav':''}" onclick="toggleFavorite(${b.id},event)" aria-pressed="${b.fav?'true':'false'}" aria-label="${b.fav?'Quitar de favoritos':'Marcar como favorito'}: ${esc(b.title)}" title="${b.fav?'Quitar de favoritos':'Marcar como favorito'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.35l-5.7 2.99 1.09-6.35L2.78 9.5l6.37-.93z"/></svg></button>
-        <button type="button" class="book-delete" onclick="requestDeleteBook(${b.id},event)" aria-label="Eliminar ${esc(b.title)}" title="Eliminar documento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+        <button type="button" class="book-fav ${b.fav?'is-fav':''}" onclick="toggleFavorite(${b.id},event)" aria-pressed="${b.fav?'true':'false'}" aria-label="${b.fav?'Quitar de favoritos':'Marcar como favorito'}: ${esc(b.title)}" title="${b.fav?'Quitar de favoritos':'Marcar como favorito'}">${ICON_STAR}</button>
+        <button type="button" class="book-delete" onclick="requestDeleteBook(${b.id},event)" aria-label="Mover a la Papelera: ${esc(b.title)}" title="Mover a la Papelera">${ICON_TRASH}</button>
       </div>
       <div class="book-body">
-        <div class="meta">${esc(b.cat)} › ${esc(b.sub)}<br>${b.pages.length} páginas · ${highlights.filter(x=>x.bookId===b.id).length} subrayados</div>
+        <div class="book-title">${esc(b.title)}</div>
+        <div class="book-author">${esc(b.author)}</div>
+        <div class="meta">${esc(b.cat)}${b.sub?" › "+esc(b.sub):""}<br>${b.format} · ${b.pages.length} páginas · ${highlights.filter(x=>x.bookId===b.id).length} subrayados</div>
         <div class="progress"><i style="width:${b.progress}%"></i></div>
-        <div class="foot"><span>${b.progress}% leído</span><span>Leer →</span></div>
+        <div class="foot"><span>${b.finished?"Leído":b.progress+"% leído"}</span><span>Leer →</span></div>
+        <div class="book-actions">
+          <button type="button" class="book-act ${b.fav?'is-on':''}" onclick="toggleFavorite(${b.id},event)" aria-pressed="${b.fav?'true':'false'}" aria-label="${b.fav?'Quitar de favoritos':'Marcar como favorito'}" title="Favorito">${ICON_STAR}</button>
+          <button type="button" class="book-act ${b.readLater?'is-on':''}" onclick="toggleReadLater(${b.id},event)" aria-pressed="${b.readLater?'true':'false'}" aria-label="${b.readLater?'Quitar de Leer más tarde':'Leer más tarde'}" title="Leer más tarde">${ICON_CLOCK}</button>
+          <button type="button" class="book-act ${b.finished?'is-on':''}" onclick="toggleFinished(${b.id},event)" aria-pressed="${b.finished?'true':'false'}" aria-label="${b.finished?'Marcar como no leído':'Marcar como leído'}" title="Leído">${ICON_CHECK2}</button>
+          <button type="button" class="book-act" onclick="goBookCategory(${b.id},event)" aria-label="Ver la categoría ${esc(b.cat)}" title="Categoría: ${esc(b.cat)}">${ICON_BOOKS}</button>
+          <button type="button" class="book-act" onclick="toggleBookMenu(${b.id},event)" aria-expanded="${openBookMenuId===b.id?'true':'false'}" aria-label="Más opciones para ${esc(b.title)}" title="Más opciones">${ICON_DOTS}</button>
+        </div>
+        <div class="book-menu-panel ${openBookMenuId===b.id?'open':''}">
+          <button type="button" class="btn" onclick="openBook(${b.id})">${ICON_BOOK}Abrir</button>
+          <button type="button" class="btn" onclick="requestDeleteBook(${b.id},event)">${ICON_TRASH}Mover a la Papelera</button>
+        </div>
       </div>
     </div>`).join("");
-  document.getElementById("emptyGrid").style.display=list.length?"none":"block";
-  document.getElementById("countBooks").textContent=books.length;
-  document.getElementById("stBooks").textContent=books.length;
-  document.getElementById("countHl").textContent=highlights.length;
-  document.getElementById("stHl").textContent=highlights.length;
-  document.getElementById("stProg").textContent=books.length?Math.round(books.reduce((a,b)=>a+b.progress,0)/books.length)+"%":"—";
+  const empty=document.getElementById("emptyGrid");
+  empty.style.display=list.length?"none":"block";
+  if(!list.length){
+    empty.innerHTML=(!activeBooks().length&&trashedBooks().length)
+      ? "Tu biblioteca está vacía.<br>Tus documentos están en la <strong>Papelera</strong>: desde ahí puedes restaurarlos."
+      : "No hay libros con ese filtro.<br>Prueba con otra búsqueda o sube un archivo nuevo.";
+  }
+  updateCounts();
+  syncLibraryTools();
   fitGridColumns();
 }
-function filterFormat(f){ activeFormat=f; document.querySelectorAll("#formatFilters .chip").forEach(c=>c.classList.toggle("active",c.dataset.f===f)); renderBooks(); if(isFullscreenActive()) showView("library",document.querySelector("[data-nav=library]")); }
-function filterBooks(mode){ if(mode==="recent"){ books.sort((a,b)=>b.progress-a.progress); renderBooks(); toast("Ordenado por lectura reciente"); } }
+/* --- Menú de la biblioteca: Ordenados por / Vista / Filtrar --- */
+function closeToolMenus(){
+  document.querySelectorAll(".tool-menu").forEach(function(m){ m.hidden=true; });
+  document.querySelectorAll("[data-tool-btn]").forEach(function(b){ b.setAttribute("aria-expanded","false"); });
+}
+function toggleToolMenu(name,ev){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  const menu=document.getElementById("toolMenu-"+name);
+  const willOpen=menu&&menu.hidden;
+  closeToolMenus();
+  if(willOpen){
+    menu.hidden=false;
+    const btn=document.querySelector('[data-tool-btn="'+name+'"]');
+    if(btn) btn.setAttribute("aria-expanded","true");
+    syncLibraryTools();
+  }
+}
+document.addEventListener("click",function(e){
+  if(e.target&&e.target.closest&&e.target.closest(".library-tools")) return;
+  closeToolMenus();
+});
+function syncLibraryTools(){
+  document.querySelectorAll("[data-sort]").forEach(function(el){
+    el.setAttribute("aria-checked",el.getAttribute("data-sort")===librarySort?"true":"false");
+  });
+  document.querySelectorAll("[data-view]").forEach(function(el){
+    el.setAttribute("aria-checked",el.getAttribute("data-view")===libraryView?"true":"false");
+  });
+  document.querySelectorAll("[data-filter-format]").forEach(function(el){
+    el.setAttribute("aria-checked",el.getAttribute("data-filter-format")===activeFormat?"true":"false");
+  });
+  document.querySelectorAll("[data-filter-state]").forEach(function(el){
+    el.setAttribute("aria-checked",el.getAttribute("data-filter-state")===activeState?"true":"false");
+  });
+  document.querySelectorAll("[data-filter-cat]").forEach(function(el){
+    el.setAttribute("aria-checked",el.getAttribute("data-filter-cat")===activeCat?"true":"false");
+  });
+  const sv=document.getElementById("sortValue"); if(sv) sv.textContent=SORT_LABELS[librarySort]||"";
+  const vv=document.getElementById("viewValue"); if(vv) vv.textContent=libraryView==="list"?"Lista":"Rejilla";
+  const fv=document.getElementById("filterValue");
+  if(fv){
+    const parts=[];
+    if(activeFormat!=="ALL") parts.push(activeFormat==="EPUB"?"ePub":activeFormat==="DOCX"?"Word":activeFormat);
+    if(activeState!=="ALL") parts.push({fav:"Favoritos",later:"Leer más tarde",read:"Leídos",reading:"En curso",unstarted:"Sin empezar"}[activeState]||activeState);
+    if(activeCat!=="ALL") parts.push(activeCat);
+    fv.textContent=parts.length?parts.join(" · "):"Todos";
+  }
+}
+function setLibrarySort(sort){
+  librarySort=sort; saveLibraryPrefs(); closeToolMenus(); renderBooks();
+  toast("Ordenados por "+(SORT_LABELS[sort]||sort).toLowerCase());
+}
+function setLibraryView(view){
+  libraryView=view; saveLibraryPrefs(); closeToolMenus(); renderBooks();
+  toast(view==="list"?"Vista en lista":"Vista en rejilla");
+}
+function setFilterFormat(f){ activeFormat=f; renderBooks(); }
+function setFilterState(state){ activeState=state; renderBooks(); }
+function setFilterCategory(cat){
+  activeCat=cat; activeSub=null;
+  document.getElementById("gridTitle").textContent=cat==="ALL"?"Todos los libros":cat;
+  renderCategories(); renderBooks();
+}
+function filterFormat(f){
+  /* Compatibilidad con los chips de la barra lateral: «fav» es ahora
+     un estado del menú Filtrar. */
+  if(f==="fav"){ activeState=activeState==="fav"?"ALL":"fav"; }
+  else activeFormat=f;
+  renderBooks();
+  if(isFullscreenActive()) showView("library",document.querySelector("[data-nav=library]"));
+}
+function filterBooks(mode){
+  if(mode==="recent"){ librarySort="recent"; saveLibraryPrefs(); renderBooks(); toast("Ordenado por última lectura"); }
+}
 
 /* ============ FAVORITO (estrella en la esquina opuesta a la papelera) ============
    Tocar la estrella marca o desmarca el libro como favorito SIN abrirlo
@@ -2440,57 +2751,204 @@ function toggleFavorite(id, ev){
   const b=books.find(x=>x.id===id); if(!b) return;
   b.fav=!b.fav;
   renderBooks();
-  toast(b.fav?"★ «"+b.title+"» añadido a favoritos":"«"+b.title+"» quitado de favoritos");
+  toast(b.fav?"«"+b.title+"» añadido a favoritos":"«"+b.title+"» quitado de favoritos");
 }
 
-/* ============ ELIMINAR DOCUMENTO ============ */
-let pendingDeleteBookId=null;
-function requestDeleteBook(id, ev){
+function toggleReadLater(id, ev){
   if(ev){ ev.stopPropagation(); ev.preventDefault(); }
   const b=books.find(x=>x.id===id); if(!b) return;
-  pendingDeleteBookId=id;
-  document.getElementById("deleteBookTitle").textContent="«"+b.title+"»";
-  const n=highlights.filter(h=>h.bookId===id).length;
-  document.getElementById("deleteBookInfo").textContent= n
-    ? "También se borrarán sus "+n+" subrayado"+(n===1?"":"s")+". Esta acción no se puede deshacer."
-    : "Esta acción no se puede deshacer.";
+  b.readLater=!b.readLater;
+  renderBooks();
+  toast(b.readLater?"«"+b.title+"» guardado para leer más tarde":"«"+b.title+"» quitado de Leer más tarde");
+}
+function toggleFinished(id, ev){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  const b=books.find(x=>x.id===id); if(!b) return;
+  b.finished=!b.finished;
+  if(b.finished) b.progress=100;
+  renderBooks();
+  toast(b.finished?"«"+b.title+"» marcado como leído":"«"+b.title+"» marcado como no leído");
+}
+function goBookCategory(id, ev){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  const b=books.find(x=>x.id===id); if(!b) return;
+  selectCat(b.cat,b.sub||null);
+}
+function toggleBookMenu(id, ev){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  openBookMenuId=openBookMenuId===id?null:id;
+  renderBooks();
+}
+
+/* ============ PAPELERA: QUITAR, RESTAURAR Y ELIMINAR DEL TODO ============
+   Quitar un documento de la biblioteca ya no lo borra: pasa a la
+   Papelera con sus subrayados y su documento completo sigue en Drive,
+   así que restaurarlo lo devuelve tal cual estaba, también en tus
+   otros dispositivos (el estado viaja en el JSON de sincronización).
+   Solo «Eliminar definitivamente» —desde la Papelera— borra el libro,
+   sus subrayados y sus archivos de Drive, como hacía antes el botón
+   de eliminar. «Limpiar la lista» manda toda la biblioteca a la
+   Papelera de una vez, con confirmación: nada se pierde. */
+let pendingDeleteBookId=null;
+let pendingDeleteMode="trash"; /* trash | permanent | clear | empty */
+function _openDeleteModal(mode,id){
+  pendingDeleteMode=mode; pendingDeleteBookId=id==null?null:id;
+  const b=id==null?null:books.find(x=>x.id===id);
+  const heading=document.getElementById("deleteBookHeading");
+  const lead=document.getElementById("deleteBookLead");
+  const info=document.getElementById("deleteBookInfo");
+  const btn=document.getElementById("confirmDeleteBtn");
+  const hlCount=b?highlights.filter(h=>h.bookId===b.id).length:0;
+  if(mode==="trash"&&b){
+    heading.textContent="¿Quitar este documento de tu biblioteca?";
+    lead.innerHTML="Pasará a la Papelera <strong style=\"color:var(--text)\">«"+esc(b.title)+"»</strong>.";
+    info.textContent="Podrás restaurarlo desde la Papelera cuando quieras"+(hlCount?", con sus "+hlCount+" subrayado"+(hlCount===1?"":"s"):"")+". No se borra nada todavía.";
+    btn.textContent="Sí, a la Papelera";
+  }else if(mode==="permanent"&&b){
+    heading.textContent="¿Eliminar definitivamente?";
+    lead.innerHTML="Se eliminará para siempre <strong style=\"color:var(--text)\">«"+esc(b.title)+"»</strong>.";
+    info.textContent=(hlCount?"También se borrarán sus "+hlCount+" subrayado"+(hlCount===1?"":"s")+". ":"")+"Esta acción no se puede deshacer"+(googleToken?" y sus archivos se quitarán también de tu Drive":"")+".";
+    btn.textContent="Sí, eliminar definitivamente";
+  }else if(mode==="clear"){
+    const n=activeBooks().length;
+    heading.textContent="¿Limpiar la lista?";
+    lead.innerHTML="Se quitarán de la biblioteca <strong style=\"color:var(--text)\">"+n+" libro"+(n===1?"":"s")+"</strong> y pasarán a la Papelera.";
+    info.textContent="No se borra nada: podrás restaurarlos desde la Papelera, uno a uno o cuando quieras, con sus subrayados.";
+    btn.textContent="Sí, limpiar la lista";
+  }else if(mode==="empty"){
+    const n=trashedBooks().length;
+    heading.textContent="¿Vaciar la Papelera?";
+    lead.innerHTML="Se eliminarán definitivamente <strong style=\"color:var(--text)\">"+n+" documento"+(n===1?"":"s")+"</strong> de la Papelera.";
+    info.textContent="También se borrarán sus subrayados"+(googleToken?" y sus archivos de tu Drive":"")+". Esta acción no se puede deshacer.";
+    btn.textContent="Sí, vaciar la Papelera";
+  }
   document.getElementById("deleteBookModal").classList.add("open");
+}
+function requestDeleteBook(id, ev){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  if(!books.find(x=>x.id===id)) return;
+  _openDeleteModal("trash",id);
+}
+function requestPermanentDelete(id, ev){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  if(!books.find(x=>x.id===id)) return;
+  _openDeleteModal("permanent",id);
+}
+function requestClearList(ev){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  closeToolMenus();
+  if(!activeBooks().length) return toast("La lista ya está vacía");
+  _openDeleteModal("clear",null);
+}
+function requestEmptyTrash(ev){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  if(!trashedBooks().length) return toast("La Papelera ya está vacía");
+  _openDeleteModal("empty",null);
 }
 function closeDeleteModal(){
   pendingDeleteBookId=null;
   const m=document.getElementById("deleteBookModal"); if(m) m.classList.remove("open");
 }
-function confirmDeleteBook(){
-  if(pendingDeleteBookId==null) return;
-  const id=pendingDeleteBookId;
-  const b=books.find(x=>x.id===id);
-  const title=b?b.title:"Documento";
-  const wasOpen=!!(currentBook && currentBook.id===id);
-  const driveDocId=b&&b.driveDoc?b.driveDoc.fileId:null;
-  const driveOrigId=b&&b.driveOriginal?b.driveOriginal.fileId:null;
-  books=books.filter(x=>x.id!==id);
-  highlights=highlights.filter(h=>h.bookId!==id);
-  if(deletedBookIds.indexOf(id)===-1) deletedBookIds.push(id);
+function _refreshLibraryViews(){
+  renderCategories(); renderBooks(); renderHighlights(); renderTrash(); updateCounts();
+}
+function _moveToTrash(list){
+  const now=new Date().toISOString();
+  list.forEach(function(b){ b.trashedAt=now; b.trashChangedAt=Date.now(); });
+  if(currentBook&&list.some(function(b){return b.id===currentBook.id;})){
+    currentBook=null; closeReader(true);
+    showView("library",document.querySelector("[data-nav=library]"));
+  }
+  _refreshLibraryViews();
+}
+function _permanentDelete(list){
+  const ids=new Set(list.map(function(b){return b.id;}));
+  const driveIds=[];
+  list.forEach(function(b){
+    if(b.driveDoc&&b.driveDoc.fileId) driveIds.push(b.driveDoc.fileId);
+    if(b.driveOriginal&&b.driveOriginal.fileId) driveIds.push(b.driveOriginal.fileId);
+    if(deletedBookIds.indexOf(b.id)===-1) deletedBookIds.push(b.id);
+  });
   if(deletedBookIds.length>200) deletedBookIds=deletedBookIds.slice(-200);
   /* Sus archivos quedan marcados como borrados: aunque el borrado en
      Drive fallara, la recuperación de huérfanos no resucitará el libro. */
-  [driveDocId,driveOrigId].forEach(function(fid){
-    if(fid&&deletedDriveFileIds.indexOf(fid)===-1) deletedDriveFileIds.push(fid);
+  driveIds.forEach(function(fid){
+    if(deletedDriveFileIds.indexOf(fid)===-1) deletedDriveFileIds.push(fid);
   });
   if(deletedDriveFileIds.length>400) deletedDriveFileIds=deletedDriveFileIds.slice(-400);
-  /* Con sesión iniciada, sus documentos completos también se quitan de
-     Drive, y el borrado se sincroniza a tus otros dispositivos. */
-  if(googleToken){ driveDeleteFile(driveDocId); driveDeleteFile(driveOrigId); }
+  books=books.filter(function(b){ return !ids.has(b.id); });
+  highlights=highlights.filter(function(h){ return !ids.has(h.bookId); });
+  if(googleToken) driveIds.forEach(function(fid){ driveDeleteFile(fid); });
+  if(currentBook&&ids.has(currentBook.id)){
+    currentBook=null; closeReader(true);
+    showView("library",document.querySelector("[data-nav=library]"));
+  }
+  _refreshLibraryViews();
+}
+function confirmDeleteBook(){
+  const mode=pendingDeleteMode, id=pendingDeleteBookId;
   closeDeleteModal();
-  if(wasOpen){ currentBook=null; closeReader(true); showView("library",document.querySelector("[data-nav=library]")); }
-  renderCategories(); renderBooks(); renderHighlights(); updateCounts();
-  toast("Documento «"+title+"» eliminado"+(googleToken?" también de tu Drive":""));
+  if(mode==="trash"){
+    const b=books.find(x=>x.id===id); if(!b) return;
+    _moveToTrash([b]);
+    toast("«"+b.title+"» está en la Papelera · Puedes restaurarlo desde ahí");
+  }else if(mode==="permanent"){
+    const b=books.find(x=>x.id===id); if(!b) return;
+    _permanentDelete([b]);
+    toast("«"+b.title+"» eliminado definitivamente"+(googleToken?" también de tu Drive":""));
+  }else if(mode==="clear"){
+    const list=activeBooks(); if(!list.length) return;
+    _moveToTrash(list);
+    toast("Lista limpia · "+list.length+" libro"+(list.length===1?"":"s")+" en la Papelera, listos para restaurar");
+  }else if(mode==="empty"){
+    const list=trashedBooks(); if(!list.length) return;
+    _permanentDelete(list);
+    toast("Papelera vaciada · "+list.length+" documento"+(list.length===1?"":"s")+" eliminado"+(list.length===1?"":"s")+" definitivamente");
+  }
+}
+function restoreBook(id, ev){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  const b=books.find(x=>x.id===id); if(!b||!b.trashedAt) return;
+  b.trashedAt=null; b.trashChangedAt=Date.now();
+  _refreshLibraryViews();
+  toast("«"+b.title+"» restaurado en tu biblioteca");
+}
+function renderTrash(){
+  const listEl=document.getElementById("trashList");
+  if(!listEl) return;
+  const list=trashedBooks().slice().sort(function(a,b){
+    return String(b.trashedAt).localeCompare(String(a.trashedAt));
+  });
+  listEl.innerHTML=list.map(b=>`
+    <div class="trash-card">
+      <div class="trash-cover"><div class="cover">
+        <div class="cover-fallback" style="background:linear-gradient(150deg, ${b.color}, ${b.color}CC 55%, #17181B22), ${b.color}"><div><h3>${esc(b.title)}</h3><p>${esc(b.author)}</p></div></div>
+        ${b.cover?`<img class="cover-bg" src="${b.cover}" alt="" aria-hidden="true"><img class="cover-img" src="${b.cover}" alt="Portada original de ${esc(b.title)}" onerror="this.parentNode.querySelectorAll('img').forEach(i=>i.remove())">`:""}
+        <span class="cover-book-icon" aria-hidden="true">${ICON_BOOK}</span>
+        <span class="fmt">${b.format}</span>
+      </div></div>
+      <div class="trash-info">
+        <div class="book-title">${esc(b.title)}</div>
+        <div class="trash-meta">${esc(b.author)} · ${b.format} · ${esc(b.cat)}${b.sub?" › "+esc(b.sub):""}<br>${b.pages.length} páginas · ${highlights.filter(x=>x.bookId===b.id).length} subrayados · En la Papelera desde el ${formatTrashDate(b.trashedAt)}</div>
+        <div class="trash-actions">
+          <button type="button" class="btn primary" onclick="restoreBook(${b.id},event)">${ICON_RESTORE}Restaurar</button>
+          <button type="button" class="btn" onclick="requestPermanentDelete(${b.id},event)">${ICON_TRASH}Eliminar definitivamente</button>
+        </div>
+      </div>
+    </div>`).join("");
+  const empty=document.getElementById("emptyTrash");
+  if(empty) empty.style.display=list.length?"none":"block";
+  const emptyBtn=document.getElementById("emptyTrashBtn");
+  if(emptyBtn) emptyBtn.disabled=!list.length;
+  updateCounts();
 }
 
 /* ============ LECTOR ============ */
 function openBook(id, page, focusHlId){
   const wasOpen=document.getElementById("view-reader").classList.contains("open");
   currentBook=books.find(b=>b.id===id); if(!currentBook) return;
+  if(currentBook.trashedAt){ currentBook=null; toast("Ese documento está en la Papelera. Restáuralo para leerlo"); return; }
+  currentBook.lastReadAt=Date.now();
   resetReaderSearch();
   if(!wasOpen&&!_applyingPop) navPush("reader");
   currentPage=Math.min(page||0, currentBook.pages.length-1);
@@ -2584,7 +3042,7 @@ function toggleFullscreen(){
   const _side=document.getElementById("sidebar"); if(_side) _side.classList.remove("open");
   reader.classList.add("expanded"); document.body.classList.add("fs-locked");
   updateFsBtn(); syncSidebarToggleUI();
-  /* En pantalla completa se pinta según el modo de ⚙️: libro (una
+  /* En pantalla completa se pinta según el modo de ajustes: libro (una
      página ajustada al alto), vertical o dos páginas (el pliego). */
   applyReaderSettings();
   renderPage();
@@ -2607,7 +3065,7 @@ function scrollToPageSection(pi,smooth){
   const delta=sec.getBoundingClientRect().top-scroller.getBoundingClientRect().top;
   scroller.scrollTo({top:Math.max(0,scroller.scrollTop+delta-14),behavior:smooth?"smooth":"auto"});
 }
-/* ============ AJUSTES ⚙️ Y TOQUE LATERAL PARA PASAR PÁGINA ============
+/* ============ AJUSTES Y TOQUE LATERAL PARA PASAR PÁGINA ============
    Sin flechas sobre el documento: un toque corto en el tercio
    izquierdo de la pantalla retrocede y en el derecho avanza, en
    cualquier modo de pantalla completa (libro, vertical y dos páginas)
@@ -2639,8 +3097,8 @@ function toggleReaderSettings(){
   if(btn) btn.setAttribute("aria-expanded",willOpen?"true":"false");
   if(willOpen) applyReaderSettings();
 }
-/* ============ BUSCADOR 🔍 EN EL DOCUMENTO ============
-   Al costado del ⚙️, con el mismo tipo y tamaño de botón. Al tocarla
+/* ============ BUSCADOR EN EL DOCUMENTO ============
+   Al costado del ajustes, con el mismo tipo y tamaño de botón. Al tocarla
    se abre un panel gemelo del de ajustes: escribes una palabra y
    salen los resultados con su página (tocar uno salta a esa página
    y resalta la palabra sobre el documento), o escribes un número de
@@ -3069,7 +3527,7 @@ function goToSearchResult(k){
 })();
 /* En laptop también se sale con la tecla Esc */
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){ const panel=document.getElementById("readerSettingsPanel"); if(panel&&!panel.hidden){ closeReaderSettings(); return; } const searchPanel=document.getElementById("readerSearchPanel"); if(searchPanel&&!searchPanel.hidden){ closeReaderSearch(); return; } const _sb=document.getElementById("sidebar"); if(_sb&&_sb.classList.contains("fs-overlay-open")){ closeFsSidebarOverlay(); syncSidebarToggleUI(); return; } if(isFullscreenActive()) toggleFullscreen(); return; }
+  if(e.key==="Escape"){ if(document.querySelector(".tool-menu:not([hidden])")){ closeToolMenus(); return; } const panel=document.getElementById("readerSettingsPanel"); if(panel&&!panel.hidden){ closeReaderSettings(); return; } const searchPanel=document.getElementById("readerSearchPanel"); if(searchPanel&&!searchPanel.hidden){ closeReaderSearch(); return; } const _sb=document.getElementById("sidebar"); if(_sb&&_sb.classList.contains("fs-overlay-open")){ closeFsSidebarOverlay(); syncSidebarToggleUI(); return; } if(isFullscreenActive()) toggleFullscreen(); return; }
   if(!currentBook||!document.getElementById("view-reader").classList.contains("open")) return;
   if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||"")) return;
   if(e.key==="ArrowRight") turnPage(1);
@@ -3086,6 +3544,7 @@ document.addEventListener("keydown",function(e){
 function fitGridColumns(){
   const grid=document.getElementById("bookGrid");
   if(!grid) return;
+  if(libraryView==="list"){ grid.style.gridTemplateColumns=""; return; }
   const w=grid.clientWidth;
   if(!w) return;
   const vw=window.innerWidth||w, vh=window.innerHeight||0;
@@ -3289,7 +3748,7 @@ function fitSpreadText(paper){
 }
 function renderPage(){
   if(!currentBook) return;
-  /* Solo si en ⚙️ elegiste «Hoja A4» y es un PDF subido se dibuja la
+  /* Solo si en ajustes elegiste «Hoja A4» y es un PDF subido se dibuja la
      página original (renderSheetMode). Por defecto, también los PDF
      se leen en texto extraído, justificado y con tu tamaño de letra. */
   if(isSheetBook()){ renderSheetMode(); return; }
@@ -3347,9 +3806,9 @@ function renderPage(){
   if(!continuous) applySearchHit();
   updatePagerUI();
 }
-/* ============ HOJAS A4 (OPCIÓN EN ⚙️): LA PÁGINA REAL DEL PDF ============
+/* ============ HOJAS A4 (OPCIÓN EN AJUSTES): LA PÁGINA REAL DEL PDF ============
    La vista por defecto es el texto extraído; esta hoja solo se usa si
-   en ⚙️ eliges «Hoja A4». Para un PDF subido, cada página se dibuja
+   en ajustes eliges «Hoja A4». Para un PDF subido, cada página se dibuja
    con PDF.js en un lienzo
    dentro de una hoja blanca con la proporción real de la página (A4 o
    la que traiga el PDF): se ve su tipografía, sus márgenes, sus
@@ -3367,13 +3826,13 @@ let sheetZoom=1;
    sus bytes originales. ePub, Word y los libros de ejemplo no tienen
    página original que dibujar: siempre se leen en texto. */
 function hasSheetOriginal(){ return !!(currentBook && currentBook.format==="PDF" && currentBook.pdfDoc && currentBook.pdfPageSizes); }
-/* ¿Se está viendo como hoja A4 AHORA? Solo si en ⚙️ elegiste «Hoja A4».
+/* ¿Se está viendo como hoja A4 AHORA? Solo si en ajustes elegiste «Hoja A4».
    Por defecto (y para quien nunca tocó ese ajuste) la vista es el texto
    extraído, justificado y con tu tamaño de letra, que se adapta a la
    pantalla completa sin pelear con la proporción de la hoja. Todo lo
    que depende de la vista —pintar, A−/A+ como letra o como zoom,
    ancla de los subrayados— pregunta aquí, así que cambiar la vista en
-   ⚙️ cambia todo a la vez y los subrayados se siguen viendo en ambas
+   ajustes cambia todo a la vez y los subrayados se siguen viendo en ambas
    (si el ancla es de la otra vista, se buscan por su texto). */
 function isSheetBook(){ return readerSettings.view==="sheet" && hasSheetOriginal(); }
 function sheetPageText(pi){
@@ -3672,7 +4131,7 @@ function updatePagerUI(){
     if(pages.length>1){ label="Páginas "+(pages[0]+1)+"–"+(pages[pages.length-1]+1)+" de "+currentBook.pages.length; upto=pages[pages.length-1]+1; }
   }
   ind.textContent=label||("Página "+(currentPage+1)+" de "+currentBook.pages.length);
-  if(currentBook) currentBook.progress=Math.max(currentBook.progress, Math.round((upto/currentBook.pages.length)*100));
+  if(currentBook){ currentBook.progress=Math.max(currentBook.progress, Math.round((upto/currentBook.pages.length)*100)); if(currentBook.progress>=100) currentBook.finished=true; }
 }
 function turnPage(d){
   if(!currentBook) return;
@@ -3682,7 +4141,7 @@ function turnPage(d){
   const step=spread?spreadCount():1;
   const base=spread?spreadStart(currentPage):currentPage;
   const n=base+d*step;
-  if(n<0||n>=currentBook.pages.length) return toast(n<0?"Ya estás en la primera página":"Fin del libro 🎉");
+  if(n<0||n>=currentBook.pages.length) return toast(n<0?"Ya estás en la primera página":"Fin del libro");
   const _bar=document.getElementById("selbar"); if(_bar) _bar.style.display="none";
   hideHlbar(); if(window.getSelection) window.getSelection().removeAllRanges();
   /* Pasar página a mano apaga el resaltado de la búsqueda */
@@ -3924,16 +4383,25 @@ function applyHighlight(color){
   if(!refreshHighlightPage(hlPage-1)) renderPage();
   updateCounts(); toast("Subrayado guardado · Página "+hlPage);
 }
-function updateCounts(){ document.getElementById("countHl").textContent=highlights.length; document.getElementById("stHl").textContent=highlights.length; }
+function updateCounts(){
+  const act=activeBooks(), hl=visibleHighlights();
+  const set=function(id,v){ const el=document.getElementById(id); if(el) el.textContent=v; };
+  set("countBooks",act.length);
+  set("stBooks",act.length);
+  set("countTrash",trashedBooks().length);
+  set("countHl",hl.length);
+  set("stHl",hl.length);
+  set("stProg",act.length?Math.round(act.reduce(function(a,b){return a+(b.progress||0);},0)/act.length)+"%":"—");
+}
 
 /* ============ VISTA SUBRAYADOS ============ */
 function filterHl(f,el){ hlFilter=f; el.parentElement.querySelectorAll(".chip").forEach(c=>c.classList.remove("active")); el.classList.add("active"); renderHighlights(); }
 function renderHighlights(){
-  const list=highlights.filter(h=>hlFilter==="ALL"||h.color===hlFilter);
+  const list=visibleHighlights().filter(h=>hlFilter==="ALL"||h.color===hlFilter);
   document.getElementById("hlList").innerHTML=list.length?list.map(h=>`
     <div class="hl-card">
       <blockquote style="border-left-color:${h.color==='y'?'#FFD93D':h.color==='g'?'#3ECF6E':h.color==='b'?'#0051FF':'#FF7AA8'}">“${esc(h.text)}”</blockquote>
-      <div class="hl-meta"><span class="pill">📖 ${esc(h.bookTitle)}</span><span class="pill">Página ${h.page}</span><span>${esc(h.date)}</span>
+      <div class="hl-meta"><span class="pill">${esc(h.bookTitle)}</span><span class="pill">Página ${h.page}</span><span>${esc(h.date)}</span>
       <button class="btn" style="margin-left:auto" onclick="openBook(${h.bookId},${h.page-1},${h.id})">Ir a la página ${h.page} →</button>
       <button class="btn" onclick="deleteHl(${h.id})">Eliminar</button></div>
     </div>`).join(""):`<div class="empty">Todavía no hay subrayados con este color.<br>Abre un libro, selecciona un fragmento y pulsa «Subrayar».</div>`;
@@ -3947,8 +4415,9 @@ function download(name, content, type){
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 function exportHighlights(){
-  if(!highlights.length) return toast("Aún no tienes subrayados para exportar");
-  const txt="MILLIO LIBRARY — Textos subrayados · Millio Creations (MiCs)\n"+"=".repeat(52)+"\n\n"+highlights.map(h=>`• "${h.text}"\n  — ${h.bookTitle}, página ${h.page} (${h.date})\n`).join("\n");
+  const mine=visibleHighlights();
+  if(!mine.length) return toast("Aún no tienes subrayados para exportar");
+  const txt="MILLIO LIBRARY — Textos subrayados · Millio Creations (MiCs)\n"+"=".repeat(52)+"\n\n"+mine.map(h=>`• "${h.text}"\n  — ${h.bookTitle}, página ${h.page} (${h.date})\n`).join("\n");
   download("millio-subrayados.txt",txt); toast("Lista de subrayados descargada");
 }
 /* ============ GUARDAR EN EL MISMO FORMATO QUE EL ORIGINAL ============
@@ -4476,7 +4945,7 @@ async function parseDocumentBuffer(originalBuffer, fileName){
     if(ext==="pdf"&&window.pdfjsLib&&originalBuffer){
       const pdf=await pdfjsLib.getDocument({data:originalBuffer.slice(0)}).promise; pages=[]; pdfItems=[]; pdfPageSizes=[];
       /* Se conserva el documento PDF.js y el tamaño real de cada página:
-         el lector los usa solo si en ⚙️ eliges «Hoja A4», para dibujar
+         el lector los usa solo si en ajustes eliges «Hoja A4», para dibujar
          cada página con su maquetación original (renderSheetMode);
          por defecto se lee el texto extraído de abajo. */
       pdfDocObj=pdf;
@@ -4540,8 +5009,8 @@ async function handleFile(file){
   const parsed=await parseDocumentBuffer(originalBuffer,file.name);
   let pages=parsed.pages;
   if(!pages||!pages.length) pages=[["Archivo cargado: "+file.name+" ("+Math.round(file.size/1024)+" KB).","No se pudo extraer texto de este archivo en el navegador (puede ser un PDF escaneado como imagen o un formato protegido). El libro queda guardado en tu biblioteca de esta sesión para organizarlo por categorías."]];
-  const nb={id:Date.now(),title:file.name.replace(/\.(pdf|epub|docx|doc)$/i,""),author:"Archivo subido por ti",cat:categories[0].name,sub:categories[0].subs[0]||"",format:parsed.format,progress:0,color:"#0051FF",cover:parsed.coverImage||null,fav:false,pages,originalBuffer:originalBuffer||null,originalName:file.name,pdfItems:parsed.pdfItems||null,pdfDoc:parsed.pdfDocObj||null,pdfPageSizes:parsed.pdfPageSizes||null,driveDoc:null,driveOriginal:null};
-  books.unshift(nb); activeCat="ALL"; activeSub=null; activeFormat="ALL"; renderCategories(); renderBooks(); toast(parsed.pdfRepaired?"Libro añadido · Este PDF traía los acentos mal codificados y se han corregido al leerlo":"Libro añadido a tu biblioteca"); openBook(nb.id,0);
+  const nb={id:Date.now(),title:file.name.replace(/\.(pdf|epub|docx|doc)$/i,""),author:"Archivo subido por ti",cat:categories[0].name,sub:categories[0].subs[0]||"",format:parsed.format,progress:0,color:"#0051FF",cover:parsed.coverImage||null,fav:false,pages,originalBuffer:originalBuffer||null,originalName:file.name,pdfItems:parsed.pdfItems||null,pdfDoc:parsed.pdfDocObj||null,pdfPageSizes:parsed.pdfPageSizes||null,driveDoc:null,driveOriginal:null,trashedAt:null,trashChangedAt:0,addedAt:Date.now(),lastReadAt:null,readLater:false,finished:false};
+  books.unshift(nb); activeCat="ALL"; activeSub=null; activeFormat="ALL"; activeState="ALL"; renderCategories(); renderBooks(); toast(parsed.pdfRepaired?"Libro añadido · Este PDF traía los acentos mal codificados y se han corregido al leerlo":"Libro añadido a tu biblioteca"); openBook(nb.id,0);
   /* Con sesión iniciada, el documento completo se sube a Drive enseguida. */
   if(googleToken) syncAll(true);
 }
@@ -4573,7 +5042,7 @@ let toastTimer; function toast(msg){ const t=document.getElementById("toast"); t
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{ if(e.target===m) m.classList.remove("open"); }));
 
 /* INIT */
-applyTheme(); applyReaderSettings(); renderCategories(); renderBooks(); renderHighlights();
+applyTheme(); applyReaderSettings(); renderCategories(); renderBooks(); renderHighlights(); renderTrash(); updateCounts();
 </script>
 </body>
 </html>
