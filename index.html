@@ -675,7 +675,8 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
   .reader.expanded.fs-mode-vertical.fs-joined .paper:not(.sheet-mode)>[data-page-section]{padding-left:24px;padding-right:24px}
 }
 /* ============ SALUDO EN UNA SOLA LÍNEA ============
-   «Hola, Emilio. Tu biblioteca Millio está lista.» va en UNA línea
+   El saludo («¡Hola! Tu biblioteca Millio está lista.», o con tu
+   nombre de Google si iniciaste sesión) va en UNA línea
    siempre que la pantalla lo permite: el tamaño de letra es fluido y
    se calcula sobre el ancho REAL disponible (unidades de contenedor,
    que ya descuentan la barra lateral), así se encoge lo justo en
@@ -694,13 +695,88 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
    usa todo el ancho disponible y su letra es fluida según el ancho
    real del bloque (cqw, ya sin la barra lateral), encogiéndose lo
    justo para caber junto al botón «Ver código editable» sin chocar
+   (con 1px más que antes, que quedaba diminuta)
    con él; si la ventana se estrecha, el botón baja a la derecha y el
    texto conserva su línea. Solo en pantallas estrechas (móvil y
    tablet vertical) se reparte en varias líneas como siempre. */
 .hero-home>div{min-width:0}
 .hero-home .btn{margin-left:auto;flex-shrink:0}
+.hero-home{gap:10px}
 @container (min-width:860px){
-  .hero-home p{max-width:none;white-space:nowrap;font-size:clamp(11.5px,1.12cqw,13.5px)}
+  /* Con el +1px, el botón «Ver código editable» bajaría a otra fila:
+     se recorta un poco el hueco y el espaciado entre letras para que
+     descripción y botón sigan en la misma fila en PC, sin desbordar. */
+  .hero-home .btn{padding-left:12px;padding-right:12px}
+  .hero-home p{max-width:none;white-space:nowrap;letter-spacing:-0.01em;font-size:clamp(12.5px,calc(1.12cqw + 1px),14.5px)}
+}
+/* ============ VERTICAL DE VERDAD + PÁGINAS JUNTAS DE VERDAD ============
+   El fallo que notó Emilio: cambiar a «Desplazamiento vertical» o a
+   «Páginas juntas» apenas se notaba. Causa: en modo texto la página y
+   el hueco entre páginas tenían casi el mismo color (blanco sobre
+   blanco en claro, dos grises casi iguales en oscuro), así que el
+   hueco de 18px era invisible y «con márgenes» y «juntas» se veían
+   igual: texto continuo sobre el mismo fondo. Ahora:
+   · VERTICAL tiene su propio contenedor de desplazamiento bajo la
+     barra (como libro y horizontal tienen el suyo): la barra queda
+     fija arriba y el documento se desplaza hacia abajo en continuo,
+     página tras página, con su barra de desplazamiento visible en PC.
+   · CON MÁRGENES: cada página es una hoja separada —fondo propio,
+     borde, esquinas redondeadas y sombra— sobre un fondo de contraste,
+     con una banda clara de 36px entre página y página y su marcador
+     «Página N de M». En hoja A4, la misma banda gris entre hojas.
+   · PÁGINAS JUNTAS: sin banda, sin borde, sin sombra y sin marcador:
+     las páginas se pegan una con otra y el texto (o las hojas A4)
+     fluye continuo, sin ningún separador visible.
+   Vale en los tres modos: en libro, «con márgenes» deja aire y marco
+   alrededor de la única página y «juntas» la pega a los bordes; en
+   horizontal, la banda va entre columna y columna. */
+.reader.expanded.fs-gap{--fs-gap:36px;background:color-mix(in srgb,var(--text) 10%,var(--bg))}
+.reader.expanded.fs-joined{--fs-gap:0px}
+.reader.expanded.fs-joined:not(.sheet-mode){background:var(--reader-bg)}
+.reader.sheet-mode.expanded{background:#3F4145}
+/* Vertical: barra fija y documento que se desplaza hacia abajo */
+.reader.expanded.fs-mode-vertical{display:flex;flex-direction:column;overflow:hidden}
+.reader.expanded.fs-mode-vertical .reader-bar{flex-shrink:0}
+.reader.expanded.fs-mode-vertical .reader-wrap{flex:1;min-height:0;overflow-y:auto;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.reader.expanded.fs-mode-vertical .reader-wrap::-webkit-scrollbar{width:10px}
+.reader.expanded.fs-mode-vertical .reader-wrap::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+.reader.expanded.fs-mode-vertical .reader-wrap::-webkit-scrollbar-track{background:transparent}
+/* Con márgenes (vertical): banda visible entre página y página */
+.reader.expanded.fs-mode-vertical.fs-gap .paper>[data-page-section]{margin-bottom:var(--fs-gap)}
+.reader.expanded.fs-mode-vertical.fs-gap .paper>[data-page-section]:last-child{margin-bottom:14px}
+.reader.expanded.fs-mode-vertical.fs-gap .paper:not(.sheet-mode){background:transparent;padding:22px 18px 6px}
+.reader.expanded.fs-mode-vertical.fs-gap .paper:not(.sheet-mode)>[data-page-section]{background:var(--reader-bg);border:1px solid var(--border);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px clamp(24px,5vw,56px) 12px}
+.reader.expanded.fs-gap .fs-page-mark{margin:14px 0 16px}
+.reader.sheet-mode.expanded.fs-gap .fs-page-mark{color:#D9DBDF}
+.reader.sheet-mode.expanded.fs-gap .fs-page-mark::before,.reader.sheet-mode.expanded.fs-gap .fs-page-mark::after{background:rgba(255,255,255,.35)}
+.reader.expanded.fs-mode-vertical.fs-gap .paper.sheet-mode{padding:22px 18px 6px}
+/* Páginas juntas (vertical): pegadas, sin hueco ni separador */
+.reader.expanded.fs-mode-vertical.fs-joined .paper:not(.sheet-mode){background:var(--reader-bg);padding:14px 0}
+.reader.expanded.fs-mode-vertical.fs-joined .paper:not(.sheet-mode)>[data-page-section]{background:transparent;border:0;border-radius:0;box-shadow:none;margin-bottom:0;padding:0 clamp(28px,6vw,72px)}
+.reader.expanded.fs-mode-vertical.fs-joined .paper.sheet-mode{padding:0}
+.reader.expanded.fs-mode-vertical.fs-joined .paper.sheet-mode>[data-page-section]{margin-bottom:0}
+/* Horizontal: la banda va entre columna y columna; juntas, pegadas */
+.reader.expanded.fs-mode-horizontal.fs-gap .paper:not(.sheet-mode){background:transparent}
+.reader.expanded.fs-mode-horizontal.fs-gap .paper:not(.sheet-mode)>[data-page-section]{background:var(--reader-bg);border:1px solid var(--border);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);height:calc(100% - 36px);padding-top:6px;padding-bottom:14px}
+.reader.expanded.fs-mode-horizontal.fs-gap .paper:not(.sheet-mode) .fs-page-mark{display:flex}
+.reader.expanded.fs-mode-horizontal.fs-joined .paper:not(.sheet-mode){background:var(--reader-bg)}
+.reader.expanded.fs-mode-horizontal.fs-joined .paper:not(.sheet-mode)>[data-page-section]{background:transparent;border:0;border-radius:0;box-shadow:none;height:100%}
+/* Libro: con márgenes, aire y marco alrededor; juntas, a los bordes */
+.reader.expanded.fs-mode-book.fs-gap .paper:not(.sheet-mode){background:transparent;padding:24px 18px}
+.reader.expanded.fs-mode-book.fs-gap .paper:not(.sheet-mode)>[data-page-section]{background:var(--reader-bg);border:1px solid var(--border);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:22px clamp(24px,5vw,56px) 8px}
+.reader.expanded.fs-mode-book.fs-joined .paper:not(.sheet-mode){background:var(--reader-bg);padding:18px 0}
+.reader.expanded.fs-mode-book.fs-joined .paper:not(.sheet-mode)>[data-page-section]{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0 clamp(28px,6vw,72px)}
+.reader.expanded.fs-mode-book.fs-gap .paper.sheet-mode{padding:22px 18px}
+@media(max-width:860px){
+  .reader.expanded.fs-gap{--fs-gap:24px}
+  .reader.expanded.fs-mode-vertical.fs-gap .paper:not(.sheet-mode){padding:16px 10px 4px}
+  .reader.expanded.fs-mode-vertical.fs-gap .paper:not(.sheet-mode)>[data-page-section]{padding-left:22px;padding-right:22px}
+  .reader.expanded.fs-mode-vertical.fs-joined .paper:not(.sheet-mode)>[data-page-section]{padding-left:24px;padding-right:24px}
+  .reader.expanded.fs-mode-vertical.fs-gap .paper.sheet-mode{padding:16px 10px 4px}
+  .reader.expanded.fs-mode-book.fs-gap .paper:not(.sheet-mode){padding:16px 10px}
+  .reader.expanded.fs-mode-book.fs-gap .paper:not(.sheet-mode)>[data-page-section]{padding-left:22px;padding-right:22px}
+  .reader.expanded.fs-mode-book.fs-joined .paper:not(.sheet-mode)>[data-page-section]{padding-left:24px;padding-right:24px}
+  .reader.expanded.fs-mode-horizontal.fs-gap .paper:not(.sheet-mode)>[data-page-section]{height:calc(100% - 24px)}
 }
 </style>
 </head>
@@ -821,7 +897,7 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
       <div class="content">
         <div class="hero hero-home">
           <div>
-            <h2>Hola, Emilio. Tu biblioteca <em>Millio</em> está lista.</h2>
+            <h2 id="heroGreeting">¡Hola! Tu biblioteca <em>Millio</em> está lista.</h2>
             <p>Organiza tus libros en carpetas, léelos aquí mismo y subraya lo importante. Cada subrayado guarda su página para que puedas volver a él en un clic.</p>
           </div>
           <button class="btn" onclick="openCodeModal()">&lt;/&gt; Ver código editable</button>
@@ -911,7 +987,7 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
             <button type="button" data-fs-gap="gap" aria-pressed="true">Con márgenes</button>
             <button type="button" data-fs-gap="joined" aria-pressed="false">Páginas juntas</button>
           </div>
-          <p class="reader-settings-note">El texto es la vista por defecto: se adapta a tu pantalla y a tu tamaño de letra. La hoja A4 muestra la página original y solo está disponible en PDF subidos. En pantalla completa, toca el tercio izquierdo o derecho para pasar página, en cualquier modo.</p>
+          <p class="reader-settings-note">El texto es la vista por defecto: se adapta a tu pantalla y a tu tamaño de letra. La hoja A4 muestra la página original y solo está disponible en PDF subidos. En pantalla completa, toca el tercio izquierdo o derecho para pasar página, en cualquier modo. El desplazamiento vertical baja en continuo por las páginas; «Con márgenes» separa cada página con una banda visible y «Páginas juntas» las pega sin hueco ni separador.</p>
         </div>
       </div>
       <div class="reader-wrap">
@@ -1006,7 +1082,7 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
     <li><strong>Lector PDF / ePub / Word:</strong> se usa PDF.js, Mammoth.js y JSZip desde CDN, en la función <code>handleFile()</code>. Si un PDF trae la fuente incrustada sin el mapa de caracteres correcto (se lee «ProgramaciÛn», «Õndice», «INTRODUCCI"N»), la función <code>repairPdfItemStrs()</code> corrige esos acentos al extraer el texto, y <code>groupPdfPageParas()</code> agrupa los fragmentos por líneas y párrafos para que el índice no salga fundido en un solo bloque. Si la fuente dibuja cada vocal acentuada como fragmento aparte, <code>pdfSepAfter()</code> decide por la geometría si dos fragmentos van pegados o con espacio, para que no salga «TE Ó RICO» en vez de «TEÓRICO». <strong>Vista texto / hoja A4:</strong> por defecto todo se lee en texto extraído, justificado y con tu tamaño de letra —también los PDF subidos—, porque se adapta a la pantalla completa. En ⚙️, <code>readerSettings.view</code> permite elegir «Hoja A4» para ver la página real de un PDF subido: <code>renderSheetMode()</code> dibuja cada página con PDF.js en una hoja blanca con su proporción y maquetación originales, y <code>buildSheetTextLayer()</code> coloca encima una capa de texto invisible y seleccionable para subrayar sobre la propia página (el ancla de esos subrayados la captura <code>captureSheetAnchor()</code>); en esa vista, A− / A+ son el zoom de la hoja, y en texto cambian la letra. En la hoja los colores de subrayado van translúcidos (reglas <code>.sheet-text mark.*</code>): la capa va sobre el lienzo y un fondo opaco taparía la letra impresa. Los ePub, los Word y los libros de ejemplo sin archivo original siempre se leen en texto, y los subrayados se ven en ambas vistas.</li>
     <li><strong>Viñetas y responsive:</strong> la rejilla <code>.grid</code> usa viñetas compactas con media queries por ancho y <code>orientation</code> más la función <code>fitGridColumns()</code>, que mide el ancho real de la rejilla al cargar, al redimensionar y al girar, y fija las columnas: 3 en vertical en teléfono, 5 en horizontal en teléfono (se reconoce por el alto ≤500px al girar), 4 en vertical y 6 en horizontal en tablet, fluida en laptop.</li>
     <li><strong>Barra lateral:</strong> busca <code>toggleSidebarVisibility()</code> y la clase <code>.sidebar-collapsed</code> — el icono de panel (rectángulo con franja izquierda, tipo ChatGPT web) está en la barra superior, dentro de la propia barra y en el lector; en escritorio oculta la barra y ensancha el contenido, en móvil abre/cierra el panel superpuesto. Además, un listener de clic en <code>document</code> EN FASE DE CAPTURA la cierra cuando el clic cae fuera de la barra y no es el propio botón: en captura decide con el DOM intacto, antes de que cualquier onclick repinte el interior y desconecte el botón pulsado (en burbuja, ese clic interno podía leerse como «fuera» en algunos navegadores y el pliegue fallaba). <strong>En pantalla completa</strong> la barra sale como cajón superpuesto sobre el lector (<code>.fs-overlay-open</code> con velo <code>body.fs-sidebar-open::after</code>, por encima de la capa <code>.expanded</code>): antes el botón alternaba el estado debajo de esa capa y no se veía nada. El botón de panel la abre sin salir de pantalla completa; el mismo botón dentro de la barra, un toque en el velo o Esc la cierran y vuelves a leer, sin pasar página por tercios; y navegar desde ahí (Biblioteca, subrayados, una categoría o un formato) sale de pantalla completa y del lector para mostrar el destino. <strong>Categorías plegables:</strong> el conjunto <code>collapsedCats</code> y la función <code>toggleCatCollapse()</code> — cada flecha ▾ lleva <code>data-cat-toggle</code> con el índice de su categoría y un listener delegado en <code>#catTree</code> la pliega o despliega sin cambiar la selección y sin depender del nombre entrecomillado. <strong>Favoritos:</strong> la estrella de cada portada (esquina superior izquierda, opuesta a la papelera) llama a <code>toggleFavorite()</code> y alterna el campo <code>fav</code> del libro; la etiqueta de formato va en la esquina inferior derecha para no chocar con ninguno de los dos botones.</li>
-    <li><strong>Pantalla completa:</strong> busca <code>toggleFullscreen()</code>, <code>readerSettings</code> y los estilos <code>.reader.expanded</code> — es una capa propia que cubre toda la pantalla, sin la Fullscreen API del navegador (que en el visor de la app y en Safari móvil podía congelar la vista). El botón ⚙️ de arriba a la derecha del lector elige la vista —texto por defecto u hoja A4 en PDF subidos—, el modo de pantalla completa —libro página a página, desplazamiento vertical u horizontal— y si las páginas van con márgenes o juntas; la elección se recuerda en el dispositivo (<code>millioReaderSettings</code>). Sin flechas sobre el documento: un toque corto en el tercio izquierdo o derecho de la pantalla pasa página en cualquier modo, sin interferir con seleccionar texto ni con tocar un subrayado (el gesto se detecta con <code>pointerdown</code>/<code>pointerup</code> sobre todo el lector, no solo con el clic dentro de la hoja). En modo libro y horizontal la hoja A4 se ajusta entera al alto de la pantalla (<code>sheetFitWidth()</code>) y el paginador es una pastilla con el número de página. En PDF solo se dibujan la hoja visible y las vecinas (<code>queueSheetPage()</code> con IntersectionObserver; las lejanas liberan su lienzo), en texto las páginas fuera de pantalla no se maquetan (<code>content-visibility</code>), y subrayar repinta solo su página (<code>refreshHighlightPage()</code>), nunca el libro entero.</li>
+    <li><strong>Pantalla completa:</strong> busca <code>toggleFullscreen()</code>, <code>readerSettings</code> y los estilos <code>.reader.expanded</code> — es una capa propia que cubre toda la pantalla, sin la Fullscreen API del navegador (que en el visor de la app y en Safari móvil podía congelar la vista). El botón ⚙️ de arriba a la derecha del lector elige la vista —texto por defecto u hoja A4 en PDF subidos—, el modo de pantalla completa —libro página a página, desplazamiento vertical u horizontal— y si las páginas van con márgenes —cada página separada por una banda visible sobre fondo de contraste, con su marcador— o juntas —pegadas, sin hueco, borde ni separador—; el vertical desplaza en continuo hacia abajo en su propio contenedor bajo la barra fija, y cambiar márgenes/juntas es solo CSS, sin repintar ni saltar de sitio (salvo la hoja A4 en libro/horizontal, que reajusta su tamaño). La elección se recuerda en el dispositivo (<code>millioReaderSettings</code>). Sin flechas sobre el documento: un toque corto en el tercio izquierdo o derecho de la pantalla pasa página en cualquier modo, sin interferir con seleccionar texto ni con tocar un subrayado (el gesto se detecta con <code>pointerdown</code>/<code>pointerup</code> sobre todo el lector, no solo con el clic dentro de la hoja). En modo libro y horizontal la hoja A4 se ajusta entera al alto de la pantalla (<code>sheetFitWidth()</code>) y el paginador es una pastilla con el número de página. En PDF solo se dibujan la hoja visible y las vecinas (<code>queueSheetPage()</code> con IntersectionObserver; las lejanas liberan su lienzo), en texto las páginas fuera de pantalla no se maquetan (<code>content-visibility</code>), y subrayar repinta solo su página (<code>refreshHighlightPage()</code>), nunca el libro entero.</li>
     <li><strong>Buscador en el documento:</strong> la lupa 🔍 al costado del ⚙️ (<code>toggleReaderSearch()</code>) abre un panel gemelo del de ajustes: <code>runReaderSearch()</code> busca la palabra sobre el texto extraído sin distinguir mayúsculas ni acentos y lista los resultados con su página; tocar uno (<code>goToSearchResult()</code>) salta a esa página y resalta la palabra con <code>applySearchHit()</code> —también sobre la hoja A4, en su capa de texto—, y si escribes solo un número, <code>goToReaderPage()</code> va directo a esa página. Vale en lector normal y en pantalla completa, sin interferir con subrayar ni con pasar página por tercios.</li>
     <li><strong>Cuenta de Google y Drive:</strong> busca <code>loginWithGoogle()</code> y <code>syncDocumentsToDrive()</code> — con sesión iniciada, cada documento que subes se guarda completo y ya modificado con tus subrayados (<code>buildModifiedDocument()</code>, el mismo archivo de «Descargar copia») en la carpeta VISIBLE «Millio Library» de tu Drive (permiso <code>drive.file</code>, solo archivos de la app; <code>ensureDriveFolder()</code>), para que puedas verlo y abrirlo allí; la copia del original y un JSON (<code>syncSnapshot()</code>) con categorías, subrayados, favoritos y avance van en la carpeta privada invisible (<code>drive.appdata</code>). La cuenta se recuerda en este navegador (<code>rememberedAccount()</code>) y la sesión se reconecta sola al volver; el botón «atrás» deshace niveles (pantalla completa → lector → biblioteca) gracias al historial (<code>navPush()</code>). Al iniciar sesión, la biblioteca local y la de Drive se <strong>fusionan sin perder documentos</strong> (<code>applySnapshot()</code> es una unión; no se guarda nada hasta terminar de leer Drive, <code>driveReady</code>), y si un documento completo está en Drive sin ficha en la biblioteca —en la carpeta visible o en la privada—, <code>rescueOrphanDocuments()</code> lo recupera y vuelve a aparecer.</li>
   </ul>
@@ -1129,6 +1205,19 @@ let docSyncBusy=false, syncAllBusy=false;
 let driveReady=false, driveLoading=false, driveLoadRetryAt=0, loadedDriveEmail="";
 let driveFolderIds=[], driveFolderChecked=false, extraSyncFileIds=[];
 const docSigSeen={}; /* última firma vista de cada libro y cuándo cambió: se espera unos segundos antes de resubir su documento, por si sigues subrayando */
+/* Saludo de bienvenida según la sesión: sin sesión no se nombra a
+   nadie («¡Hola! Tu biblioteca Millio está lista.»); con sesión de
+   Google saluda con el nombre de la cuenta (solo el nombre de pila,
+   para que siga cabiendo en una línea). */
+function updateHeroGreeting(){
+  const h=document.getElementById("heroGreeting"); if(!h) return;
+  let name="";
+  if(googleUser){
+    name=(googleUser.given_name||"").trim();
+    if(!name&&googleUser.name&&googleUser.name!=="Mi cuenta de Google") name=googleUser.name.trim().split(/\s+/)[0];
+  }
+  h.innerHTML=(name?"Hola, "+esc(name)+".":"¡Hola!")+" Tu biblioteca <em>Millio</em> está lista.";
+}
 function toggleGuest(forceOpen){
   const card=document.getElementById("guestCard");
   const willOpen = typeof forceOpen==="boolean" ? forceOpen : !card.classList.contains("open");
@@ -1306,6 +1395,7 @@ async function onGoogleToken(resp){
   document.getElementById("guestLogoutBtn").style.display="block";
   if(googleUser.picture) document.getElementById("guestAvatar").innerHTML='<img src="'+googleUser.picture+'" alt="">';
   rememberGoogleAccount();
+  updateHeroGreeting();
   toggleGuest(true);
   if(driveReady&&googleUser.email&&loadedDriveEmail===googleUser.email){
     /* Ya estaba cargada la biblioteca de esta misma cuenta (solo se ha
@@ -1319,7 +1409,7 @@ async function onGoogleToken(resp){
 function logoutGoogle(){
   if(googleToken&&window.google&&google.accounts&&google.accounts.oauth2) google.accounts.oauth2.revoke(googleToken,function(){});
   forgetGoogleAccount();
-  googleToken=null; googleUser=null; driveFileId=null; driveFolderId=null; lastSyncedHash="";
+  googleToken=null; googleUser=null; updateHeroGreeting(); driveFileId=null; driveFolderId=null; lastSyncedHash="";
   driveReady=false; driveFolderIds=[]; driveFolderChecked=false; extraSyncFileIds=[]; loadedDriveEmail="";
   const card=document.getElementById("guestCard"); card.classList.remove("logged");
   document.getElementById("guestTitle").textContent="Modo invitado";
@@ -2458,7 +2548,8 @@ function scrollToPageSection(pi,smooth){
   if(smooth) _spyLockUntil=Date.now()+750;
   const reader=document.getElementById("view-reader"); if(!reader) return;
   const sec=reader.querySelector('[data-page-section="'+pi+'"]');
-  if(!sec){ reader.scrollTop=0; return; }
+  const wrap=reader.querySelector(".reader-wrap");
+  if(!sec){ if(wrap) wrap.scrollTop=0; reader.scrollTop=0; return; }
   if(isFullscreenActive()&&readerSettings.mode==="horizontal"){
     const paper=document.getElementById("paper");
     const delta=(sec.getBoundingClientRect().left+sec.offsetWidth/2)-(paper.getBoundingClientRect().left+paper.clientWidth/2);
@@ -2466,8 +2557,11 @@ function scrollToPageSection(pi,smooth){
     return;
   }
   if(isFullscreenActive()&&readerSettings.mode==="book") return;
-  const delta=sec.getBoundingClientRect().top-reader.getBoundingClientRect().top;
-  reader.scrollTo({top:Math.max(0,reader.scrollTop+delta-54),behavior:smooth?"smooth":"auto"});
+  /* Vertical: quien se desplaza es .reader-wrap, bajo la barra fija.
+     Se deja un pequeño aire (14px) sobre la página destino. */
+  const scroller=wrap||reader;
+  const delta=sec.getBoundingClientRect().top-scroller.getBoundingClientRect().top;
+  scroller.scrollTo({top:Math.max(0,scroller.scrollTop+delta-14),behavior:smooth?"smooth":"auto"});
 }
 /* ============ AJUSTES ⚙️ Y TOQUE LATERAL PARA PASAR PÁGINA ============
    Sin flechas sobre el documento: un toque corto en el tercio
@@ -2792,8 +2886,8 @@ function goToSearchResult(k){
       e.stopPropagation();
       readerSettings.mode=b.getAttribute("data-fs-mode");
       saveReaderSettings(); applyReaderSettings();
-      if(currentBook&&isFullscreenActive()){ renderPage(); scrollToPageSection(currentPage,false); }
-      toast(readerSettings.mode==="book"?"Pantalla completa en modo libro":readerSettings.mode==="horizontal"?"Pantalla completa en horizontal":"Pantalla completa en vertical");
+      if(currentBook&&isFullscreenActive()){ renderPage(); scrollToPageSection(currentPage,false); closeReaderSettings(); }
+      toast((readerSettings.mode==="book"?"Pantalla completa en modo libro":readerSettings.mode==="horizontal"?"Pantalla completa en horizontal · Desliza de lado":"Pantalla completa en vertical · Desplázate hacia abajo")+(isFullscreenActive()?"":" · Se verá al entrar en pantalla completa"));
     });
   });
   document.querySelectorAll("[data-fs-gap]").forEach(function(b){
@@ -2801,8 +2895,12 @@ function goToSearchResult(k){
       e.stopPropagation();
       readerSettings.gap=b.getAttribute("data-fs-gap")==="gap";
       saveReaderSettings(); applyReaderSettings();
-      if(currentBook&&isFullscreenActive()){ renderPage(); scrollToPageSection(currentPage,false); }
-      toast(readerSettings.gap?"Páginas con márgenes":"Páginas juntas, sin separación");
+      /* Sin repintar: la separación es solo CSS, así el cambio se ve
+         al instante justo donde estás leyendo, sin saltar de página.
+         Solo la hoja A4 en libro/horizontal se repinta, porque su
+         tamaño se ajusta contando (o no) la separación. */
+      if(currentBook&&isFullscreenActive()&&isSheetBook()&&readerSettings.mode!=="vertical"){ renderPage(); scrollToPageSection(currentPage,false); }
+      toast((readerSettings.gap?"Páginas con márgenes · Banda visible entre página y página":"Páginas juntas · Pegadas, sin hueco ni separador")+(isFullscreenActive()?"":" · Se verá en pantalla completa"));
     });
   });
   document.addEventListener("click",function(e){
@@ -2814,13 +2912,41 @@ function goToSearchResult(k){
   });
   const readerEl=document.getElementById("view-reader");
   if(!readerEl) return;
-  let tap=null;
+  let tap=null, lastTapDown=null, lastPointerUpAt=0;
   function _selLen(){
     const sel=window.getSelection();
     return (sel&&!sel.isCollapsed)?sel.toString().trim().length:0;
   }
   function _isControl(t){
     return !!(t&&t.closest&&t.closest('.reader-bar,button,a,input,select,textarea,#readerSettingsPanel,#readerSearchPanel,#selbar,#hlbar,mark[data-hl]'));
+  }
+  /* ¿En qué tercio cayó el toque? En hoja A4 modo libro, los tercios
+     se miden sobre LA HOJA, no solo sobre la pantalla: la hoja va
+     centrada y en PC/tablet su borde derecho puede quedar dentro del
+     tercio central de la pantalla, así que tocar el lado derecho de
+     la página no pasaba de página. Tocar fuera de la hoja, a un lado,
+     sigue contando como ese lado. En los demás modos, tercios de
+     pantalla como siempre. El tercio central nunca pasa página: ahí
+     se selecciona y se subraya tranquilo. */
+  function _isSheetBookTap(){
+    return isFullscreenActive()&&readerSettings.mode==="book"&&typeof isSheetBook==="function"&&isSheetBook();
+  }
+  function _tapDirection(x){
+    if(_isSheetBookTap()){
+      const sheet=document.querySelector("#paper .sheet");
+      if(sheet){
+        const r=sheet.getBoundingClientRect();
+        if(r.width>0){
+          if(x<r.left+r.width/3) return -1;
+          if(x>r.left+r.width*2/3) return 1;
+          return 0;
+        }
+      }
+    }
+    const w=window.innerWidth||document.documentElement.clientWidth;
+    if(x<w/3) return -1;
+    if(x>w*2/3) return 1;
+    return 0;
   }
   readerEl.addEventListener("pointerdown",function(e){
     if(tap){ tap=null; return; } /* segundo dedo: es un gesto, no un toque */
@@ -2829,9 +2955,10 @@ function goToSearchResult(k){
     const paper=document.getElementById("paper");
     const sec=(e.target&&e.target.closest)?e.target.closest("[data-page-section]"):null;
     tap={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),hadSel:_selLen()>=2,
-      readerTop:readerEl.scrollTop,
+      readerTop:readerEl.scrollTop,wrapTop:(readerEl.querySelector(".reader-wrap")||{}).scrollTop||0,
       paperLeft:paper?paper.scrollLeft:0,paperTop:paper?paper.scrollTop:0,
       sec:sec,secTop:sec?sec.scrollTop:0,secLeft:sec?sec.scrollLeft:0};
+    lastTapDown=tap;
   },{passive:true});
   readerEl.addEventListener("pointermove",function(e){
     if(tap&&e.pointerId===tap.id&&(Math.abs(e.clientX-tap.x)>18||Math.abs(e.clientY-tap.y)>18)) tap=null;
@@ -2839,25 +2966,60 @@ function goToSearchResult(k){
   readerEl.addEventListener("pointercancel",function(){ tap=null; },{passive:true});
   readerEl.addEventListener("pointerup",function(e){
     if(!tap||e.pointerId!==tap.id) return;
-    const g=tap; tap=null;
+    const g=tap; tap=null; lastPointerUpAt=Date.now();
     if(!currentBook||!readerEl.classList.contains("open")) return;
     if(Date.now()-g.t>600) return; /* pulsación larga: selección/menú del sistema */
     if(Math.abs(e.clientX-g.x)>18||Math.abs(e.clientY-g.y)>18) return; /* arrastre */
     if(_isControl(e.target)) return; /* subrayado, botón o barra: lo suyo */
     if(g.hadSel) return; /* había selección: este toque la quita o la ajusta */
-    if(_selLen()>=2) return; /* se acaba de seleccionar texto */
+    const dir=_tapDirection(e.clientX);
+    if(_selLen()>=2){
+      /* En hoja A4 libro, un toque corto en un tercio lateral puede
+         crear él solo una selección sobre la capa de texto invisible
+         de la hoja, y eso anulaba el paso de página. Si el toque fue
+         corto, sin arrastre (ya comprobado arriba) y en un tercio
+         lateral, manda el paso de página: se limpia esa selección y
+         se sigue. Seleccionar de verdad —arrastrando o con pulsación
+         larga— ya quedó descartado, y en el tercio central la
+         selección se respeta como siempre. */
+      if(!(dir!==0&&_isSheetBookTap())) return;
+      if(window.getSelection) window.getSelection().removeAllRanges();
+      const _bar=document.getElementById("selbar"); if(_bar) _bar.style.display="none";
+    }
     const panel=document.getElementById("readerSettingsPanel");
     if(panel&&!panel.hidden){ closeReaderSettings(); return; }
     const searchPanel=document.getElementById("readerSearchPanel");
     if(searchPanel&&!searchPanel.hidden){ closeReaderSearch(); return; }
     const paper=document.getElementById("paper");
     if(Math.abs(readerEl.scrollTop-g.readerTop)>4) return; /* la vista se desplazó */
+    const _wrap=readerEl.querySelector(".reader-wrap");
+    if(_wrap&&Math.abs(_wrap.scrollTop-(g.wrapTop||0))>4) return; /* desplazamiento vertical: no es un toque */
     if(paper&&(Math.abs(paper.scrollLeft-g.paperLeft)>4||Math.abs(paper.scrollTop-g.paperTop)>4)) return;
     if(g.sec&&(Math.abs(g.sec.scrollTop-g.secTop)>4||Math.abs(g.sec.scrollLeft-g.secLeft)>4)) return;
-    const w=window.innerWidth||document.documentElement.clientWidth;
-    if(e.clientX<w/3) turnPage(-1);
-    else if(e.clientX>w*2/3) turnPage(1);
+    if(dir!==0) turnPage(dir);
   },{passive:true});
+  /* Respaldo solo para hoja A4 libro: si en algún visor el pointerup
+     sobre la hoja no llega (la capa de texto de la hoja se lo queda),
+     el click posterior al toque hace el mismo trabajo, con las mismas
+     guardas. Si el pointerup sí llegó, él ya decidió y esto no actúa:
+     nunca se pasa página dos veces por un toque. */
+  readerEl.addEventListener("click",function(e){
+    if(!_isSheetBookTap()||!lastTapDown) return;
+    if(lastPointerUpAt>=lastTapDown.t) return; /* el pointerup ya decidió */
+    if(Date.now()-lastTapDown.t>600) return;
+    if(Math.abs(e.clientX-lastTapDown.x)>18||Math.abs(e.clientY-lastTapDown.y)>18) return;
+    if(_isControl(e.target)||lastTapDown.hadSel) return;
+    const panel=document.getElementById("readerSettingsPanel");
+    if(panel&&!panel.hidden) return;
+    const searchPanel=document.getElementById("readerSearchPanel");
+    if(searchPanel&&!searchPanel.hidden) return;
+    const dir=_tapDirection(e.clientX);
+    if(dir===0) return;
+    if(window.getSelection) window.getSelection().removeAllRanges();
+    const _bar=document.getElementById("selbar"); if(_bar) _bar.style.display="none";
+    lastTapDown=null;
+    turnPage(dir);
+  });
 })();
 /* En laptop también se sale con la tecla Esc */
 document.addEventListener("keydown",function(e){
@@ -3078,7 +3240,7 @@ function renderPage(){
       /* Aire a los lados para que la primera y la última página puedan
          quedar centradas al deslizar en horizontal. */
       const secW=_spySections[0].offsetWidth;
-      const side=Math.max(readerSettings.gap?12:0,Math.round((paper.clientWidth-secW)/2));
+      const side=Math.max(readerSettings.gap?18:0,Math.round((paper.clientWidth-secW)/2));
       paper.style.paddingLeft=side+"px"; paper.style.paddingRight=side+"px";
     }else{ paper.style.paddingLeft=""; paper.style.paddingRight=""; }
     const start=Math.max(0,Math.min(currentPage,currentBook.pages.length-1));
@@ -3287,8 +3449,8 @@ function sheetFitWidth(pi){
   if(!isFullscreenActive()||readerSettings.mode==="vertical") return null;
   const reader=document.getElementById("view-reader");
   const bar=document.querySelector(".reader-bar");
-  const availW=reader.clientWidth-(readerSettings.gap?24:0);
-  const availH=reader.clientHeight-(bar?bar.offsetHeight:49)-(readerSettings.gap?58:34);
+  const availW=reader.clientWidth-(readerSettings.gap?36:0);
+  const availH=reader.clientHeight-(bar?bar.offsetHeight:49)-(readerSettings.gap?110:34);
   return Math.max(180,Math.floor(Math.min(availW,availH*size.w/size.h)*sheetZoom));
 }
 function sheetSectionHTML(pi, withMark){
@@ -3317,7 +3479,7 @@ async function renderSheetMode(){
     _spySections=Array.from(paper.querySelectorAll("[data-page-section]"));
     if(horizontal&&_spySections.length){
       const secW=_spySections[Math.min(start,_spySections.length-1)].offsetWidth;
-      const side=Math.max(readerSettings.gap?12:0,Math.round((paper.clientWidth-secW)/2));
+      const side=Math.max(readerSettings.gap?18:0,Math.round((paper.clientWidth-secW)/2));
       paper.style.paddingLeft=side+"px"; paper.style.paddingRight=side+"px";
     }else{ paper.style.paddingLeft=""; paper.style.paddingRight=""; }
     updatePagerUI();
@@ -3331,7 +3493,7 @@ async function renderSheetMode(){
           if(en.isIntersecting) queueSheetPage(pi,gen);
           else if(Math.abs(pi-currentPage)>3) unloadSheetPage(pi);
         });
-      },{root:horizontal?paper:reader,rootMargin:horizontal?"0px 100% 0px 100%":"100% 0px 100% 0px",threshold:0});
+      },{root:horizontal?paper:(reader.querySelector(".reader-wrap")||reader),rootMargin:horizontal?"0px 100% 0px 100%":"100% 0px 100% 0px",threshold:0});
       _spySections.forEach(function(sec){ _sheetObserver.observe(sec); });
     }
   }else{
@@ -3427,7 +3589,7 @@ function turnPage(d){
 let _spyTick=false;
 document.addEventListener("DOMContentLoaded",()=>{
   const reader=document.getElementById("view-reader"); if(!reader) return;
-  reader.addEventListener("scroll",()=>{
+  const onVerticalScroll=()=>{
     if(editingHlId) hideHlbar();
     if(Date.now()<_spyLockUntil) return;
     if(!isFullscreenActive()||readerSettings.mode!=="vertical"||!currentBook||_spyTick||!_spySections.length) return;
@@ -3443,7 +3605,10 @@ document.addEventListener("DOMContentLoaded",()=>{
       while(idx>0&&_spySections[idx].getBoundingClientRect().top>top) idx--;
       if(idx!==currentPage){ currentPage=idx; updatePagerUI(); }
     });
-  },{passive:true});
+  };
+  reader.addEventListener("scroll",onVerticalScroll,{passive:true});
+  const wrap=reader.querySelector(".reader-wrap");
+  if(wrap) wrap.addEventListener("scroll",onVerticalScroll,{passive:true});
   const paper=document.getElementById("paper");
   if(paper) paper.addEventListener("scroll",()=>{
     if(Date.now()<_spyLockUntil) return;
