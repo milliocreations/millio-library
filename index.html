@@ -849,12 +849,15 @@ function isContinuousMode(){ return isFullscreenActive()&&readMode!=="book"; }
    tocó un subrayado, un enlace o un botón, no pasa nada. */
 document.addEventListener("DOMContentLoaded",function(){
   applyReaderSettings();
-  const stage=document.getElementById("pageStage"); if(!stage) return;
+  /* El clic se escucha en TODO el lector, no solo en la hoja: en modo
+     libro la hoja puede ser más baja que la pantalla y tocar el borde
+     a mitad de altura caía fuera de la hoja y no hacía nada. */
+  const stage=document.getElementById("view-reader"); if(!stage) return;
   let _downX=null,_downY=null;
   stage.addEventListener("pointerdown",function(e){ _downX=e.clientX; _downY=e.clientY; });
   stage.addEventListener("click",function(e){
-    if(!currentBook) return;
-    if(e.target.closest("mark,a,button")) return;
+    if(!currentBook||!stage.classList.contains("open")) return;
+    if(e.target.closest("mark,a,button,.reader-bar,.reader-settings,.pager,.hl-color-row")) return;
     /* Solo toque limpio: si se arrastró para seleccionar texto, no pasa
        página. Una selección anterior ya no bloquea el clic en el borde. */
     if(_downX!==null&&Math.hypot(e.clientX-_downX,e.clientY-_downY)>10) return;
