@@ -954,8 +954,8 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
         </div>
         <div class="guest-sync" id="guestSync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 6.2 11.6 4 4 0 0 0 7 19z"/></svg> <span id="guestSyncText">Sincronización con Google Drive activada</span></div>
         <div class="guest-drive" id="guestDrive">
-          <p>Tus documentos están en la carpeta <strong>«Millio Library»</strong> de tu Drive y se actualizan solos. «Descargar copia» solo baja una copia a este dispositivo.</p>
-          <a id="driveFolderLink" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">Abrir mi carpeta «Millio Library» en Drive ↗</a>
+          <p>Tus documentos están en tu Drive, en <strong>«Millio Creations › Millio Library»</strong>, y se actualizan solos. «Descargar copia» solo baja una copia a este dispositivo.</p>
+          <a id="driveFolderLink" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">Abrir mi carpeta «Millio Creations › Millio Library» en Drive ↗</a>
         </div>
         <button class="guest-logout-btn" id="guestLogoutBtn" style="display:none" onclick="logoutGoogle()">Cerrar sesión</button>
       </div>
@@ -1121,7 +1121,7 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
         <span id="fontSizeLabel" style="font-size:12.5px;font-weight:700;color:var(--muted);min-width:34px;text-align:center">17px</span>
         <button class="btn" onclick="changeFont(1)" aria-label="Aumentar tamaño de letra">A+</button>
         <button class="btn fs-btn" id="fsBtn" onclick="toggleFullscreen()" aria-pressed="false" title="Leer en pantalla completa para ver más texto">⛶ Pantalla completa</button>
-        <button class="btn" id="saveDocBtn" onclick="saveDocument()" title="Descarga una copia a este dispositivo. Para sincronizar con Drive no hace falta: con tu sesión iniciada se actualiza solo en la carpeta «Millio Library» de tu Drive">⬇ Descargar copia</button>
+        <button class="btn" id="saveDocBtn" onclick="saveDocument()" title="Descarga una copia a este dispositivo. Para sincronizar con Drive no hace falta: con tu sesión iniciada se actualiza solo en «Millio Creations › Millio Library» de tu Drive">⬇ Descargar copia</button>
         <button class="btn primary" id="hlNavBtn" onclick="showView('highlights',document.querySelector('[data-nav=highlights]'));closeReader(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>Mis subrayados</button>
         <button type="button" class="btn reader-settings-btn reader-search-btn" id="readerSearchBtn" aria-haspopup="true" aria-expanded="false" aria-controls="readerSearchPanel" aria-label="Buscar en el documento" title="Buscar en el documento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
         <div class="reader-search" id="readerSearchPanel" role="dialog" aria-label="Buscar en el documento" hidden>
@@ -1172,7 +1172,7 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
           <span class="page-ind" id="pageInd">Página 1 de 1</span>
           <button class="btn primary" onclick="turnPage(1)">Siguiente →</button>
         </div>
-        <p class="reader-foot-note" style="text-align:center;color:var(--muted);font-size:12.5px;margin-top:14px">Millio Library · MiCs — Lector sin edición. Con «Descargar copia» bajas este libro completo a este dispositivo, con todas sus páginas, en su mismo formato (PDF, ePub o Word) y con tus subrayados ya aplicados dentro, para estudiarlo fuera de la web. Eso no es la sincronización: con tu sesión de Google iniciada, ese mismo documento completo y modificado se actualiza solo, sin pulsar nada, en la carpeta «Millio Library» de tu Google Drive cada vez que cambian tus subrayados.</p>
+        <p class="reader-foot-note" style="text-align:center;color:var(--muted);font-size:12.5px;margin-top:14px">Millio Library · MiCs — Lector sin edición. Con «Descargar copia» bajas este libro completo a este dispositivo, con todas sus páginas, en su mismo formato (PDF, ePub o Word) y con tus subrayados ya aplicados dentro, para estudiarlo fuera de la web. Eso no es la sincronización: con tu sesión de Google iniciada, ese mismo documento completo y modificado se actualiza solo, sin pulsar nada, en «Millio Creations › Millio Library» de tu Google Drive cada vez que cambian tus subrayados.</p>
       </div>
     </section>
   </main>
@@ -1249,7 +1249,7 @@ body.fs-sidebar-open::after{content:"";position:fixed;inset:0;background:rgba(10
     <li><strong>Pantalla completa:</strong> busca <code>toggleFullscreen()</code>, <code>readerSettings</code> y los estilos <code>.reader.expanded</code> — es una capa propia que cubre toda la pantalla, sin la Fullscreen API del navegador (que en el visor de la app y en Safari móvil podía congelar la vista). El botón de ajustes de arriba a la derecha del lector elige la vista —texto por defecto u hoja A4 en PDF subidos—, el modo de pantalla completa —libro página a página, desplazamiento vertical o dos páginas como libro abierto— y si las páginas van con márgenes —cada página separada por una banda visible sobre fondo de contraste, con su marcador— o juntas —pegadas, sin hueco, borde ni separador—; el vertical desplaza en continuo hacia abajo en su propio contenedor bajo la barra fija, y cambiar márgenes/juntas es solo CSS, sin repintar ni saltar de sitio (salvo la hoja A4 en libro/dos páginas y el texto en dos páginas, que reajustan su tamaño). La elección se recuerda en el dispositivo (<code>millioReaderSettings</code>). Sin flechas sobre el documento: un toque corto en el tercio izquierdo o derecho de la pantalla pasa página en cualquier modo, sin interferir con seleccionar texto ni con tocar un subrayado (el gesto se detecta con <code>pointerdown</code>/<code>pointerup</code> sobre todo el lector, no solo con el clic dentro de la hoja). En modo libro la hoja A4 se ajusta entera al alto de la pantalla y en dos páginas cada hoja se ajusta a su mitad de ancho y al alto (<code>sheetFitWidth()</code>); en texto, dos páginas encoge la letra lo justo para que cada página quepa entera sin deslizar (<code>fitSpreadText()</code>), tocar un lado pasa el pliego de dos páginas y el paginador es una pastilla con el número (o el rango) de página. Si tu elección guardada era el antiguo desplazamiento horizontal, se convierte sola a dos páginas. En PDF solo se dibujan la hoja visible y las vecinas (<code>queueSheetPage()</code> con IntersectionObserver; las lejanas liberan su lienzo), en texto las páginas fuera de pantalla no se maquetan (<code>content-visibility</code>), y subrayar repinta solo su página (<code>refreshHighlightPage()</code>), nunca el libro entero.</li>
     <li><strong>Buscador en el documento:</strong> la lupa al costado de ajustes (<code>toggleReaderSearch()</code>) abre un panel gemelo del de ajustes: <code>runReaderSearch()</code> busca la palabra sobre el texto extraído sin distinguir mayúsculas ni acentos y lista los resultados con su página; tocar uno (<code>goToSearchResult()</code>) salta a esa página y resalta la palabra con <code>applySearchHit()</code> —también sobre la hoja A4, en su capa de texto—, y si escribes solo un número, <code>goToReaderPage()</code> va directo a esa página. Vale en lector normal y en pantalla completa, sin interferir con subrayar ni con pasar página por tercios.</li>
     <li><strong>Papelera, menú de biblioteca e iconos:</strong> busca <code>renderTrash()</code>, <code>syncLibraryTools()</code> y <code>ICON_BOOK</code> — quitar un documento lo manda a la <strong>Papelera</strong> (campo <code>trashedAt</code>, con <code>trashChangedAt</code> para que al sincronizar gane el cambio más reciente): sale de la biblioteca, las categorías y los subrayados, pero su documento completo sigue en Drive y restaurarlo lo devuelve con sus subrayados; solo «Eliminar definitivamente» desde la Papelera borra libro, subrayados y archivos de Drive (<code>deletedBookIds</code>). Sobre la rejilla está el menú tipo ReadEra —<strong>Limpiar la lista</strong> (manda toda la biblioteca a la Papelera, con confirmación), <strong>Ordenados por</strong> (última lectura, fecha de añadido, título, autor, formato, progreso, páginas), <strong>Vista</strong> (rejilla o lista, con la fila de iconos estrella/reloj/doble check/libros/⋮) y <strong>Filtrar</strong> (formato, estado —favoritos, leer más tarde, leídos, en curso, sin empezar— y categoría)—; orden y vista se recuerdan en el dispositivo (<code>millioLibraryPrefs</code>) y los estados <code>readLater</code>/<code>finished</code>/<code>lastReadAt</code> viajan en el JSON de Drive. Cada portada lleva un <strong>icono de libro</strong> en la esquina inferior izquierda y <strong>todos los iconos de la interfaz son de un solo color</strong> (SVG en <code>currentColor</code>, sin emojis; solo conservan su color el logo/icono ML original, el botón de Google y los colores de subrayado). El panel de ajustes del lector ya no lleva el texto explicativo largo.</li>
-    <li><strong>Cuenta de Google y Drive:</strong> busca <code>loginWithGoogle()</code> y <code>syncDocumentsToDrive()</code> — con sesión iniciada, cada documento que subes se guarda completo y ya modificado con tus subrayados (<code>buildModifiedDocument()</code>, el mismo archivo de «Descargar copia») en la carpeta VISIBLE «Millio Library» de tu Drive (permiso <code>drive.file</code>, solo archivos de la app; <code>ensureDriveFolder()</code>), para que puedas verlo y abrirlo allí; la copia del original y un JSON (<code>syncSnapshot()</code>) con categorías, subrayados, favoritos y avance van en la carpeta privada invisible (<code>drive.appdata</code>). La cuenta se recuerda en este navegador (<code>rememberedAccount()</code>) y la sesión se reconecta sola al volver; el botón «atrás» deshace niveles (pantalla completa → lector → biblioteca) gracias al historial (<code>navPush()</code>). Al iniciar sesión, la biblioteca local y la de Drive se <strong>fusionan sin perder documentos</strong> (<code>applySnapshot()</code> es una unión; no se guarda nada hasta terminar de leer Drive, <code>driveReady</code>), y si un documento completo está en Drive sin ficha en la biblioteca —en la carpeta visible o en la privada—, <code>rescueOrphanDocuments()</code> lo recupera y vuelve a aparecer.</li>
+    <li><strong>Cuenta de Google y Drive:</strong> busca <code>loginWithGoogle()</code> y <code>syncDocumentsToDrive()</code> — con sesión iniciada, cada documento que subes se guarda completo y ya modificado con tus subrayados (<code>buildModifiedDocument()</code>, el mismo archivo de «Descargar copia») en la carpeta VISIBLE «Millio Creations › Millio Library» de tu Drive (una sola raíz «Millio Creations» para todas las apps MiCs y dentro la subcarpeta de cada app; permiso <code>drive.file</code>, solo archivos de la app; <code>ensureDriveFolder()</code> busca o crea la raíz sin duplicar y, si la antigua «Millio Library» estaba en la raíz de Drive, la mueve dentro conservando sus documentos; si la migración falla se sigue usando la carpeta anterior), para que puedas verlo y abrirlo allí; la copia del original y un JSON (<code>syncSnapshot()</code>) con categorías, subrayados, favoritos y avance van en la carpeta privada invisible (<code>drive.appdata</code>). La cuenta se recuerda en este navegador (<code>rememberedAccount()</code>) y la sesión se reconecta sola al volver; el botón «atrás» deshace niveles (pantalla completa → lector → biblioteca) gracias al historial (<code>navPush()</code>). Al iniciar sesión, la biblioteca local y la de Drive se <strong>fusionan sin perder documentos</strong> (<code>applySnapshot()</code> es una unión; no se guarda nada hasta terminar de leer Drive, <code>driveReady</code>), y si un documento completo está en Drive sin ficha en la biblioteca —en la carpeta visible o en la privada—, <code>rescueOrphanDocuments()</code> lo recupera y vuelve a aparecer.</li>
   </ul>
   <p>Descarga una copia del código de esta página para guardarla y editarla donde quieras:</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" style="flex:1" onclick="downloadCode()">↓ Descargar index.html</button><button class="btn" onclick="closeModal('codeModal')">Cerrar</button></div>
@@ -1395,16 +1395,19 @@ function setThemeMode(m){ themeMode=m; applyTheme(); toast(m==="light"?"Tema cla
    corresponde a cada libro. Sin sesión, el Modo invitado funciona igual. */
 const GOOGLE_CLIENT_ID="419045437889-ha0415o0mf4ogmbm5dc2eg3qviqhnot2.apps.googleusercontent.com";
 /* drive.appdata = carpeta privada invisible (JSON y originales).
-   drive.file = solo los archivos que crea Millio Library: permite la
-   carpeta VISIBLE «Millio Library» en «Mi unidad», donde Emilio puede
-   ver y abrir sus documentos completos ya subrayados. No da acceso al
-   resto de su Drive. Al entrar la primera vez con este permiso, Google
-   pedirá aceptarlo una vez. */
+   drive.file = solo los archivos que crea la app: permite la carpeta
+   VISIBLE en «Mi unidad», donde Emilio puede ver y abrir sus documentos
+   completos ya subrayados. No da acceso al resto de su Drive. Al entrar
+   la primera vez con este permiso, Google pedirá aceptarlo una vez.
+   Orden en Drive: una sola raíz «Millio Creations» para todas las apps
+   MiCs y dentro la subcarpeta de cada app, aquí «Millio Library». Así,
+   quien use varias apps ve una sola carpeta, no una por app. */
 const DRIVE_SCOPE="openid email profile https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/drive.file";
-const DRIVE_FOLDER_NAME="Millio Library";
+const DRIVE_ROOT_FOLDER_NAME="Millio Creations"; /* raíz única visible en Drive */
+const DRIVE_FOLDER_NAME="Millio Library"; /* subcarpeta de esta app, dentro de la raíz */
 const REMEMBER_KEY="millio-library-google-account";
 const SYNC_FILE_NAME="millio-library-sync.json";
-let googleToken=null, googleUser=null, tokenClient=null, driveFileId=null, driveFolderId=null;
+let googleToken=null, googleUser=null, tokenClient=null, driveFileId=null, driveFolderId=null, driveRootFolderId=null;
 let silentLoginAttempt=false, lastSaveAt=0;
 let lastSyncedHash="", syncBusy=false, applyingRemote=false;
 let deletedBookIds=[]; /* libros borrados: para borrarlos también en tus otros dispositivos y quitar sus archivos de Drive */
@@ -1600,7 +1603,7 @@ async function onGoogleToken(resp){
      documento que tengas aquí se vuelve a subir a la cuenta nueva, en
      vez de intentar actualizar archivos ajenos y fallar para siempre. */
   if(loadedDriveEmail&&googleUser.email&&loadedDriveEmail!==googleUser.email){
-    driveFileId=null; driveFolderId=null; driveFolderIds=[]; driveFolderChecked=false;
+    driveFileId=null; driveFolderId=null; driveRootFolderId=null; driveFolderIds=[]; driveFolderChecked=false;
     extraSyncFileIds=[]; lastSyncedHash=""; driveReady=false;
     deletedBookIds=[]; deletedDriveFileIds=[];
     books.forEach(function(b){ if(b.originalBuffer){ b.driveDoc=null; b.driveOriginal=null; } });
@@ -1615,7 +1618,7 @@ async function onGoogleToken(resp){
   if(driveReady&&googleUser.email&&loadedDriveEmail===googleUser.email){
     /* Ya estaba cargada la biblioteca de esta misma cuenta (solo se ha
        renovado el permiso): no se vuelve a fusionar ni se toca nada. */
-    setSyncStatus("Sincronizado · Carpeta «Millio Library» en tu Drive");
+    setSyncStatus("Sincronizado · Carpeta «Millio Creations › Millio Library» en tu Drive");
     return;
   }
   setSyncStatus("Conectando con tu Google Drive…");
@@ -1624,7 +1627,7 @@ async function onGoogleToken(resp){
 function logoutGoogle(){
   if(googleToken&&window.google&&google.accounts&&google.accounts.oauth2) google.accounts.oauth2.revoke(googleToken,function(){});
   forgetGoogleAccount();
-  googleToken=null; googleUser=null; updateHeroGreeting(); driveFileId=null; driveFolderId=null; lastSyncedHash="";
+  googleToken=null; googleUser=null; updateHeroGreeting(); driveFileId=null; driveFolderId=null; driveRootFolderId=null; lastSyncedHash="";
   driveReady=false; driveFolderIds=[]; driveFolderChecked=false; extraSyncFileIds=[]; loadedDriveEmail="";
   const card=document.getElementById("guestCard"); card.classList.remove("logged");
   document.getElementById("guestTitle").textContent="Modo invitado";
@@ -1639,6 +1642,7 @@ function syncSnapshot(){
   return {
     app:"millio-library", version:3, updatedAt:new Date().toISOString(),
     driveFolderId:driveFolderId,
+    driveRootFolderId:driveRootFolderId,
     categories:categories,
     highlights:highlights,
     deletedBookIds:deletedBookIds,
@@ -1687,6 +1691,7 @@ function applySnapshot(snap){
   if(!snap||snap.app!=="millio-library") return false;
   applyingRemote=true;
   if(snap.driveFolderId&&!driveFolderId){ driveFolderId=snap.driveFolderId; updateDriveFolderLink(); }
+  if(snap.driveRootFolderId) driveRootFolderId=snap.driveRootFolderId; /* la copia más nueva manda */
   if(Array.isArray(snap.categories)&&snap.categories.length) categories=snap.categories;
   if(Array.isArray(snap.deletedBookIds)){
     snap.deletedBookIds.forEach(function(id){ if(deletedBookIds.indexOf(id)===-1) deletedBookIds.push(id); });
@@ -1783,10 +1788,10 @@ async function driveFetch(url,options,retry){
   }
   return r;
 }
-/* Carpeta VISIBLE «Millio Library» en «Mi unidad»: ahí van los documentos
-   completos ya subrayados, con su nombre de verdad, para que puedas
-   verlos y abrirlos en Drive. El JSON y la copia original sin tocar
-   siguen en la carpeta privada invisible de la app. */
+/* Carpeta VISIBLE «Millio Creations › Millio Library» en «Mi unidad»:
+   ahí van los documentos completos ya subrayados, con su nombre de
+   verdad, para que puedas verlos y abrirlos en Drive. El JSON y la
+   copia original sin tocar siguen en la carpeta privada invisible. */
 async function listDriveFiles(queryString){
   let files=[], pageToken="";
   do{
@@ -1799,27 +1804,93 @@ async function listDriveFiles(queryString){
   }while(pageToken&&files.length<500);
   return files;
 }
+/* Busca carpetas con ese nombre creadas por la app. Con el permiso
+   drive.file, Drive solo devuelve las carpetas de la app: una carpeta
+   creada a mano por el usuario no se toca ni se reutiliza. */
+async function listDriveFolders(name){
+  const q=encodeURIComponent("name='"+name+"' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+  const files=await listDriveFiles("spaces=drive&q="+q+"&fields=files(id,name,parents,createdTime),nextPageToken&pageSize=100");
+  /* Orden estable: la más antigua manda, así todos los dispositivos
+     eligen la misma carpeta y no se crean duplicadas. */
+  return files.sort(function(a,b){
+    return String(a.createdTime||"").localeCompare(String(b.createdTime||""))
+      || String(a.id).localeCompare(String(b.id));
+  });
+}
+/* Crea una carpeta; sin parentId queda en la raíz de «Mi unidad». */
+async function createDriveFolder(name,parentId){
+  const meta={name:name,mimeType:"application/vnd.google-apps.folder"};
+  if(parentId) meta.parents=[parentId];
+  const c=await driveFetch("https://www.googleapis.com/drive/v3/files?fields=id,parents",{
+    method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(meta)});
+  if(!c.ok) return null;
+  const created=await c.json();
+  return created&&created.id?created:null;
+}
+/* Deja la carpeta visible como «Millio Creations › Millio Library»:
+   busca o crea la raíz sin duplicar y, si la «Millio Library» de antes
+   estaba en la raíz de Drive, la MUEVE dentro en vez de crear otra:
+   conserva su id y todos sus documentos. Si algo falla, se sigue
+   usando la carpeta anterior y se reintenta en otra pasada: nunca se
+   bloquea la lectura ni se pierde ningún documento. */
 async function ensureDriveFolder(){
   if(!googleToken) return null;
   if(driveFolderChecked&&driveFolderId){ updateDriveFolderLink(); return driveFolderId; }
   try{
-    /* Se comprueba una vez por sesión que la carpeta recordada sigue
-       existiendo en ESTA cuenta (pudo borrarse en Drive o ser de otra
-       cuenta): si no está, se usa otra carpeta «Millio Library» que haya
-       o se crea. Si hubiera varias, se recuerdan todas para poder
-       recuperar documentos de cualquiera de ellas. */
-    const q=encodeURIComponent("name='"+DRIVE_FOLDER_NAME+"' and mimeType='application/vnd.google-apps.folder' and trashed=false");
-    const files=await listDriveFiles("spaces=drive&q="+q+"&fields=files(id,name),nextPageToken&pageSize=100");
-    driveFolderIds=files.map(function(f){return f.id;});
-    if(driveFolderId&&driveFolderIds.indexOf(driveFolderId)===-1) driveFolderId=null;
-    if(!driveFolderId&&files.length) driveFolderId=files[0].id;
-    if(!driveFolderId){
-      const c=await driveFetch("https://www.googleapis.com/drive/v3/files?fields=id",{
-        method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({name:DRIVE_FOLDER_NAME,mimeType:"application/vnd.google-apps.folder"})});
-      if(c.ok){ const created=await c.json(); driveFolderId=created.id; driveFolderIds=[created.id]; }
+    /* Primero se busca; solo se crea lo que de verdad falta. Si la
+       búsqueda falla, no se crea nada a ciegas (podría duplicarse):
+       se sigue con la carpeta ya conocida. */
+    const roots=await listDriveFolders(DRIVE_ROOT_FOLDER_NAME);
+    const libs=await listDriveFolders(DRIVE_FOLDER_NAME);
+    /* Todas las «Millio Library» se recuerdan para recuperar documentos
+       de cualquiera de ellas, aunque solo una sea la principal. */
+    driveFolderIds=libs.map(function(f){return f.id;});
+    const inside=function(folder,parentId){ return !!folder&&(folder.parents||[]).indexOf(parentId)!==-1; };
+    /* Raíz: la que ya contenga una «Millio Library»; si no, la
+       recordada; si no, la más antigua. */
+    let root=roots.find(function(r){ return libs.some(function(l){ return inside(l,r.id); }); })
+      || roots.find(function(r){ return r.id===driveRootFolderId; })
+      || roots[0]||null;
+    /* Biblioteca: la que ya esté dentro de la raíz; si no, la recordada
+       en el JSON; si no, la más antigua. */
+    let lib=(root&&libs.find(function(l){ return inside(l,root.id); }))
+      || libs.find(function(l){ return l.id===driveFolderId; })
+      || libs[0]||null;
+    if(!root){
+      root=await createDriveFolder(DRIVE_ROOT_FOLDER_NAME,null);
+      if(!root){
+        /* Sin raíz nueva se sigue con la carpeta anterior, tal cual. */
+        if(lib) driveFolderId=lib.id;
+        updateDriveFolderLink();
+        return driveFolderId;
+      }
     }
-    if(driveFolderId) driveFolderChecked=true;
+    driveRootFolderId=root.id;
+    if(!lib){
+      lib=await createDriveFolder(DRIVE_FOLDER_NAME,root.id);
+      if(!lib){ updateDriveFolderLink(); return driveFolderId; }
+      driveFolderIds=[lib.id];
+    }else if(!inside(lib,root.id)){
+      /* Mover la existente dentro de la raíz, en una sola petición:
+         se añade el padre nuevo y se quitan los anteriores. */
+      const oldParents=(lib.parents||[]).filter(function(id){ return id!==root.id; });
+      let url="https://www.googleapis.com/drive/v3/files/"+encodeURIComponent(lib.id)
+        +"?addParents="+encodeURIComponent(root.id);
+      if(oldParents.length) url+="&removeParents="+oldParents.map(encodeURIComponent).join(",");
+      url+="&fields=id,parents";
+      const r=await driveFetch(url,{method:"PATCH",
+        headers:{"Content-Type":"application/json"},body:"{}"});
+      if(!r.ok){
+        /* La migración falló: los documentos siguen en la carpeta de
+           siempre y se reintentará; no se crea ninguna otra. */
+        driveFolderId=lib.id;
+        updateDriveFolderLink();
+        return driveFolderId;
+      }
+    }
+    driveFolderId=lib.id;
+    if(driveFolderIds.indexOf(lib.id)===-1) driveFolderIds.push(lib.id);
+    driveFolderChecked=true; /* ya está ordenada: no se repite en esta sesión */
   }catch(e){ console.warn(e); }
   updateDriveFolderLink();
   return driveFolderId;
@@ -1827,7 +1898,7 @@ async function ensureDriveFolder(){
 /* --- Recuperación de documentos huérfanos en Drive ---
    Si el JSON de sincronización se perdió, quedó vacío o es de antes de
    subir un documento, el documento completo sigue estando en Drive: en
-   la carpeta visible «Millio Library» (modificado, con tus subrayados) y
+   la carpeta visible «Millio Creations › Millio Library» (modificado) y
    su original en la carpeta privada de la app. Esta pasada los busca y
    los vuelve a poner en la biblioteca, enlazados a su libro si la ficha
    existe o creando la ficha si no existe. Lo borrado de verdad no
@@ -1996,12 +2067,12 @@ async function loadFromDrive(){
     driveReady=true;
     loadedDriveEmail=(googleUser&&googleUser.email)||loadedDriveEmail;
     driveLoadRetryAt=0;
-    setSyncStatus("Sincronizado · Carpeta «Millio Library» en tu Drive");
+    setSyncStatus("Sincronizado · Carpeta «Millio Creations › Millio Library» en tu Drive");
     toast(rescued
       ? "Sesión iniciada · Tu documento estaba en Drive y ha vuelto a tu biblioteca"
       : hadSnapshot
-        ? "Sesión iniciada · Biblioteca recuperada · Tus documentos están en Drive › Millio Library"
-        : "Sesión iniciada · Tus documentos se guardarán en la carpeta «Millio Library» de tu Drive");
+        ? "Sesión iniciada · Biblioteca recuperada · Tus documentos están en Drive › Millio Creations › Millio Library"
+        : "Sesión iniciada · Tus documentos se guardarán en «Millio Creations › Millio Library» de tu Drive");
   }catch(e){
     console.warn(e);
     driveLoadRetryAt=Date.now()+15000;
@@ -2114,7 +2185,7 @@ async function syncDocumentsToDrive(force){
       if(!book.originalBuffer) continue; /* libros de ejemplo: no tienen archivo que subir */
       const sig=docSignature(book);
       /* También está «viejo» si aún vive en la carpeta invisible de antes:
-         se mueve a la carpeta visible «Millio Library» de tu Drive. Un
+         se mueve a la carpeta visible de tu Drive. Un
          documento RECUPERADO no se reconstruye solo para moverlo: sus
          subrayados pueden estar únicamente dentro del archivo, y
          reconstruirlo desde el original los borraría. Se mueve el
@@ -2137,7 +2208,7 @@ async function syncDocumentsToDrive(force){
         if(!seen||seen.sig!==sig){ docSigSeen[book.id]={sig:sig,at:Date.now()}; continue; }
         if(Date.now()-seen.at<8000) continue;
       }
-      setSyncStatus("Actualizando «"+book.title+"» en Drive › Millio Library…");
+      setSyncStatus("Actualizando «"+book.title+"» en Drive › Millio Creations › Millio Library…");
       try{
         const fmt=(book.format||"PDF").toUpperCase();
         const ext=fmt==="EPUB"?"epub":(fmt==="DOCX"||fmt==="DOC")?"docx":"pdf";
@@ -2178,7 +2249,7 @@ async function syncDocumentsToDrive(force){
     }
   }finally{ docSyncBusy=false; }
   if(failed) setSyncStatus("Sin subir algún documento a Drive · se reintentará");
-  else if(changed){ const now=new Date(); setSyncStatus("En Drive › Millio Library · "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")); }
+  else if(changed){ const now=new Date(); setSyncStatus("En Drive › Millio Creations › Millio Library · "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")); }
   return changed;
 }
 /* Al iniciar sesión en otro dispositivo, baja de Drive el documento
@@ -4467,7 +4538,7 @@ async function saveDocument(){
        todas sus páginas y párrafos, no solo los subrayados. */
     const built=await buildModifiedDocument(book,mine);
     downloadBlob(_baseName(book,built.ext), built.blob);
-    toast("Copia descargada a este dispositivo"+(googleToken?" · En Drive se actualiza solo, en la carpeta «Millio Library»":""));
+    toast("Copia descargada a este dispositivo"+(googleToken?" · En Drive se actualiza solo, en «Millio Creations › Millio Library»":""));
   }catch(e){
     console.warn(e);
     /* Último recurso: si algo falla al aplicar los subrayados, se descarga
